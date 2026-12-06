@@ -1,7 +1,5 @@
-name: Refresh stats
+name: Refresh stats on main (manual fallback)
 on:
-  schedule:
-    - cron: '25 2,6,14,18,22 * * *'   # every 4 hours in the 7 AM-1 AM Phoenix window
   workflow_dispatch:
 concurrency:
   group: refresh

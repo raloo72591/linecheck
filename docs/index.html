@@ -191,9 +191,9 @@ const propsFor=p=>{const all=SP[S].props;if(S!='nfl'||!p)return all;const L=POSP
 const GK={ml:'Moneyline',draw:'Draw',sp:'Spread',tot:'Total',tt:'Team total',btts:'Both teams score'};
 let S='nba',V='best',LG=LS.get('lc-lg','all'),O=null,D=null,X={};// X = per-sport derived cache
 const DATA={};
-// live prices: refreshed every 5 min on the 'data' branch; fall back to the copy on the site
-async function loadOdds(){const live=await getJSON('https://raw.githubusercontent.com/raloo72591/linecheck/data/odds.json?t='+Date.now(),'prices').catch(()=>null);if(live)return live;
- try{return await getJSON('odds.json','prices')}catch(e){return {props:{},games:{},inj:{}}}}
+// live data: refreshed every 5-10 min on the 'data' branch; fall back to the copy on the site
+async function loadFile(f,label){const live=await getJSON('https://raw.githubusercontent.com/raloo72591/linecheck/data/'+f+'?t='+Date.now(),label).catch(()=>null);return live||await getJSON(f,label)}
+async function loadOdds(){try{return await loadFile('odds.json','prices')}catch(e){return {props:{},games:{},inj:{}}}}
 
 // ---------- loading ----------
 async function getJSON(f,label){const res=await fetch(f,{cache:'no-store'});if(!res.ok)throw new Error(f);const len=+res.headers.get('Content-Length')||0;const rd=res.body.getReader();let got=0,parts=[];
@@ -201,7 +201,7 @@ async function getJSON(f,label){const res=await fetch(f,{cache:'no-store'});if(!
  return JSON.parse(await new Blob(parts).text())}
 async function ensure(s){
  if(!O)O=await loadOdds();
- if(!DATA[s]){$('app').hidden=true;$('load').hidden=false;DATA[s]=await getJSON(SP[s].file,SP[s].name+' stats');prep(s)}
+ if(!DATA[s]){$('app').hidden=true;$('load').hidden=false;DATA[s]=await loadFile(SP[s].file,SP[s].name+' stats');prep(s)}
  $('load').hidden=true;$('app').hidden=false;
 }
 function prep(s){
@@ -561,7 +561,7 @@ let sel=new Set();
 const gameTxt=(pk,ab)=>`${SP[pk.sport].name} · ${md(pk.gd)} ${pk.home?'vs':'@'} ${esc(ab(pk.sport,pk.opp))}`;
 async function renderPicks(){
  if(!O)O=await loadOdds();
- const L=PK.get(),PL=PR2.get();for(const s of new Set([...L.map(p=>p.sport),...PL.flatMap(p=>p.legs.map(l=>l.sport))])){try{if(!DATA[s])DATA[s]=await getJSON(SP[s].file,SP[s].name);if(!X[s])prep(s)}catch(e){console.error(e)}}
+ const L=PK.get(),PL=PR2.get();for(const s of new Set([...L.map(p=>p.sport),...PL.flatMap(p=>p.legs.map(l=>l.sport))])){try{if(!DATA[s])DATA[s]=await loadFile(SP[s].file,SP[s].name);if(!X[s])prep(s)}catch(e){console.error(e)}}
  $('load').hidden=true;$('app').hidden=false;
  const G2=L.map(pk=>({pk,g:grade(pk)})),P2=PL.map(pl=>({pl,g:gradeParlay(pl)}));
  const T=()=>({w:0,l:0,pu:0,pe:0,u:0,risk:0});const sg=T(),pa=T();

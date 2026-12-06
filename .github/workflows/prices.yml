@@ -1,4 +1,4 @@
-name: Live prices (every 5 min)
+name: Live data (prices 5 min, stats 10 min)
 on:
   schedule:
     - cron: '3 * * * *'   # hourly kick; each run loops every 5 minutes for up to ~5h45m
@@ -16,23 +16,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - name: Kalshi prices and injuries every 5 minutes, 7 AM to 1 AM Phoenix
-        run: |
-          git config user.name "linecheck-bot"
-          git config user.email "linecheck-bot@users.noreply.github.com"
-          START=$(date +%s)
-          while :; do
-            H=$((10#$(TZ=America/Phoenix date +%H)))
-            if [ $H -ge 1 ] && [ $H -lt 7 ]; then echo "outside 7 AM-1 AM Phoenix, stopping"; break; fi
-            if [ $(( $(date +%s) - START )) -gt 20700 ]; then echo "time limit, next run takes over"; break; fi
-            T0=$(date +%s)
-            git fetch -q origin main && git reset -q --hard origin/main   # latest stats files
-            if python scripts/fetch_kalshi.py docs; then
-              # single-commit 'data' branch: the site reads odds.json from here, no Pages rebuild, no history growth
-              BLOB=$(git hash-object -w docs/odds.json)
-              TREE=$(printf "100644 blob %s\todds.json\n" "$BLOB" | git mktree)
-              C=$(git commit-tree "$TREE" -m "prices $(date -u +%FT%TZ)")
-              git push -q -f origin "$C:refs/heads/data" || echo "push failed"
-            fi
-            S=$(( 300 - ($(date +%s) - T0) )); [ $S -gt 0 ] && sleep $S
-          done
+      - name: Prices every 5 min, box scores every 10 min (7 AM-1 AM Phoenix)
+        run: bash scripts/loop.sh
