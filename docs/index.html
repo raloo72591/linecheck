@@ -95,6 +95,13 @@ nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ln)}
 .top10 li::before{content:counter(t);grid-row:span 2;font:700 24px 'Barlow Condensed',sans-serif;color:var(--ln);text-align:center}
 .top10 .tn{font-weight:600;line-height:1.2}.top10 .tp{grid-column:2;font-size:14px;color:var(--mute)}.top10 .tr{grid-row:1/3;grid-column:3;text-align:right;line-height:1.15}.top10 .tr b{font:700 20px 'Barlow Condensed',sans-serif;display:block}.top10 .tr span{font-size:12px;color:var(--mute)}
 @media(max-width:1100px){.bestwrap{grid-template-columns:minmax(0,1fr)}.top10{grid-column:1;grid-row:1;position:static}.bestmain{grid-row:2}}
+.add{height:30px;padding:0 10px;font-size:13px;margin-left:10px;vertical-align:middle;border-color:var(--ln);color:var(--ln);background:transparent;font-family:Barlow,sans-serif}
+.add:hover{background:var(--ln);color:#fff}.add.sm{grid-row:1/3;grid-column:4;width:30px;padding:0;margin:0}
+.top10 li{grid-template-columns:28px minmax(0,1fr) auto 30px!important}
+#ptab td:nth-child(2),#ptab th:nth-child(2){text-align:left;white-space:normal}
+.rec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+button.x{height:32px;padding:0 10px;font-size:14px}
+@media(max-width:600px){.rec{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{color:var(--mute);font-size:13px;padding:18px 0 40px}
 @media(max-width:980px){.ticket{grid-template-columns:repeat(2,minmax(0,1fr))}.ticket .search{grid-column:1/-1}.cols{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:13px}.tile .v{font-size:28px}}
@@ -106,7 +113,7 @@ footer{color:var(--mute);font-size:13px;padding:18px 0 40px}
 <header><h1>Line<b>Check</b></h1><span class="note" id="upd">NBA hit rates for any player or team line</span></header>
 <div id="load">Loading NBA game logs…</div>
 <main id="app" hidden>
-<nav class="tabs"><a href="#best">Best lines</a><a href="#research">Research a line</a><a href="#games">Injuries and lineups</a></nav>
+<nav class="tabs"><a href="#best">Best lines</a><a href="#research">Research a line</a><a href="#games">Injuries and lineups</a><a href="#picks">My picks <span id="pcount" class="chip"></span></a></nav>
 <section id="v-best"><div class="bestwrap"><aside class="top10 card" aria-labelledby="t10h"><h3 id="t10h">Top 10 plays today</h3><p class="note" id="t10n"></p><ol id="t10"></ol></aside><div class="bestmain">
  <div class="hero"><h2>Best lines right now</h2><span class="chip" id="bcount"></span></div>
  <p class="note" style="margin:0 0 10px">Every open Kalshi player line, scored on recent form, home or away, head to head, starting role, teammates out and the opponent's defense against that position. Click a card for the full breakdown.</p>
@@ -117,6 +124,7 @@ footer{color:var(--mute);font-size:13px;padding:18px 0 40px}
  <div class="cards" id="cards"></div>
  <p class="note">A big gap between our chance and the price can mean news the stats don't show yet. Check before betting.</p>
 </div></div></section>
+<section id="v-picks" hidden><div class="hero"><h2>My picks</h2></div><div class="rec" id="rec"></div><div class="scroll"><table id="ptab"></table></div><p class="note">Picks are saved in this browser. They grade themselves once the box score is in, usually the morning after the game. Profit assumes 1 unit per pick at the price when you added it (−110 if there was no Kalshi price).</p></section>
 <section id="v-games" hidden><div class="hero"><h2>Injuries and projected lineups</h2></div><p class="note">Projected starters are the last game's starters with injured players swapped for the next man up. Injury report from ESPN.</p><div id="glist"></div></section>
 <section id="v-research" hidden>
 <form class="ticket" id="tk" autocomplete="off">
@@ -124,7 +132,7 @@ footer{color:var(--mute);font-size:13px;padding:18px 0 40px}
  <div><label for="mkt">Market</label><select id="mkt"></select></div>
  <div><label for="line">Line</label><input id="line" type="number" step="0.5" inputmode="decimal"></div>
 <input id="odds" type="hidden" value="-110"><div id="side" hidden><button type="button" data-v="o"></button><button type="button" data-v="u"></button></div>
- <div><label>&nbsp;</label><button type="button" class="primary" id="save">Track line</button></div>
+ <div><label>&nbsp;</label><button type="button" class="primary" id="save">Add to my picks</button></div>
 </form>
 <div class="filters" hidden>
  <span><label for="fopp">Opponent</label><select id="fopp"></select></span>
@@ -145,7 +153,7 @@ footer{color:var(--mute);font-size:13px;padding:18px 0 40px}
 </div>
 <section class="card"><h3>Game log</h3><div class="scroll"><table id="log"></table></div></section>
 
-<section class="card trk" style="margin-top:12px"><h3>Tracked lines</h3><div class="scroll" id="trk"></div><p class="note">Saved in this browser only.</p></section>
+
 <section class="card" id="mu" style="margin-top:12px"></section>
 </section>
 </main>
@@ -212,7 +220,7 @@ async function load(){
  if(O)for(const [k,v] of Object.entries(O.props||{})){const [nm,m]=k.split('|');(OP[norm(nm)+'|'+m]=OP[norm(nm)+'|'+m]||[]).push(...v)}
  $('load').hidden=true;$('app').hidden=false;
  const tr=store.get();if(tr.length)Object.assign(st,tr[0]);else{st.id=P[0][0]}
- buildDerived();buildBest();pick(st.kind,st.id,true);renderBest();renderTop10();route();
+ buildDerived();buildBest();pick(st.kind,st.id,true);renderBest();renderTop10();pcount();route();
 }
 function todayKey(){const d=new Date();return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
 function teamOf(){return st.kind=='p'?byId[st.id][2]:st.id}
@@ -271,7 +279,7 @@ function render(){
  const all=allRows(),fr=filt(all,{opp:false}),cur=fr.filter(r=>G[r.g][1]==CUR),prev=fr.filter(r=>G[r.g][1]==PREV),h2h=st.opp?fr.filter(r=>oppOf(r)==st.opp):[];
  const T6=[['Last 5',fr.slice(-5)],['Last 10',fr.slice(-10)],['Last 20',fr.slice(-20)],['2026-27',cur],['2025-26',prev],[st.opp?'vs '+st.opp:'Head to head',h2h]];
  $('tiles').innerHTML=T6.map(([k,rows])=>{const x=rate(rows);return `<div class="tile"><div class="k">${esc(k)}</div><div class="v ${cls(x.p)}">${x.p==null?'–':x.p+'%'}</div><div class="s">${x.n?x.h+' of '+x.n+' · avg '+fmt(x.avg):'no games'}</div></div>`}).join('');
- prices();matchup();drawChart();trend(fr,cur);splits(fr);alts(fr,cur);log(filt(all));track();
+ prices();matchup();drawChart();trend(fr,cur);splits(fr);alts(fr,cur);log(filt(all));
 }
 function fmt(v){return v==null?'–':st.mkt=='ml'?Math.round(v*100)+'%':(Math.round(v*10)/10).toString()}
 function trend(fr,cur){
@@ -361,11 +369,7 @@ $('fopp').addEventListener('change',e=>{st.opp=e.target.value;render()});
 $('fwo').addEventListener('change',e=>{st.wo=e.target.value;render()});
 $('fmin').addEventListener('change',e=>{st.min=+e.target.value;render()});
 $('fpo').addEventListener('change',e=>{st.po=+e.target.value;render()});
-$('save').addEventListener('click',()=>{const tr=store.get(),t={kind:st.kind,id:st.id,mkt:st.mkt,side:st.side,line:st.line,odds:st.odds};
- if(!tr.some(x=>x.kind==t.kind&&x.id==t.id&&x.mkt==t.mkt&&x.side==t.side&&x.line==t.line))tr.unshift(t);store.set(tr.slice(0,30));$('save').textContent='Tracked';setTimeout(()=>$('save').textContent='Track line',1200);track()});
-$('trk').addEventListener('click',e=>{const g=e.target.closest('button.go'),d=e.target.closest('button.x');const tr=store.get();
- if(d){tr.splice(+d.dataset.d,1);store.set(tr);track()}
- if(g){const t=tr[+g.dataset.i];Object.assign(st,t);st.wo='';pick(t.kind,t.id,true);const ng=nextGame(teamOf());st.opp=ng?(ng[1]==teamOf()?ng[2]:ng[1]):'';sync();render();window.scrollTo({top:0,behavior:'smooth'})}});
+$('save').addEventListener('click',()=>{const t=teamOf(),ng=nextGame(t);const q=quotes().find(x=>x.line==st.line);addPick({k:st.kind,id:st.id,mkt:st.mkt,side:st.side,line:st.line,price:q?(st.side=='o'?q.o:q.u):null,gd:ng?ng[0]:'',opp:ng?(ng[1]==t?ng[2]:ng[1]):'',home:ng?ng[1]==t:false},$('save'))});
 $('px').addEventListener('click',e=>{const tr=e.target.closest('tr.click');if(!tr)return;if(tr.dataset.l!=='')st.line=+tr.dataset.l;if(tr.dataset.p!=='')st.odds=+tr.dataset.p;sync();render()});
 // ---------- matchup data: positions, defense ranks, injuries, projected lineups ----------
 const grp=p=>/C/.test(p)?'C':/F/.test(p)?'F':'G';
@@ -425,13 +429,37 @@ function buildBest(){
  CANDS=Object.values(best).filter(c=>c.edge>0);
 }
 let bf={m:'all',sort:'edge',q:1,game:'',n:24};
+// ---------- My picks ----------
+const PK={get(){try{return JSON.parse(localStorage.getItem('lc-picks')||'[]')}catch(e){return[]}},set(v){try{localStorage.setItem('lc-picks',JSON.stringify(v))}catch(e){}}};
+const candPick=c=>({k:'p',id:c.p[0],mkt:c.m,side:c.side,line:c.line,price:c.price,gd:c.gd,opp:c.opp,home:c.home});
+function addPick(pk,btn){const L=PK.get();pk.nm=pk.k=='p'?byId[pk.id][1]:T[pk.id][0];pk.at=Date.now();
+ if(!L.some(x=>x.k==pk.k&&x.id==pk.id&&x.mkt==pk.mkt&&x.side==pk.side&&x.line==pk.line&&x.gd==pk.gd))L.unshift(pk);PK.set(L);
+ if(btn){const t=btn.textContent;btn.textContent='Added';btn.disabled=true;setTimeout(()=>{btn.textContent=t;btn.disabled=false},1200)}pcount()}
+function pcount(){const n=PK.get().length;$('pcount').textContent=n||'';$('pcount').hidden=!n}
+function grade(pk){
+ const ms=pk.k=='p'?PM:TM,f=ms.find(m=>m[0]==pk.mkt)?.[2];if(!f)return {s:'pending'};
+ const hit=v=>pk.mkt=='ml'?(pk.side=='o'?v==1:v==0):pk.mkt=='sp'?(pk.side=='o'?v+pk.line>0:v+pk.line<0):(pk.side=='o'?v>pk.line:v<pk.line);
+ if(pk.k=='p'){const p=byId[pk.id];if(!p)return {s:'pending'};const r=p[4].find(r=>G[r[0]][0]==pk.gd);if(r){const v=f(r);return {s:v==pk.line?'push':hit(v)?'hit':'miss',v}}
+  const t=p[2];if((teamRows[t]||[]).some(r=>G[r.g][0]==pk.gd))return {s:'void'};return {s:'pending'}}
+ const r=(teamRows[pk.id]||[]).find(r=>G[r.g][0]==pk.gd);if(!r)return {s:'pending'};const v=f(r);return {s:v==pk.line&&pk.mkt!='ml'?'push':hit(v)?'hit':'miss',v}}
+const payout=o=>o>0?o/100:100/-o;
+function renderPicks(){
+ const L=PK.get(),G2=L.map(pk=>({pk,g:grade(pk)}));let w=0,l=0,pu=0,u=0,pe=0;
+ for(const {pk,g} of G2){const o=pk.price??-110;if(g.s=='hit'){w++;u+=payout(o)}else if(g.s=='miss'){l++;u-=1}else if(g.s=='push'||g.s=='void')pu++;else pe++}
+ $('rec').innerHTML=[['Record',`${w}-${l}${pu?'-'+pu:''}`],['Hit rate',w+l?Math.round(100*w/(w+l))+'%':'–'],['Profit',(u>=0?'+':'')+u.toFixed(2)+'u'],['Pending',pe]].map(([k,v],i)=>`<div class="tile"><div class="k">${k}</div><div class="v ${i==2?(u>0?'g':u<0?'r':''):''}">${esc(v)}</div></div>`).join('');
+ if(!L.length){$('ptab').innerHTML='<tr><td class="empty">No picks yet. Tap "+ My picks" on any card or in the Top 10.</td></tr>';return}
+ const lbl=pk=>pk.mkt=='ml'?(pk.side=='o'?'to win':'to lose'):pk.mkt=='sp'?(pk.side=='o'?'cover ':'fail ')+(pk.line>0?'+':'')+pk.line:(pk.side=='o'?'Over ':'Under ')+pk.line+' '+((pk.k=='p'?PM:TM).find(m=>m[0]==pk.mkt)?.[1]||'');
+ const SL={hit:['Hit','g'],miss:['Miss','r'],push:['Push',''],void:['Void, did not play',''],pending:['Pending','']};
+ $('ptab').innerHTML='<tr><th>Game</th><th>Pick</th><th>Price</th><th>Result</th><th>Status</th><th></th></tr>'+G2.map(({pk,g},i)=>`<tr><td>${pk.gd?md(pk.gd):'–'} ${pk.home?'vs':'@'} ${esc(pk.opp||'')}</td><td><b>${esc(pk.nm)}</b> ${esc(lbl(pk))}</td><td>${esc(amer(pk.price))}</td><td>${g.v??'–'}</td><td class="${SL[g.s][1]}"><b>${SL[g.s][0]}</b></td><td><button type="button" class="x" data-del="${i}" aria-label="Remove pick">Remove</button></td></tr>`).join('');
+ $('ptab').onclick=e=>{const d=e.target.closest('[data-del]');if(d){const L=PK.get();L.splice(+d.dataset.del,1);PK.set(L);pcount();renderPicks()}};
+}
 function renderTop10(){
  if(!CANDS.length){$('t10').innerHTML='<li class="note" style="display:block">No priced lines yet.</li>';return}
  const days=[...new Set(CANDS.map(c=>c.gd))].sort(),d=days.includes(todayKey())?todayKey():days[0];
  const seen=new Set(),L=CANDS.filter(c=>c.gd==d&&!c.inj&&c.prob>=.55).sort((a,b)=>(b.edge*0.7+b.prob*0.3)-(a.edge*0.7+a.prob*0.3)).filter(c=>!seen.has(c.p[0])&&seen.add(c.p[0])).slice(0,10);
  $('t10n').textContent=(d==todayKey()?'Today':ds(d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))+'. Ranked by edge over the Kalshi price, weighted toward likely hits (our chance 55% or better), one per player, injured players left out.';
- $('t10').innerHTML=L.map((c,i)=>`<li data-i="${i}" tabindex="0"><span class="tn">${esc(c.p[1])} <span class="note">${c.home?'vs':'@'} ${esc(c.opp)}</span></span><span class="tp">${c.side=='o'?'Over':'Under'} ${c.line} ${esc(MKTN[c.m])}</span><span class="tr"><b>${esc(amer(c.price))}</b><span>${Math.round(c.prob*100)}% · <span class="g">+${Math.round(c.edge*100)}</span></span></span></li>`).join('')||'<li class="note" style="display:block">No strong plays yet.</li>';
- $('t10').onclick=e=>{const li=e.target.closest('li[data-i]');if(li)openCand(L[+li.dataset.i])};
+ $('t10').innerHTML=L.map((c,i)=>`<li data-i="${i}" tabindex="0"><span class="tn">${esc(c.p[1])} <span class="note">${c.home?'vs':'@'} ${esc(c.opp)}</span></span><span class="tp">${c.side=='o'?'Over':'Under'} ${c.line} ${esc(MKTN[c.m])}</span><button type="button" class="add sm" data-add="${i}" aria-label="Add to my picks">+</button><span class="tr"><b>${esc(amer(c.price))}</b><span>${Math.round(c.prob*100)}% · <span class="g">+${Math.round(c.edge*100)}</span></span></span></li>`).join('')||'<li class="note" style="display:block">No strong plays yet.</li>';
+ $('t10').onclick=e=>{const ad=e.target.closest('[data-add]');if(ad){addPick(candPick(L[+ad.dataset.add]),ad);return}const li=e.target.closest('li[data-i]');if(li)openCand(L[+li.dataset.i])};
  $('t10').onkeydown=e=>{if(e.key=='Enter'){const li=e.target.closest('li[data-i]');if(li)openCand(L[+li.dataset.i])}};
 }
 function renderBest(){
@@ -448,10 +476,10 @@ function renderBest(){
  el.innerHTML=L.slice(0,bf.n).map((c,i)=>{const tc=T[c.p[2]]?.[1]||'#888';const pick=`${c.side=='o'?'Over':'Under'} ${c.line} ${MKTN[c.m]}`;
   return `<article class="pick" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.p[1]+' '+pick)}">
   <div class="ph"><span class="tm" style="background:${esc(tc)}">${esc(c.p[2])}</span><div class="pn"><b>${esc(c.p[1])}</b><span>${c.home?'vs':'@'} ${esc(c.opp)} · ${day(c.gd)}</span></div><div class="pp"><b>${esc(amer(c.price))}</b><span>Kalshi</span></div></div>
-  <div class="pk">${esc(pick)}</div>
+  <div class="pk">${esc(pick)}<button type="button" class="add" data-add="${i}" aria-label="Add to my picks">+ My picks</button></div>
   <div class="pm"><span>Our chance <b>${Math.round(c.prob*100)}%</b></span><span>Price says <b>${Math.round(c.ip*100)}%</b></span><span class="g">Edge +${Math.round(c.edge*100)}</span></div>
   <ul>${c.R.map(r=>`<li><span>${esc(r.t)}</span>${r.def?'':`<b class="${cls(Math.round(r.r*100))}">${Math.round(r.r*100)}%</b>`}</li>`).join('')}${c.inj?`<li class="warn"><span>${esc(c.inj.st)}${c.inj.type?' ('+esc(c.inj.type.toLowerCase())+')':''}</span></li>`:''}</ul></article>`}).join('')+(L.length>bf.n?`<button type="button" id="more" class="morebtn">Show more</button>`:'')||'<p class="empty">No lines with value match these filters.</p>';
- el.onclick=e=>{if(e.target.id=='more'){bf.n+=24;renderBest();return}const a=e.target.closest('.pick');if(a)openCand(L[+a.dataset.i])};
+ el.onclick=e=>{if(e.target.id=='more'){bf.n+=24;renderBest();return}const ad=e.target.closest('[data-add]');if(ad){addPick(candPick(L[+ad.dataset.add]),ad);return}const a=e.target.closest('.pick');if(a)openCand(L[+a.dataset.i])};
  el.onkeydown=e=>{if(e.key=='Enter'){const a=e.target.closest('.pick');if(a)openCand(L[+a.dataset.i])}};
 }
 function openCand(c){Object.assign(st,{mkt:c.m,side:c.side,line:c.line,odds:c.price,wo:'',ven:'all'});st.opp=c.opp;pick('p',c.p[0],true);st.opp=c.opp;sync();render();location.hash='research';window.scrollTo({top:0})}
@@ -470,9 +498,9 @@ function renderGames(){
  const t=todayKey(),days=[...new Set(D.sched.filter(s=>s[0]>=t).map(s=>s[0]))].slice(0,2);
  $('glist').innerHTML=days.map(d=>`<h3 class="gday">${ds(d).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</h3><div class="gg">`+D.sched.filter(s=>s[0]==d).map(s=>`<section class="card"><h3>${esc(s[2])} @ ${esc(s[1])}</h3><div class="mu2">${teamBox(s[2])}${teamBox(s[1])}</div></section>`).join('')+'</div>').join('');
 }
-function route(){let h=location.hash.slice(1);if(!['best','research','games'].includes(h))h='best';for(const v of ['best','research','games'])$('v-'+v).hidden=v!=h;
+function route(){let h=location.hash.slice(1);if(!['best','research','games','picks'].includes(h))h='best';for(const v of ['best','research','games','picks'])$('v-'+v).hidden=v!=h;
  document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')=='#'+h?'page':'false'));
- if(h=='games')renderGames();if(h=='research')drawChart()}
+ if(h=='games')renderGames();if(h=='picks')renderPicks();if(h=='research')drawChart()}
 window.addEventListener('hashchange',route);
 $('bfm').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bf.m=b.dataset.v;bf.n=24;renderBest()}});
 $('bfs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bf.sort=b.dataset.v;[...$('bfs').children].forEach(x=>x.setAttribute('aria-pressed',x==b));renderBest()}});
