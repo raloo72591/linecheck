@@ -1,7 +1,7 @@
 """Fetch NBA game and player prop odds from The Odds API into a compact odds.json.
 Usage: ODDS_API_KEY=... python fetch_odds.py out.json [--markets player_points,...] [--regions us,us_ex] [--hours 36]
 Cost per game = number of markets x number of regions credits. The events list is free."""
-import os, sys, json, argparse, urllib.request, urllib.error, urllib.parse, datetime as dt
+import os, sys, json, re, argparse, urllib.request, urllib.error, urllib.parse, datetime as dt
 ap = argparse.ArgumentParser()
 ap.add_argument('out')
 ap.add_argument('--markets', default=os.environ.get('ODDS_MARKETS') or 'player_points')
@@ -91,7 +91,12 @@ try:
                 o, u = american(fee(m.get('yes_ask_dollars'))), american(fee(m.get('no_ask_dollars')))
                 ya, na = float(m.get('yes_ask_dollars') or 0), float(m.get('no_ask_dollars') or 0)
                 if not (.03 <= ya <= .97 and .03 <= na <= .97) or ya + na > 1.2: continue  # skip one-sided or very wide books
-                out['props'].setdefault(name + '|' + k, []).append(['kalshi', 'Kalshi', m['floor_strike'], o, u])
+                dm = re.match(r'^[A-Z0-9]+-(\d\d)([A-Z]{3})(\d\d)', m.get('event_ticker', ''))
+                gd = ''
+                if dm:
+                    mon = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split().index(dm.group(2)) + 1
+                    gd = '20%s%02d%s' % (dm.group(1), mon, dm.group(3))
+                out['props'].setdefault(name + '|' + k, []).append(['kalshi', 'Kalshi', m['floor_strike'], o, u, gd])
             cur = d.get('cursor')
             if not cur or not d.get('markets'): break
 except Exception as e:
@@ -144,6 +149,26 @@ except urllib.error.HTTPError as e:
     print('polymarket failed', e, e.read()[:300], file=sys.stderr)
 except Exception as e:
     print('polymarket failed', e, file=sys.stderr)
+
+# Injury report: ESPN public endpoint, no key.
+out['inj'] = {}
+try:
+    req = urllib.request.Request('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries', headers={'User-Agent': 'Mozilla/5.0'})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        inj = json.load(r)
+    for t in inj.get('injuries', []):
+        rows = []
+        for i in t.get('injuries', []):
+            a = i.get('athlete', {})
+            aid = None
+            for l in a.get('links', []):
+                mm = re.search(r'/id/(\d+)', l.get('href', ''))
+                if mm: aid = int(mm.group(1)); break
+            det = i.get('details', {})
+            rows.append([aid, a.get('displayName'), i.get('status'), (i.get('shortComment') or '')[:220], det.get('type') or '', det.get('returnDate') or '', (i.get('date') or '')[:10]])
+        out['inj'][t.get('displayName')] = rows
+except Exception as e:
+    print('injuries failed', e, file=sys.stderr)
 out['credits_left'] = left
 json.dump(out, open(a.out, 'w'), separators=(',', ':'))
 print(len(out['events']), 'events', len(out['props']), 'player lines', 'credits left', left)
