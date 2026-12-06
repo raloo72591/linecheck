@@ -85,7 +85,8 @@ try:
                 name = (m.get('yes_sub_title') or m.get('title', '')).split(':')[0].strip()
                 fee = lambda p: (lambda x: x + .07 * x * (1 - x) if 0 < x < 1 else x)(float(p or 0))  # Kalshi taker fee
                 o, u = american(fee(m.get('yes_ask_dollars'))), american(fee(m.get('no_ask_dollars')))
-                if o is None and u is None: continue
+                ya, na = float(m.get('yes_ask_dollars') or 0), float(m.get('no_ask_dollars') or 0)
+                if not (.03 <= ya <= .97 and .03 <= na <= .97) or ya + na > 1.2: continue  # skip one-sided or very wide books
                 out['props'].setdefault(name + '|' + k, []).append(['kalshi', 'Kalshi', m['floor_strike'], o, u])
             cur = d.get('cursor')
             if not cur or not d.get('markets'): break
@@ -98,7 +99,7 @@ PAPI = 'https://gamma-api.polymarket.com'
 PPROP = re.compile(r"^(?P<name>[^:]+):\s*(?P<stat>points|rebounds|assists|threes|3-pointers|pts \+ reb \+ ast)[^0-9]*?(?P<line>\d+(?:\.\d)?)", re.I)
 PST = {'points': 'pts', 'rebounds': 'reb', 'assists': 'ast', 'threes': '3pm', '3-pointers': '3pm', 'pts + reb + ast': 'pra'}
 def pget(path, **q):
-    req = urllib.request.Request(PAPI + path + '?' + urllib.parse.urlencode(q), headers={'User-Agent': 'linecheck/1.0'})
+    req = urllib.request.Request(PAPI + path + '?' + urllib.parse.urlencode(q), headers={'User-Agent': 'Mozilla/5.0 (compatible; linecheck)', 'Accept': 'application/json'})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 def pjson(v):
