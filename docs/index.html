@@ -87,6 +87,14 @@ nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ln)}
 .st{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--soft)}.st-Out{background:var(--miss);color:#fff}.st-Doubtful{background:#d9822b;color:#fff}.st-Questionable,.st-DayToDay{background:#f2c14e;color:#222}
 .gday{font:700 24px 'Barlow Condensed',sans-serif;margin:18px 0 8px}.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px}
 @media(max-width:600px){.gg{grid-template-columns:minmax(0,1fr)}.mu2{grid-template-columns:minmax(0,1fr)}}
+.bestwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}.bestmain{grid-row:1;grid-column:1}
+.top10{grid-column:2;grid-row:1;position:sticky;top:12px;padding:14px}
+.top10 ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.top10 li{counter-increment:t;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:9px 0;border-top:1px solid var(--rule);cursor:pointer}
+.top10 li:hover .tn{color:var(--ln)}
+.top10 li::before{content:counter(t);grid-row:span 2;font:700 24px 'Barlow Condensed',sans-serif;color:var(--ln);text-align:center}
+.top10 .tn{font-weight:600;line-height:1.2}.top10 .tp{grid-column:2;font-size:14px;color:var(--mute)}.top10 .tr{grid-row:1/3;grid-column:3;text-align:right;line-height:1.15}.top10 .tr b{font:700 20px 'Barlow Condensed',sans-serif;display:block}.top10 .tr span{font-size:12px;color:var(--mute)}
+@media(max-width:1100px){.bestwrap{grid-template-columns:minmax(0,1fr)}.top10{grid-column:1;grid-row:1;position:static}.bestmain{grid-row:2}}
 footer{color:var(--mute);font-size:13px;padding:18px 0 40px}
 @media(max-width:980px){.ticket{grid-template-columns:repeat(2,minmax(0,1fr))}.ticket .search{grid-column:1/-1}.cols{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:13px}.tile .v{font-size:28px}}
@@ -99,7 +107,7 @@ footer{color:var(--mute);font-size:13px;padding:18px 0 40px}
 <div id="load">Loading NBA game logs…</div>
 <main id="app" hidden>
 <nav class="tabs"><a href="#best">Best lines</a><a href="#research">Research a line</a><a href="#games">Injuries and lineups</a></nav>
-<section id="v-best">
+<section id="v-best"><div class="bestwrap"><aside class="top10 card" aria-labelledby="t10h"><h3 id="t10h">Top 10 plays today</h3><p class="note" id="t10n"></p><ol id="t10"></ol></aside><div class="bestmain">
  <div class="hero"><h2>Best lines right now</h2><span class="chip" id="bcount"></span></div>
  <p class="note" style="margin:0 0 10px">Every open Kalshi player line, scored on recent form, home or away, head to head, starting role, teammates out and the opponent's defense against that position. Click a card for the full breakdown.</p>
  <div class="filters"><span class="seg wrapseg" id="bfm"></span>
@@ -108,7 +116,7 @@ footer{color:var(--mute);font-size:13px;padding:18px 0 40px}
   <label class="tog"><input type="checkbox" id="bfq" checked> Hide injured players</label></div>
  <div class="cards" id="cards"></div>
  <p class="note">A big gap between our chance and the price can mean news the stats don't show yet. Check before betting.</p>
-</section>
+</div></div></section>
 <section id="v-games" hidden><div class="hero"><h2>Injuries and projected lineups</h2></div><p class="note">Projected starters are the last game's starters with injured players swapped for the next man up. Injury report from ESPN.</p><div id="glist"></div></section>
 <section id="v-research" hidden>
 <form class="ticket" id="tk" autocomplete="off">
@@ -204,7 +212,7 @@ async function load(){
  if(O)for(const [k,v] of Object.entries(O.props||{})){const [nm,m]=k.split('|');(OP[norm(nm)+'|'+m]=OP[norm(nm)+'|'+m]||[]).push(...v)}
  $('load').hidden=true;$('app').hidden=false;
  const tr=store.get();if(tr.length)Object.assign(st,tr[0]);else{st.id=P[0][0]}
- buildDerived();buildBest();pick(st.kind,st.id,true);renderBest();route();
+ buildDerived();buildBest();pick(st.kind,st.id,true);renderBest();renderTop10();route();
 }
 function todayKey(){const d=new Date();return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
 function teamOf(){return st.kind=='p'?byId[st.id][2]:st.id}
@@ -417,6 +425,15 @@ function buildBest(){
  CANDS=Object.values(best).filter(c=>c.edge>0);
 }
 let bf={m:'all',sort:'edge',q:1,game:'',n:24};
+function renderTop10(){
+ if(!CANDS.length){$('t10').innerHTML='<li class="note" style="display:block">No priced lines yet.</li>';return}
+ const days=[...new Set(CANDS.map(c=>c.gd))].sort(),d=days.includes(todayKey())?todayKey():days[0];
+ const seen=new Set(),L=CANDS.filter(c=>c.gd==d&&!c.inj&&c.prob>=.55).sort((a,b)=>(b.edge*0.7+b.prob*0.3)-(a.edge*0.7+a.prob*0.3)).filter(c=>!seen.has(c.p[0])&&seen.add(c.p[0])).slice(0,10);
+ $('t10n').textContent=(d==todayKey()?'Today':ds(d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))+'. Ranked by edge over the Kalshi price, weighted toward likely hits (our chance 55% or better), one per player, injured players left out.';
+ $('t10').innerHTML=L.map((c,i)=>`<li data-i="${i}" tabindex="0"><span class="tn">${esc(c.p[1])} <span class="note">${c.home?'vs':'@'} ${esc(c.opp)}</span></span><span class="tp">${c.side=='o'?'Over':'Under'} ${c.line} ${esc(MKTN[c.m])}</span><span class="tr"><b>${esc(amer(c.price))}</b><span>${Math.round(c.prob*100)}% · <span class="g">+${Math.round(c.edge*100)}</span></span></span></li>`).join('')||'<li class="note" style="display:block">No strong plays yet.</li>';
+ $('t10').onclick=e=>{const li=e.target.closest('li[data-i]');if(li)openCand(L[+li.dataset.i])};
+ $('t10').onkeydown=e=>{if(e.key=='Enter'){const li=e.target.closest('li[data-i]');if(li)openCand(L[+li.dataset.i])}};
+}
 function renderBest(){
  const el=$('cards');
  if(!O){el.innerHTML='<p class="empty">Live Kalshi prices are not loaded yet.</p>';return}
