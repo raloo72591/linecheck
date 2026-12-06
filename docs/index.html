@@ -12,15 +12,15 @@
    PICTURE: the game-by-game bar chart with the line drawn through it.
    COLOUR and TYPE: white or near-black, basketball orange for the line, green hit, red miss. Barlow Condensed figures, Barlow text.
    LAYOUT: ticket controls, hit-rate strip, big chart, then splits, alt lines, log, tracked lines. */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0f1113);--card:light-dark(#fff,#171a1d);--ink:light-dark(#121416,#eef0f2);--mute:light-dark(#5f666d,#9aa3ab);--rule:light-dark(#e3e1dc,#2a2f34);--ln:#f26a1b;--hit:light-dark(#11904a,#2fbf6a);--miss:light-dark(#d33a2c,#f0604f);--mid:light-dark(#8a8f94,#7d858c);--soft:light-dark(#f2f0eb,#1e2226)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark;--bg:light-dark(#fbfaf7,#0f1113);--card:light-dark(#fff,#171a1d);--ink:light-dark(#121416,#eef0f2);--mute:light-dark(#5f666d,#9aa3ab);--rule:light-dark(#e3e1dc,#2a2f34);--ln:#f26a1b;--hit:light-dark(#11904a,#2fbf6a);--miss:light-dark(#d33a2c,#f0604f);--mid:light-dark(#8a8f94,#7d858c);--soft:light-dark(#f2f0eb,#1e2226)}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
 header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:18px 0 10px}
 header h1{font:700 30px/1 'Barlow Condensed',sans-serif;margin:0}header h1 b{color:var(--ln)}
 .note{color:var(--mute);font-size:14px}
-.ticket{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.3fr) auto minmax(0,.8fr) minmax(0,.8fr) auto;gap:10px;align-items:end}
+.ticket{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.3fr) minmax(0,.8fr) auto;gap:10px;align-items:end}
 label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px;font-weight:500}
 input,select,button{font:inherit;font-size:16px;color:var(--ink)}
 input,select{width:100%;height:44px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);padding:0 12px}
@@ -114,12 +114,11 @@ footer{color:var(--mute);font-size:13px;padding:18px 0 40px}
 <form class="ticket" id="tk" autocomplete="off">
  <div class="search"><label for="q">Player or team</label><input id="q" placeholder="Search e.g. Brunson or Knicks" role="combobox" aria-expanded="false" aria-controls="dd"><div class="dd" id="dd" role="listbox"></div></div>
  <div><label for="mkt">Market</label><select id="mkt"></select></div>
- <div><label>Side</label><div class="seg" id="side"><button type="button" data-v="o" aria-pressed="true">Over</button><button type="button" data-v="u" aria-pressed="false">Under</button></div></div>
  <div><label for="line">Line</label><input id="line" type="number" step="0.5" inputmode="decimal"></div>
- <div><label for="odds">Odds</label><input id="odds" type="number" step="1" value="-110" inputmode="numeric"></div>
+<input id="odds" type="hidden" value="-110"><div id="side" hidden><button type="button" data-v="o"></button><button type="button" data-v="u"></button></div>
  <div><label>&nbsp;</label><button type="button" class="primary" id="save">Track line</button></div>
 </form>
-<div class="filters">
+<div class="filters" hidden>
  <span><label for="fopp">Opponent</label><select id="fopp"></select></span>
  <span><label>Venue</label><span class="seg" id="fven" style="display:inline-flex"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="h" aria-pressed="false">Home</button><button type="button" data-v="a" aria-pressed="false">Away</button></span></span>
  <span id="wowrap"><label for="fwo">Without</label><select id="fwo"></select></span>
@@ -272,11 +271,10 @@ function trend(fr,cur){
  const l5=rate(fr.slice(-5)).avg,se=rate(cur.length?cur:fr).avg,ip=implied(+st.odds),l20=rate(fr.slice(-20)),sz=rate(cur);
  const dir=l5!=null&&se!=null?(l5>se?'up':'down'):'';
  const edge=(p,n)=>p==null?'–':`<span class="${p/100>ip?'g':'r'}">${p>ip*100?'+':''}${Math.round(p-ip*100)} pts</span>`;
- $('trend').innerHTML=`<h3>Trend and value</h3>
+ $('trend').innerHTML=`<h3>Trend</h3>
  <p><span class="big ${s?'g':'r'}">${s?s:ms}</span> ${s?'straight hits':'straight misses'}</p>
  <p>Last 5 average <b>${fmt(l5)}</b> vs ${cur.length?'season':'all'} <b>${fmt(se)}</b>${dir?` <span class="${(dir=='up')==(st.side=='o')?'g':'r'}">(trending ${dir})</span>`:''}</p>
- <p>Odds ${esc(st.odds>0?'+'+st.odds:st.odds)} need <b>${ip?(ip*100).toFixed(1)+'%':'–'}</b> to break even.</p>
- <table><tr><th>Sample</th><th>Hit</th><th>Edge</th></tr><tr><td>Last 20</td><td>${l20.p??'–'}%</td><td>${edge(l20.p)}</td></tr><tr><td>Season</td><td>${sz.p??'–'}%</td><td>${edge(sz.p)}</td></tr></table>`;
+ `;
 }
 function splits(fr){
  const tr=teamRows[teamOf()]||[];const tIdx={};tr.forEach((r,i)=>tIdx[r.g]=i);
@@ -339,7 +337,7 @@ function search(){const q=$('q').value.trim().toLowerCase();if(!q){$('dd').class
  hits=[...tt,...pp].slice(0,10);act=0;
  $('dd').innerHTML=hits.length?hits.map((h,i)=>`<button type="button" role="option" data-i="${i}" class="${i?'':'act'}"><span>${esc(h[2])}</span><small>${esc(h[3])}</small></button>`).join(''):'<p class="note" style="padding:8px 12px;margin:0">No match</p>';
  $('dd').classList.add('on');$('q').setAttribute('aria-expanded','true')}
-function choose(i){const h=hits[i];if(!h)return;$('dd').classList.remove('on');$('q').setAttribute('aria-expanded','false');st.wo='';pick(h[0],h[1],false)}
+function choose(i){const h=hits[i];if(!h)return;$('dd').classList.remove('on');$('q').setAttribute('aria-expanded','false');st.wo='';st.side='o';pick(h[0],h[1],false)}
 $('q').addEventListener('input',search);
 $('q').addEventListener('focus',()=>$('q').select());
 $('q').addEventListener('keydown',e=>{const b=[...$('dd').querySelectorAll('button')];if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();act=(act+(e.key=='ArrowDown'?1:-1)+b.length)%b.length;b.forEach((x,i)=>x.classList.toggle('act',i==act))}else if(e.key=='Enter'){e.preventDefault();choose(act)}else if(e.key=='Escape'){$('dd').classList.remove('on')}});
