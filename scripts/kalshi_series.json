@@ -1,0 +1,6435 @@
+[
+{
+"t": "KXEPL2HSPREAD",
+"title": "2nd Half Spread",
+"n": 6,
+"ex": [
+"Tottenham wins by more than 1.5 goals in the 2nd Half",
+"Arsenal wins by more than 1.5 goals in the 2nd Half"
+],
+"strike": "greater",
+"yes": "Tottenham wins the 2H by more than 1.5 goals"
+},
+{
+"t": "KXNFLCHAMPDIVISION",
+"title": "Division of NFL Champion",
+"n": 8,
+"ex": [
+"NFC West wins the 2027 Pro Football Championship",
+"NFC South wins the 2027 Pro Football Championship"
+],
+"strike": "custom",
+"yes": "NFC West"
+},
+{
+"t": "KXNFLFFLEADERTOP",
+"title": "Top Fantasy",
+"n": 200,
+"ex": [
+"Will Justice Hill be a top 5 fantasy RB in the 2026-27 Pro Football regular season?",
+"Will Justice Hill be a top 3 fantasy RB in the 2026-27 Pro Football regular season?"
+],
+"strike": "structured",
+"yes": "Justice Hill"
+},
+{
+"t": "KXNBARECORD",
+"title": "Pro Basketball Best/Worst Regular Season Record",
+"n": 60,
+"ex": [
+"Will Washington have the worst regular season record in the 2026-27 season?",
+"Will Utah have the worst regular season record in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNBAPOSTASREC",
+"title": "NBA Best Record by All-Star Break",
+"n": 30,
+"ex": [
+"Best record going into the All-Star break: Washington",
+"Best record going into the All-Star break: Utah"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNFLNFCEAST",
+"title": "National Football Conference East Winner",
+"n": 4,
+"ex": [
+"Will Washington win the Pro Football NFC East Division?",
+"Will Philadelphia win the Pro Football NFC East Division?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNFLWORSTTOFIRST",
+"title": "Pro Football Worst in Division to First",
+"n": 1,
+"ex": [
+"Will any team that finished in 4th place within their division during the 2025-26 Pro Football regular season finish in 1st place within their division during the 2026-27 regular season?"
+],
+"strike": null,
+"yes": "Any team to go from worst to first in their division"
+},
+{
+"t": "KXSERIEAFTTS",
+"title": "First Team to Score",
+"n": 18,
+"ex": [
+"Will no goal be scored?",
+"Will ACF Fiorentina record the first goal of the game?"
+],
+"strike": "structured",
+"yes": "No Goal"
+},
+{
+"t": "KXSOCCERRETIRE",
+"title": "Soccer Retire",
+"n": 13,
+"ex": [
+"Will Thiago Silva announce his retirement from soccer before Jul 1, 2027?",
+"Will Sergio Ramos announce his retirement from soccer before Jul 1, 2027?"
+],
+"strike": "custom",
+"yes": "Thiago Silva"
+},
+{
+"t": "KXNBA2H",
+"title": "NBA 2nd Half Winner",
+"n": 33,
+"ex": [
+"Tie in the 2nd half",
+"New Orleans wins the 2nd half"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXSERIEAPOINTMARGIN",
+"title": "Serie A Champion Winning Margin",
+"n": 6,
+"ex": [
+"Will the Serie A champion win by 15+ points?",
+"Will the Serie A champion win by 8 to 10 points?"
+],
+"strike": "greater_or_equal",
+"yes": "15+ points"
+},
+{
+"t": "KXUELSPREAD",
+"title": "Europa League Spread",
+"n": 72,
+"ex": [
+"Torreense wins by more than 2.5 goals?",
+"Torreense wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Torreense wins by more than 2.5 goals"
+},
+{
+"t": "KXEPL1HTOTAL",
+"title": "EPL 1st Half Total",
+"n": 12,
+"ex": [
+"Over 3.5 1H goals scored",
+"Over 2.5 1H goals scored"
+],
+"strike": "greater",
+"yes": "Over 3.5 1H goals scored"
+},
+{
+"t": "KXNBA1HSPREAD",
+"title": "NBA 1st Half Spread",
+"n": 114,
+"ex": [
+"Minnesota wins the 1st half by over 8.5 points",
+"Minnesota wins the 1st half by over 6.5 points"
+],
+"strike": "greater",
+"yes": "Minnesota wins by over 8.5 points"
+},
+{
+"t": "KXNFLFIRSTTD",
+"title": "Pro Football First Touchdown",
+"n": 200,
+"ex": [
+"No Touchdown: 1st Touchdown",
+"NE Patriots D/ST: 1st Touchdown"
+],
+"strike": "structured",
+"yes": "No Touchdown"
+},
+{
+"t": "KXNFLWINS",
+"title": "Pro Football Wins",
+"n": 184,
+"ex": [
+"Will the Indianapolis pro football team win at least 8 games this season?",
+"Will the Indianapolis pro football team win at least 7 games this season?"
+],
+"strike": "greater_or_equal",
+"yes": "8+ wins"
+},
+{
+"t": "KXBBSERIEAGAME",
+"title": "Italy Serie A Game",
+"n": 14,
+"ex": [
+"Virtus Bologna wins",
+"Universo Treviso Basket wins"
+],
+"strike": "structured",
+"yes": "Virtus Bologna"
+},
+{
+"t": "KXUCLLEAGUE",
+"title": "League to Win UEFA Champions League",
+"n": 16,
+"ex": [
+"Will a team from Slovak Super Liga win the Champions League?",
+"Will a team from Eliteserien win the Champions League?"
+],
+"strike": "custom",
+"yes": "Slovak Super Liga"
+},
+{
+"t": "KXNBACUPGROUPWIN",
+"title": "NBA Cup Group to Win",
+"n": 6,
+"ex": [
+"Group to Win: West Group C",
+"Group to Win: West Group B"
+],
+"strike": "custom",
+"yes": "West Group C"
+},
+{
+"t": "KXNFLBOTH",
+"title": "Pro Football Both Teams to Score Points",
+"n": 52,
+"ex": [
+"Both teams score at least 35 points",
+"Both teams score at least 28 points"
+],
+"strike": "greater_or_equal",
+"yes": "35+ points"
+},
+{
+"t": "KXLIGAMX1HTOTAL",
+"title": "1st Half Total",
+"n": 4,
+"ex": [
+"Over 3.5 1H goals scored",
+"Over 2.5 1H goals scored"
+],
+"strike": "greater",
+"yes": "Over 3.5 1H goals scored"
+},
+{
+"t": "KXLIGAMX1HBTTS",
+"title": "1st Half BTTS",
+"n": 1,
+"ex": [
+"Both teams score in the 1st Half?"
+],
+"strike": null,
+"yes": "1st Half: Both Teams To Score"
+},
+{
+"t": "KXNFLMATCHUP",
+"title": "Pro Football Matchups",
+"n": 200,
+"ex": [
+"2026-27 NFC Championship Matchup: Tampa Bay vs Washington",
+"2026-27 NFC Championship Matchup: San Francisco vs Washington"
+],
+"strike": "custom",
+"yes": "Tampa Bay vs Washington"
+},
+{
+"t": "KXNBAHUSTLE",
+"title": "NBA Hustle Award",
+"n": 75,
+"ex": [
+"Pro Basketball Hustle Award: Zach Edey",
+"Pro Basketball Hustle Award: Walker Kessler"
+],
+"strike": "structured",
+"yes": "Zach Edey"
+},
+{
+"t": "KXLEADERNFLAPYDS",
+"title": "Pro Football All-Purpose Yards Leader",
+"n": 35,
+"ex": [
+"Will Seth McGowan lead Pro Football in all-purpose yards for the 2026-27 regular season?",
+"Will Myles Price lead Pro Football in all-purpose yards for the 2026-27 regular season?"
+],
+"strike": "structured",
+"yes": "Seth McGowan"
+},
+{
+"t": "KXLIGAMXGAME",
+"title": "Liga MX Game",
+"n": 3,
+"ex": [
+"Reg Time: Tie is the result",
+"Reg Time: Monterrey wins"
+],
+"strike": "structured",
+"yes": "Reg Time: Tie"
+},
+{
+"t": "KXNBAWEST",
+"title": "Pro Basketball Western Conference Champion",
+"n": 15,
+"ex": [
+"Will Utah win the Pro Basketball Western Conference Finals in the 2026-27 season?",
+"Will San Antonio win the Pro Basketball Western Conference Finals in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Utah"
+},
+{
+"t": "KXBUNDESLIGATEAMTOTAL",
+"title": "Team Total",
+"n": 12,
+"ex": [
+"Will Stuttgart score over 2.5 goals?",
+"Will Stuttgart score over 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Stuttgart over 2.5 goals"
+},
+{
+"t": "KXNFLTEAMPTS",
+"title": "Who will most/least points in Regular Season",
+"n": 64,
+"ex": [
+"Will Washington be the lowest scoring team?",
+"Will Tennessee be the lowest scoring team?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXLALIGA1HTOTAL",
+"title": "1st Half Total",
+"n": 20,
+"ex": [
+"Over 3.5 1H goals scored",
+"Over 2.5 1H goals scored"
+],
+"strike": "greater",
+"yes": "Over 3.5 1H goals scored"
+},
+{
+"t": "KXLIGUE1TEAMPOINTS",
+"title": "Team Points",
+"n": 72,
+"ex": [
+"Will Toulouse finish the 2026-27 Ligue 1 season with 55+ points?",
+"Will Toulouse finish the 2026-27 Ligue 1 season with 50+ points?"
+],
+"strike": "structured",
+"yes": "Toulouse: 55+ Points"
+},
+{
+"t": "KXEPLTOTAL",
+"title": "English Premier League Total Goals",
+"n": 42,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Over 5.5 goals scored"
+},
+{
+"t": "KXNFLPASSATT",
+"title": "Pro Football Passing Attempts",
+"n": 75,
+"ex": [
+"Sam Darnold: 36+ passing attempts",
+"Sam Darnold: 31+ passing attempts"
+],
+"strike": "greater",
+"yes": "Sam Darnold: 36+"
+},
+{
+"t": "KXFACUPBTTS",
+"title": "BTTS",
+"n": 4,
+"ex": [
+"Reg Time: Both Teams To Score",
+"Reg Time: Both Teams To Score"
+],
+"strike": null,
+"yes": "Reg Time: Both Teams To Score"
+},
+{
+"t": "KXNBAMATCHUP",
+"title": "NBA Matchup",
+"n": 200,
+"ex": [
+"Pro Basketball Cup Finals Matchup: Boston vs San Antonio",
+"Pro Basketball Cup Finals Matchup: Boston vs Memphis"
+],
+"strike": "custom",
+"yes": "Boston vs San Antonio"
+},
+{
+"t": "KXNFLPROOTY",
+"title": "Pro Football Protector of the Year",
+"n": 40,
+"ex": [
+"Will Amarius Mims win the Protector of the Year?",
+"Will Armand Membou win the Protector of the Year?"
+],
+"strike": "structured",
+"yes": "Amarius Mims"
+},
+{
+"t": "KXNFLHIGHSCORE",
+"title": "Pro Football Highest Scoring Game",
+"n": 4,
+"ex": [
+"Will there be a game with over 109.5 total points scored in the 2026-27 Pro Football regular season?",
+"Will there be a game with over 104.5 total points scored in the 2026-27 Pro Football regular season?"
+],
+"strike": "greater",
+"yes": "Over 109.5 points scored"
+},
+{
+"t": "KXBUNDESLIGA2HTOTAL",
+"title": "2nd Half Total",
+"n": 6,
+"ex": [
+"Over 2.5 2H goals scored",
+"Over 1.5 2H goals scored"
+],
+"strike": "greater",
+"yes": "Over 2.5 2H goals scored"
+},
+{
+"t": "KXBUNDESLIGAGAME",
+"title": "Bundesliga Game",
+"n": 60,
+"ex": [
+"Stuttgart wins",
+"Tie is the result"
+],
+"strike": "structured",
+"yes": "Stuttgart"
+},
+{
+"t": "KXNFLFFWEEKTOP",
+"title": "Weekly Fantasy Football Top Players",
+"n": 128,
+"ex": [
+"Xavier Smith: Top 5 WR in fantasy points for Week 13?",
+"Tutu Atwell: Top 5 WR in fantasy points for Week 13?"
+],
+"strike": "structured",
+"yes": "Xavier Smith"
+},
+{
+"t": "KXNFLOPOTY",
+"title": "AP Pro Football Offensive Player Of The Year",
+"n": 70,
+"ex": [
+"Will Chuba Hubbard win the Offensive Player of the Year?",
+"Will Jaylen Warren win the Offensive Player of the Year?"
+],
+"strike": "structured",
+"yes": "Chuba Hubbard"
+},
+{
+"t": "KXNFLLONGRSH",
+"title": "Longest Rush",
+"n": 57,
+"ex": [
+"Brock Purdy: longest rush over 9.5 yards",
+"Kedon Slovis: longest rush over 5.5 yards"
+],
+"strike": "greater",
+"yes": "Brock Purdy: over 9.5 yards"
+},
+{
+"t": "KXNBATRADE",
+"title": "Pro Basketball Trade",
+"n": 46,
+"ex": [
+"Will Stephen Curry be traded after Issuance and before Feb 12, 2027?",
+"Will Nikola Joki\u0107 be traded after Issuance and before Feb 12, 2027?"
+],
+"strike": "structured",
+"yes": "Stephen Curry"
+},
+{
+"t": "KXNBASEATTLE",
+"title": "Seattle NBA team",
+"n": 1,
+"ex": [
+"Will a Seattle NBA team play a game before 2030?"
+],
+"strike": null,
+"yes": "Before 2030"
+},
+{
+"t": "KXNBACUP1STTEAM",
+"title": "NBA Cup All-Tournament Team",
+"n": 91,
+"ex": [
+"Pro Basketball Cup All-Tournament Team Selection: Isaiah Joe",
+"Pro Basketball Cup All-Tournament Team Selection: Onyeka Okongwu"
+],
+"strike": "structured",
+"yes": "Isaiah Joe"
+},
+{
+"t": "KXNFLNFCWEST",
+"title": "National Football Conference West Winner",
+"n": 4,
+"ex": [
+"Will San Francisco win the Pro Football NFC West Division?",
+"Will Seattle win the Pro Football NFC West Division?"
+],
+"strike": "structured",
+"yes": "San Francisco"
+},
+{
+"t": "KXMLSTEAMTOTAL",
+"title": "Team Total",
+"n": 18,
+"ex": [
+"Will Vancouver score over 2.5 goals?",
+"Will Vancouver score over 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Reg Time: Vancouver over 2.5 goals"
+},
+{
+"t": "KXEPLRELEGATION",
+"title": "English Premier League Relegation",
+"n": 20,
+"ex": [
+"Will Tottenham be relegated from EPL in 2026-27 Season?",
+"Will Sunderland be relegated from EPL in 2026-27 Season?"
+],
+"strike": "structured",
+"yes": "Tottenham"
+},
+{
+"t": "KXLIGAMXWGAME",
+"title": "Liga MX Women Game",
+"n": 3,
+"ex": [
+"Tie is the result",
+"CF Monterrey (women) wins"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXNBANEXTGOVERNOR",
+"title": "Pro Basketball Next Governor",
+"n": 6,
+"ex": [
+"Todd Boehly to be the next governor of Los Angeles L before Jan 1, 2027",
+"Any other person (excluding Jeanie Buss) to be the next governor of Los Angeles L before Jan 1, 2027"
+],
+"strike": "custom",
+"yes": "Todd Boehly"
+},
+{
+"t": "KXNBA1QSPREAD",
+"title": "NBA 1st Quarter Spread",
+"n": 78,
+"ex": [
+"Minnesota wins 1Q by over 8.5 points",
+"Minnesota wins 1Q by over 6.5 points"
+],
+"strike": "greater",
+"yes": "Minnesota wins by over 8.5 points"
+},
+{
+"t": "KXNFLBUCKAIKMANSB",
+"title": "Buck and Aikman",
+"n": 1,
+"ex": [
+"Will Joe Buck and Troy Aikman call the Pro Football Championship Game together?"
+],
+"strike": null,
+"yes": "Buck and Aikman call the game together"
+},
+{
+"t": "KXNFL3QTOTAL",
+"title": "Pro Football 3rd Quarter Total",
+"n": 130,
+"ex": [
+"Will there be over 7.5 3Q points scored?",
+"Will there be over 6.5 3Q points scored?"
+],
+"strike": "greater",
+"yes": "Over 7.5 points"
+},
+{
+"t": "KXMLSCUP",
+"title": "MLS Cup champion",
+"n": 18,
+"ex": [
+"Will Vancouver win the MLS Cup?",
+"Will Saint Louis win the MLS Cup?"
+],
+"strike": "structured",
+"yes": "Vancouver"
+},
+{
+"t": "KXWNBAMVP",
+"title": "WNBA Most Valuable Player",
+"n": 83,
+"ex": [
+"2027 Women's Pro Basketball Most Valuable Player: Veronica Burton",
+"2027 Women's Pro Basketball Most Valuable Player: Tiffany Hayes"
+],
+"strike": "structured",
+"yes": "Veronica Burton"
+},
+{
+"t": "KXNBACENTRAL",
+"title": "Pro Basketball Central Division Winner",
+"n": 5,
+"ex": [
+"Will Milwaukee be the Central Division winner in the 2026-27 season?",
+"Will Indiana be the Central Division winner in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Milwaukee"
+},
+{
+"t": "KXLIGUE12H",
+"title": "2nd Half Winner",
+"n": 9,
+"ex": [
+"Tie 2nd Half",
+"Marseille wins 2nd Half"
+],
+"strike": "structured",
+"yes": "Tie 2nd Half"
+},
+{
+"t": "KXNFL2HSPREAD",
+"title": "Pro Football 2nd Half Spread",
+"n": 200,
+"ex": [
+"Seattle wins 2H by over 7.5 points?",
+"Seattle wins 2H by over 6.5 points?"
+],
+"strike": "greater",
+"yes": "Seattle wins by over 7.5 points"
+},
+{
+"t": "KXUCLROUND",
+"title": "Round Qualifiers",
+"n": 144,
+"ex": [
+"Will Villarreal qualify for the Champions League Final?",
+"Will Viking qualify for the Champions League Final?"
+],
+"strike": "structured",
+"yes": "Villarreal"
+},
+{
+"t": "KXNFL2HTOTAL",
+"title": "Pro Football 2nd Half Total",
+"n": 179,
+"ex": [
+"Will there be over 7.5 2H points scored?",
+"Will there be over 42.5 2H points scored?"
+],
+"strike": "greater",
+"yes": "Over 7.5 points"
+},
+{
+"t": "KXNBASTADIUM",
+"title": "NBA Stadium Completion",
+"n": 1,
+"ex": [
+"Will Harris Blitzer Sports & Entertainment and Comcast Spectacor complete the new Flyers/Philadelphia Pro Basketball arena in the South Philadelphia Sports Complex before May 1, 2030?"
+],
+"strike": null,
+"yes": "Before May 1, 2030"
+},
+{
+"t": "KXLIGAMXTEAMTOTAL",
+"title": "Team Total",
+"n": 6,
+"ex": [
+"Will Monterrey score over 2.5 goals?",
+"Will Monterrey score over 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Reg Time: Monterrey over 2.5 goals"
+},
+{
+"t": "KXEPLPOINTMARGIN",
+"title": "English Premier League Champion Winning Margin",
+"n": 6,
+"ex": [
+"Will the EPL champion win by 15+ points?",
+"Will the EPL champion win by 9 to 14 points?"
+],
+"strike": "greater_or_equal",
+"yes": "15+ points"
+},
+{
+"t": "KXNFLCOACHOUT",
+"title": "NFL Coaches Fired",
+"n": 32,
+"ex": [
+"Zac Taylor out before Mar 1, 2027",
+"Todd Monken out before Mar 1, 2027"
+],
+"strike": "custom",
+"yes": "Zac Taylor"
+},
+{
+"t": "KXNFLNFCSOUTH",
+"title": "National Football Conference South Winner",
+"n": 4,
+"ex": [
+"Will Tampa Bay win the Pro Football NFC South Division?",
+"Will New Orleans win the Pro Football NFC South Division?"
+],
+"strike": "structured",
+"yes": "Tampa Bay"
+},
+{
+"t": "KXNCAAFCONFLEAVE",
+"title": "College Football Conference Leave",
+"n": 68,
+"ex": [
+"Will LSU leave the SEC before Jan 1, 2027?",
+"Will West Virginia leave the Big 12 before Jul 1, 2027?"
+],
+"strike": "structured",
+"yes": "LSU"
+},
+{
+"t": "KXBUNDESLIGA1HBTTS",
+"title": "1st Half BTTS",
+"n": 2,
+"ex": [
+"Both teams score in the 1st Half?",
+"Both teams score in the 1st Half?"
+],
+"strike": null,
+"yes": "1st Half: Both Teams To Score"
+},
+{
+"t": "KXNFLSEASONPASSYDS",
+"title": "Passing Yards",
+"n": 115,
+"ex": [
+"Will Tyler Shough record 3000+ passing yards during 2026-27 Pro Football regular season?",
+"Will Trevor Lawrence record 3000+ passing yards during 2026-27 Pro Football regular season?"
+],
+"strike": "structured",
+"yes": "Tyler Shough"
+},
+{
+"t": "KXNFLSEASONRECTD",
+"title": "Receiving Touchdowns",
+"n": 165,
+"ex": [
+"Will Zay Flowers record 14+ receiving touchdowns during the 2026-27 Pro Football regular season?",
+"Will Tetairoa McMillan record 14+ receiving touchdowns during the 2026-27 Pro Football regular season?"
+],
+"strike": "structured",
+"yes": "Zay Flowers"
+},
+{
+"t": "KXNFLTEAMTOTAL",
+"title": "Pro Football Team Total Points",
+"n": 200,
+"ex": [
+"Seattle over 7.5 points scored",
+"Seattle over 42.5 points scored"
+],
+"strike": "greater",
+"yes": "Seattle over 7.5 points"
+},
+{
+"t": "KXNBANEXTCOACH",
+"title": "NBA Next Head Coach",
+"n": 58,
+"ex": [
+"Next Head Coach of Sacramento Pro Basketball: Wes Unseld Jr.",
+"Next Head Coach of Sacramento Pro Basketball: Tom Thibodeau"
+],
+"strike": "custom",
+"yes": "Wes Unseld Jr."
+},
+{
+"t": "KXEPLCORNERS",
+"title": "EPL Corners",
+"n": 15,
+"ex": [
+"9+ total corners",
+"8+ total corners"
+],
+"strike": "greater_or_equal",
+"yes": "9+ corners"
+},
+{
+"t": "KXNFLWEEKMOSTPASSYDS",
+"title": "Weekly Most Passing Yards",
+"n": 21,
+"ex": [
+"Jayden Daniels: most passing yards in Pro Football Week 13",
+"Cam Ward: most passing yards in Pro Football Week 13"
+],
+"strike": "structured",
+"yes": "Jayden Daniels"
+},
+{
+"t": "KXNFLWINS-ANY",
+"title": "Pro football wins any team",
+"n": 2,
+"ex": [
+"Will any Pro Football team win at least 16 games this regular season?",
+"Will any Pro Football team win at least 15 games this regular season?"
+],
+"strike": "greater_or_equal",
+"yes": "16+ wins"
+},
+{
+"t": "KXBUNDESLIGATOP",
+"title": "Bundesliga Top Finishers",
+"n": 18,
+"ex": [
+"Will Stuttgart finish in the top 4 in the Bundesliga season?",
+"Will Union Berlin finish in the top 4 in the Bundesliga season?"
+],
+"strike": "structured",
+"yes": "Stuttgart"
+},
+{
+"t": "KXEREDIVISIEGAME",
+"title": "Eredivisie Game",
+"n": 36,
+"ex": [
+"Tie is the result",
+"Telstar wins"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXNBAEUROPEANNOUNCE",
+"title": "NBA Europe Inaugural Season Being Announced",
+"n": 5,
+"ex": [
+"NBA Europe's inaugural season announced before Jan 1, 2028",
+"NBA Europe's inaugural season announced before Oct 1, 2027"
+],
+"strike": "custom",
+"yes": "Before Jan 1, 2028"
+},
+{
+"t": "KXNFLPASSINTPROT",
+"title": "Passing Interceptions Protected",
+"n": 75,
+"ex": [
+"Sam Darnold: 3+ passing interceptions (Protected)",
+"Sam Darnold: 2+ passing interceptions (Protected)"
+],
+"strike": "greater",
+"yes": "Sam Darnold: 3+"
+},
+{
+"t": "KXLALIGA2TOTAL",
+"title": "Point Total",
+"n": 30,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Over 5.5 goals scored"
+},
+{
+"t": "KXNFLSFTY",
+"title": "Pro Football Safety",
+"n": 13,
+"ex": [
+"Will a safety occur in the game?",
+"Will a safety occur in the game?"
+],
+"strike": "greater",
+"yes": "Safety"
+},
+{
+"t": "KXBUNDESLIGASPREAD",
+"title": "Bundesliga Spread",
+"n": 32,
+"ex": [
+"Frankfurt wins by more than 2.5 goals?",
+"Frankfurt wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Frankfurt wins by more than 2.5 goals"
+},
+{
+"t": "KXLIGAMXBTTS",
+"title": "Liga MX BTTS",
+"n": 1,
+"ex": [
+"Reg Time: Both Teams To Score"
+],
+"strike": null,
+"yes": "Reg Time: Both Teams To Score"
+},
+{
+"t": "KXLIGUE1LEADER",
+"title": "Ligue 1 Leader",
+"n": 22,
+"ex": [
+"Will Yann Gboho lead Ligue 1 in goals for the 2026-27 season?",
+"Will Santiago Hidalgo lead Ligue 1 in goals for the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Yann Gboho"
+},
+{
+"t": "KXNFLDRAFTTOP",
+"title": "Pro Football Top Draft",
+"n": 38,
+"ex": [
+"Will Zereoue Williams be a top 5 draft pick in 2027?",
+"Will Xavier Gilliam be a top 5 draft pick in 2027?"
+],
+"strike": "custom",
+"yes": "Zereoue Williams"
+},
+{
+"t": "KXMLS1HBTTS",
+"title": "1st Half BTTS",
+"n": 3,
+"ex": [
+"Both teams score in the 1st Half?",
+"Both teams score in the 1st Half?"
+],
+"strike": null,
+"yes": "1st Half: Both Teams To Score"
+},
+{
+"t": "KXNFLH2HWINS",
+"title": "Pro Football Head-to-Head Win Totals",
+"n": 22,
+"ex": [
+"Will New York G record more wins than Atlanta in the 2026-27 Pro Football regular season?",
+"Will Atlanta record more wins than New York G in the 2026-27 Pro Football regular season?"
+],
+"strike": "structured",
+"yes": "New York G"
+},
+{
+"t": "KXNBASTOCK",
+"title": "NBA Player Steals + Blocks",
+"n": 21,
+"ex": [
+"Jaxson Hayes: 3+ combined steals and blocks",
+"Jaxson Hayes: 2+ combined steals and blocks"
+],
+"strike": "greater",
+"yes": "Jaxson Hayes: 3+"
+},
+{
+"t": "KXNFLMOSTRECYDS",
+"title": "Pro Football Most Receiving Yards",
+"n": 112,
+"ex": [
+"Keenan Allen: most receiving yards in the SF vs NYG game",
+"Jordan Watkins: most receiving yards in the SF vs NYG game"
+],
+"strike": "structured",
+"yes": "Keenan Allen"
+},
+{
+"t": "KXUCLTCORNERS",
+"title": "Champions League Team Corners",
+"n": 2,
+"ex": [
+"Villarreal: 7+ corners",
+"Sabah Masazir: 3+ corners"
+],
+"strike": "greater_or_equal",
+"yes": "Villarreal: 7+"
+},
+{
+"t": "KXLALIGATOTAL",
+"title": "La Liga Total",
+"n": 66,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Over 5.5 goals scored"
+},
+{
+"t": "KXNBA3QSPREAD",
+"title": "NBA 3rd Quarter Spread",
+"n": 78,
+"ex": [
+"Minnesota wins 3Q by over 8.5 points",
+"Minnesota wins 3Q by over 6.5 points"
+],
+"strike": "greater",
+"yes": "Minnesota wins by over 8.5 points"
+},
+{
+"t": "KXLALIGABTTS",
+"title": "La Liga BTTS",
+"n": 11,
+"ex": [
+"Both Teams To Score",
+"Both Teams To Score"
+],
+"strike": null,
+"yes": "Both Teams To Score"
+},
+{
+"t": "KXNBACOY",
+"title": "NBA Coach of the Year",
+"n": 30,
+"ex": [
+"Pro Basketball Coach of the Year: Will Hardy",
+"Pro Basketball Coach of the Year: Tiago Splitter"
+],
+"strike": "custom",
+"yes": "Will Hardy"
+},
+{
+"t": "KXNBAH2HWINS",
+"title": "NBA Head to Head Win Total",
+"n": 30,
+"ex": [
+"San Antonio to record more wins than Philadelphia in the 2026-27 Pro Basketball regular season",
+"Philadelphia to record more wins than San Antonio in the 2026-27 Pro Basketball regular season"
+],
+"strike": "structured",
+"yes": "San Antonio"
+},
+{
+"t": "KXNBAFIRSTTIMECHAMP",
+"title": "NBA First Time Champion",
+"n": 1,
+"ex": [
+"First-time Pro Basketball champion in the 2026-27 season"
+],
+"strike": null,
+"yes": "First-time Pro Basketball champion in 2026-27 season"
+},
+{
+"t": "KXEPLSCORE",
+"title": "Correct Score",
+"n": 93,
+"ex": [
+"Final score Tottenham Hotspur wins 5-2?",
+"Final score Tottenham Hotspur wins 5-1?"
+],
+"strike": "custom",
+"yes": "Tottenham Hotspur wins 5-2"
+},
+{
+"t": "KXNFLFFLEADER",
+"title": "Best in Fantasy By Position",
+"n": 200,
+"ex": [
+"Will Justice Hill be the #1 ranked fantasy RB in the 2026-27 Pro Football regular season?",
+"Will J.J. McCarthy be the #1 ranked fantasy QB in the 2026-27 Pro Football regular season?"
+],
+"strike": "structured",
+"yes": "Justice Hill"
+},
+{
+"t": "KXCZEFLTOTAL",
+"title": "Point Total",
+"n": 18,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Over 5.5 goals scored"
+},
+{
+"t": "KXWNBASEMIFINAL",
+"title": "WNBA Semifinals Qualifiers",
+"n": 15,
+"ex": [
+"2027 Women's Pro Basketball Semifinals Qualifiers: Washington",
+"2027 Women's Pro Basketball Semifinals Qualifiers: Toronto"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNBA3PT",
+"title": "NBA Player Threes",
+"n": 200,
+"ex": [
+"Jusuf Nurki\u0107: 4+ threes",
+"Jusuf Nurki\u0107: 3+ threes"
+],
+"strike": "greater",
+"yes": "Jusuf Nurki\u0107: 4+"
+},
+{
+"t": "KXNBAECFQUAL",
+"title": "NBA Eastern Conference Finals Qualifiers",
+"n": 15,
+"ex": [
+"Washington qualifies for the Eastern Conference Finals",
+"Toronto qualifies for the Eastern Conference Finals"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNFLCOACHLEAVE",
+"title": "NFL Coach Out By",
+"n": 7,
+"ex": [
+"Aaron Glenn out before Sep 1, 2027",
+"Aaron Glenn out before Jan 15, 2027"
+],
+"strike": "custom",
+"yes": "Before Sep 1, 2027"
+},
+{
+"t": "KXNFLFFWEEKLEAD",
+"title": "Weekly Fantasy Football Leader",
+"n": 200,
+"ex": [
+"Josh Downs: Leader WR in fantasy points for Week 13?",
+"Noah Gray: Leader TE in fantasy points for Week 13?"
+],
+"strike": "structured",
+"yes": "Josh Downs"
+},
+{
+"t": "KXNBAMOSTWINS",
+"title": "Pro Basketball Highest Win Total",
+"n": 4,
+"ex": [
+"Will any Pro Basketball team win at least 72 games in the 2026-27 regular season?",
+"Will any Pro Basketball team win at least 70 games in the 2026-27 regular season?"
+],
+"strike": "greater_or_equal",
+"yes": "72+ wins"
+},
+{
+"t": "KXNBAWCFQUAL",
+"title": "NBA Western Conference Finals Qualifiers",
+"n": 15,
+"ex": [
+"Utah qualifies for the Western Conference Finals",
+"San Antonio qualifies for the Western Conference Finals"
+],
+"strike": "structured",
+"yes": "Utah"
+},
+{
+"t": "KXNBATEAMMATE",
+"title": "NBA Teammate of the Year",
+"n": 74,
+"ex": [
+"Pro Basketball Teammate of the Year: T.J. McConnell",
+"Pro Basketball Teammate of the Year: Tyrese Maxey"
+],
+"strike": "structured",
+"yes": "T.J. McConnell"
+},
+{
+"t": "KXBUNDESLIGABTTS",
+"title": "Bundesliga BTTS",
+"n": 8,
+"ex": [
+"Both Teams To Score",
+"Both Teams To Score"
+],
+"strike": null,
+"yes": "Both Teams To Score"
+},
+{
+"t": "KXNFLRECYDS",
+"title": "Pro Football Receiving Yards",
+"n": 200,
+"ex": [
+"Brevyn Spann-Ford: 60+ receiving yards",
+"Brevyn Spann-Ford: 50+ receiving yards"
+],
+"strike": "greater",
+"yes": "Brevyn Spann-Ford: 60+"
+},
+{
+"t": "KXSERIEATOTAL",
+"title": "Serie A Total",
+"n": 60,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Over 5.5 goals scored"
+},
+{
+"t": "KXNBAREB",
+"title": "NBA Player Rebounds",
+"n": 200,
+"ex": [
+"Bilal Coulibaly: 8+ rebounds",
+"Bilal Coulibaly: 6+ rebounds"
+],
+"strike": "greater",
+"yes": "Bilal Coulibaly: 8+"
+},
+{
+"t": "KXNFLPLAYOFFHOST",
+"title": "Team to host a playoff game",
+"n": 32,
+"ex": [
+"Will Washington host a playoff game in the 2026-27 Pro Football playoffs?",
+"Will Tennessee host a playoff game in the 2026-27 Pro Football playoffs?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXLIGUE1SPREAD",
+"title": "Ligue 1 Spread",
+"n": 32,
+"ex": [
+"Stade Brest 29 wins by more than 2.5 goals?",
+"Stade Brest 29 wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Stade Brest 29 wins by more than 2.5 goals"
+},
+{
+"t": "KXNFL60YARDFGS",
+"title": "Pro Football 60+ Yard Field Goals",
+"n": 6,
+"ex": [
+"Number of 60+ yard made field goals in 2026-27 regular season: 8+",
+"Number of 60+ yard made field goals in 2026-27 regular season: 6+"
+],
+"strike": "greater_or_equal",
+"yes": "8+ field goals"
+},
+{
+"t": "KXNFLRSHYDS",
+"title": "Pro Football Rushing Yards",
+"n": 200,
+"ex": [
+"Nicholas Singleton: 40+ rushing yards",
+"Nicholas Singleton: 30+ rushing yards"
+],
+"strike": "greater",
+"yes": "Nicholas Singleton: 40+"
+},
+{
+"t": "KXAUTBUNDESTOTAL",
+"title": "Total",
+"n": 18,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Over 5.5 goals scored"
+},
+{
+"t": "KXNEXTTEAMNFL",
+"title": "Player Next Team",
+"n": 64,
+"ex": [
+"What will be Tyreek Hill's next team?",
+"What will be Tyreek Hill's next team?"
+],
+"strike": "custom",
+"yes": "Washington"
+},
+{
+"t": "KXNFLSEASONRSHTD",
+"title": "Rushing Touchdowns",
+"n": 194,
+"ex": [
+"Will Saquon Barkley record 16+ rushing touchdowns during the 2026-27 Pro Football regular season?",
+"Will Omarion Hampton record 16+ rushing touchdowns during the 2026-27 Pro Football regular season?"
+],
+"strike": "structured",
+"yes": "Saquon Barkley"
+},
+{
+"t": "KXNFLFFSEASONTOTAL",
+"title": "Pro Football Player's Fantasy Season Total",
+"n": 36,
+"ex": [
+"Trey McBride to score at least 241 total fantasy points in the 2026-27 regular season",
+"Saquon Barkley to score at least 273 total fantasy points in the 2026-27 regular season"
+],
+"strike": "greater_or_equal",
+"yes": "Trey McBride: 241+ total points this season"
+},
+{
+"t": "KXEREDIVISIE1HSPREAD",
+"title": "1st Half Spread",
+"n": 8,
+"ex": [
+"Excelsior wins by more than 1.5 goals in the 1st Half",
+"Den Haag wins by more than 1.5 goals in the 1st Half"
+],
+"strike": "greater",
+"yes": "Excelsior wins the 1H by more than 1.5 goals"
+},
+{
+"t": "KXNBATEAMSALE",
+"title": "Pro Basketball Team to be Sold",
+"n": 1,
+"ex": [
+"Will the Phoenix Pro Basketball team be sold after Issuance and before Jan 1, 2027?"
+],
+"strike": "structured",
+"yes": "Before Jan 1, 2027"
+},
+{
+"t": "KXNBAEXEC",
+"title": "NBA Executive of the Year",
+"n": 56,
+"ex": [
+"Pro Basketball Executive of the Year: Zach Kleiman",
+"Pro Basketball Executive of the Year: William Wesley"
+],
+"strike": "custom",
+"yes": "Zach Kleiman"
+},
+{
+"t": "KXLALIGALAST",
+"title": "La Liga Last Place Finisher",
+"n": 20,
+"ex": [
+"Will Villarreal finish in last place in the La Liga 2026-27 season?",
+"Will Valencia finish in last place in the La Liga 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Villarreal"
+},
+{
+"t": "KXNBAROOKIEAS",
+"title": "NBA Rookies to Be an All-Star",
+"n": 4,
+"ex": [
+"Number of Rookies to be Selected as an All-Star: 4+",
+"Number of Rookies to be Selected as an All-Star: 3+"
+],
+"strike": null,
+"yes": "4+ rookies"
+},
+{
+"t": "KXLIGAMXROUND",
+"title": "Liga MX Reach Round",
+"n": 4,
+"ex": [
+"Will Toluca qualify for the Liga MX Apertura Final?",
+"Will Monterrey qualify for the Liga MX Apertura Final?"
+],
+"strike": "structured",
+"yes": "Toluca"
+},
+{
+"t": "KXBUNDESLIGA2BTTS",
+"title": "BTTS",
+"n": 3,
+"ex": [
+"Both Teams To Score",
+"Both Teams To Score"
+],
+"strike": null,
+"yes": "Both Teams To Score"
+},
+{
+"t": "KXLIGUE1FTTS",
+"title": "First Team to Score",
+"n": 9,
+"ex": [
+"Will Olympique Marseille record the first goal of the game?",
+"Will no goal be scored?"
+],
+"strike": "structured",
+"yes": "Olympique Marseille"
+},
+{
+"t": "KXNFLTOTALPRECISE",
+"title": "Total Precise",
+"n": 200,
+"ex": [
+"Full Game: over 98.5 points?",
+"Full Game: over 97.5 points?"
+],
+"strike": "greater",
+"yes": "Over 98.5 points"
+},
+{
+"t": "KXMLSGAME",
+"title": "Major League Soccer Game",
+"n": 9,
+"ex": [
+"Reg Time: Tie is the result",
+"Reg Time: Saint Louis wins"
+],
+"strike": "structured",
+"yes": "Reg Time: Tie"
+},
+{
+"t": "KXNFLDRAFTPICK",
+"title": "NFL Draft Pick",
+"n": 158,
+"ex": [
+"Will Zereoue Williams be picked 5th in the 2027 Pro Football Draft?",
+"Will Yhonzae Pierre be picked 5th in the 2027 Pro Football Draft?"
+],
+"strike": "custom",
+"yes": "Zereoue Williams"
+},
+{
+"t": "KXBUNDESLIGA1HSPREAD",
+"title": "1st Half Spread",
+"n": 4,
+"ex": [
+"Stuttgart wins by more than 1.5 goals in the 1st Half",
+"Elversberg wins by more than 1.5 goals in the 1st Half"
+],
+"strike": "greater",
+"yes": "Stuttgart wins the 1H by more than 1.5 goals"
+},
+{
+"t": "KXWNBAFINAL",
+"title": "WNBA Finals Qualifiers",
+"n": 15,
+"ex": [
+"2027 Women's Pro Basketball Finals Qualifiers: Washington",
+"2027 Women's Pro Basketball Finals Qualifiers: Toronto"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXLALIGA1H",
+"title": "La Liga First Half Winner",
+"n": 15,
+"ex": [
+"Tie 1st Half",
+"Sevilla wins 1st Half"
+],
+"strike": "structured",
+"yes": "Tie 1st Half"
+},
+{
+"t": "KXEPLH2HFINISH",
+"title": "EPL H2H Finishing Position",
+"n": 14,
+"ex": [
+"Will Manchester United finish higher than Leeds United in the 2026-27 EPL final table?",
+"Will Leeds United finish higher than Manchester United in the 2026-27 EPL final table?"
+],
+"strike": "structured",
+"yes": "Manchester United finishes higher than Leeds United"
+},
+{
+"t": "KXSERIEA",
+"title": "Serie A ",
+"n": 20,
+"ex": [
+"Will Venezia win the 2026-27 Serie A?",
+"Will Udinese win the 2026-27 Serie A?"
+],
+"strike": "structured",
+"yes": "Venezia"
+},
+{
+"t": "KXNBA3PTPROT",
+"title": "NBA Player Threes Protected",
+"n": 200,
+"ex": [
+"Sandro Mamukelashvili: 5+ threes",
+"Sandro Mamukelashvili: 4+ threes"
+],
+"strike": "greater",
+"yes": "Sandro Mamukelashvili: 5+"
+},
+{
+"t": "KXUELGAME",
+"title": "UEFA Europa League Game",
+"n": 54,
+"ex": [
+"Hoffenheim wins",
+"Tie is the result"
+],
+"strike": "structured",
+"yes": "Hoffenheim"
+},
+{
+"t": "KXEPLGAME",
+"title": "English Premier League Game",
+"n": 66,
+"ex": [
+"Tie is the result",
+"Manchester United wins"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXCZEFLGAME",
+"title": "Czech First League Game",
+"n": 9,
+"ex": [
+"Tie is the result",
+"Zlin wins"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXNBATEAMWINSTREAK",
+"title": "NBA Team with the Longest Winning Streak",
+"n": 30,
+"ex": [
+"Longest win streak: Washington",
+"Longest win streak: Utah"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXEPL1HSCORE",
+"title": "1st Half Correct Score",
+"n": 45,
+"ex": [
+"Will the 1st half score be Tottenham Hotspur wins 3-2?",
+"Will the 1st half score be Tottenham Hotspur wins 3-1?"
+],
+"strike": "custom",
+"yes": "Tottenham Hotspur wins 1H 3-2"
+},
+{
+"t": "KXSERIEA1HSCORE",
+"title": "1st Half Correct Score",
+"n": 90,
+"ex": [
+"Will the 1st half score be ACF Fiorentina wins 3-2?",
+"Will the 1st half score be ACF Fiorentina wins 3-1?"
+],
+"strike": "custom",
+"yes": "ACF Fiorentina wins 1H 3-2"
+},
+{
+"t": "KXEPLLEADER",
+"title": "EPL Leader",
+"n": 64,
+"ex": [
+"Will Youri Tielemans lead EPL in assists for the 2026-27 season?",
+"Will Yeremy Pino lead EPL in assists for the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Youri Tielemans"
+},
+{
+"t": "KXNBA",
+"title": "Pro Basketball Champion",
+"n": 30,
+"ex": [
+"Will Washington win the 2027 Pro Basketball Finals?",
+"Will Utah win the 2027 Pro Basketball Finals?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXFACUPTOTAL",
+"title": "FA Cup Total",
+"n": 24,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Reg Time: Over 5.5 goals scored"
+},
+{
+"t": "KXNFL4QBTTS",
+"title": "Pro Football Both Teams to Score in 4th Quarter",
+"n": 13,
+"ex": [
+"Both teams to score in the 4th quarter",
+"Both teams to score in the 4th quarter"
+],
+"strike": null,
+"yes": "Both teams score"
+},
+{
+"t": "KXNBAPTS",
+"title": "NBA Player Points",
+"n": 200,
+"ex": [
+"Jusuf Nurki\u0107: 15+ points",
+"Jusuf Nurki\u0107: 10+ points"
+],
+"strike": "greater",
+"yes": "Jusuf Nurki\u0107: 15+"
+},
+{
+"t": "KXNBA2NDTEAM",
+"title": "All-NBA 2nd Team",
+"n": 55,
+"ex": [
+"All-Pro Basketball Second Team Selection: Zion Williamson",
+"All-Pro Basketball Second Team Selection: Victor Wembanyama"
+],
+"strike": "structured",
+"yes": "Zion Williamson"
+},
+{
+"t": "KXEPLSEASONSTAT",
+"title": "EPL Season Stats",
+"n": 50,
+"ex": [
+"Will Yoane Wissa record 14+ goals during the 2026-27 EPL season?",
+"Will Yoane Wissa record 10+ goals during the 2026-27 EPL season?"
+],
+"strike": "structured",
+"yes": "Yoane Wissa: 14+"
+},
+{
+"t": "KXNFLBLOWOUT",
+"title": "Pro Football Biggest Blowout",
+"n": 5,
+"ex": [
+"Will there be a game with a point differential of over 51.5 points in the 2026-27 Pro Football regular season?",
+"Will there be a game with a point differential of over 47.5 points in the 2026-27 Pro Football regular season?"
+],
+"strike": "greater",
+"yes": "Over 51.5 point differential"
+},
+{
+"t": "KXNFLCOTY",
+"title": "AP Pro Football Coach Of The Year",
+"n": 33,
+"ex": [
+"Will Tie/Co-Winners win the Coach of the Year?",
+"Will Zac Taylor win the Coach of the Year?"
+],
+"strike": "custom",
+"yes": "Tie/Co-Winners"
+},
+{
+"t": "KXNBAHALLOFFAME",
+"title": "Pro Basketball Hall of Fame",
+"n": 28,
+"ex": [
+"Will Terry Stotts be announced as an inductee for the 2027 Pro Basketball Hall of Fame class?",
+"Will Shawn Marion be announced as an inductee for the 2027 Pro Basketball Hall of Fame class?"
+],
+"strike": "custom",
+"yes": "Terry Stotts"
+},
+{
+"t": "KXNFLFFH2HSEASON",
+"title": "Season Fantasy Football Head-to-Head",
+"n": 30,
+"ex": [
+"Lamar Jackson scores more fantasy points than Josh Allen in the 2026-27 regular season",
+"Josh Allen scores more fantasy points than Lamar Jackson in the 2026-27 regular season"
+],
+"strike": "structured",
+"yes": "Lamar Jackson"
+},
+{
+"t": "KXNFLWPMOTY",
+"title": "Walter Payton Man of the Year",
+"n": 31,
+"ex": [
+"Will Travis Kelce win the Walter Payton Man of the Year Award?",
+"Will Ted Karras win the Walter Payton Man of the Year Award?"
+],
+"strike": "structured",
+"yes": "Travis Kelce"
+},
+{
+"t": "KXSERIEA2HSPREAD",
+"title": "2nd Half Spread",
+"n": 12,
+"ex": [
+"Fiorentina wins by more than 1.5 goals in the 2nd Half",
+"Cagliari wins by more than 1.5 goals in the 2nd Half"
+],
+"strike": "greater",
+"yes": "Fiorentina wins the 2H by more than 1.5 goals"
+},
+{
+"t": "KXNFLRSHYDSPROT",
+"title": "Rushing Yards Protected",
+"n": 200,
+"ex": [
+"Nicholas Singleton: 40+ rushing yards (Protected)",
+"Nicholas Singleton: 30+ rushing yards (Protected)"
+],
+"strike": "greater",
+"yes": "Nicholas Singleton: 40+"
+},
+{
+"t": "KXEFLCHAMPIONSHIPTOTAL",
+"title": "EFL Championship Total",
+"n": 54,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Over 5.5 goals scored"
+},
+{
+"t": "KXNFL1HFT",
+"title": "1st Half Fulltime Result",
+"n": 126,
+"ex": [
+"Tie in 1st Half / Game ends in a tie",
+"Tie in 1st Half / New England wins game"
+],
+"strike": "custom",
+"yes": "Tie 1H / Tie game"
+},
+{
+"t": "KXNFLROLE",
+"title": "Pro Football Role at Event",
+"n": 1,
+"ex": [
+"Tony Romo to perform as an on-air analyst in a CBS NFL broadcast before Feb 15, 2027"
+],
+"strike": "custom",
+"yes": "Before Feb 15, 2027"
+},
+{
+"t": "KXEREDIVISIEBTTS",
+"title": "BTTS",
+"n": 4,
+"ex": [
+"Both Teams To Score",
+"Both Teams To Score"
+],
+"strike": null,
+"yes": "Both Teams To Score"
+},
+{
+"t": "KXLALIGACORNERS",
+"title": "Total Corners",
+"n": 25,
+"ex": [
+"9+ total corners",
+"8+ total corners"
+],
+"strike": "greater_or_equal",
+"yes": "9+ corners"
+},
+{
+"t": "KXNFLENDSTREAK",
+"title": "When will team end streak",
+"n": 5,
+"ex": [
+"Which season will the New York J next make the playoffs?",
+"Which season will the New York J next make the playoffs?"
+],
+"strike": "custom",
+"yes": "2030-31 season"
+},
+{
+"t": "KXLALIGATEAMTOTAL",
+"title": "Team Total",
+"n": 30,
+"ex": [
+"Will Sevilla score over 2.5 goals?",
+"Will Sevilla score over 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Sevilla over 2.5 goals"
+},
+{
+"t": "KXLALIGAPOINTMARGIN",
+"title": "La Liga Champion Winning Margin",
+"n": 6,
+"ex": [
+"Will the La Liga champion win by 15+ points?",
+"Will the La Liga champion win by 9 to 11 points?"
+],
+"strike": "greater_or_equal",
+"yes": "15+ points"
+},
+{
+"t": "KXNBA1QTOTAL",
+"title": "NBA 1st Quarter Total",
+"n": 78,
+"ex": [
+"1st Quarter: Over 65.5 points scored",
+"1st Quarter: Over 63.5 points scored"
+],
+"strike": "greater",
+"yes": "Over 65.5 points"
+},
+{
+"t": "KXNBABLK",
+"title": "NBA Player Blocks",
+"n": 21,
+"ex": [
+"Jaxson Hayes: 2+ blocks",
+"Jaxson Hayes: 1+ blocks"
+],
+"strike": "greater",
+"yes": "Jaxson Hayes: 2+"
+},
+{
+"t": "KXUCLTOP",
+"title": "UCL League Phase Top of Table",
+"n": 36,
+"ex": [
+"Will Villarreal finish top of the table in the league phase for the Champions League?",
+"Will Viking finish top of the table in the league phase for the Champions League?"
+],
+"strike": "structured",
+"yes": "Villarreal"
+},
+{
+"t": "KXBBSERIEASPREAD",
+"title": "Italy Serie A Spread",
+"n": 24,
+"ex": [
+"Pallacanestro Varese wins by over 6.5 points",
+"Pallacanestro Varese wins by over 2.5 points"
+],
+"strike": "greater",
+"yes": "Pallacanestro Varese wins by over 6.5 points"
+},
+{
+"t": "KXNFLCAREERRECYDS",
+"title": "NFL Career Receiving Yards",
+"n": 10,
+"ex": [
+"Mike Evans: 22,896+ Receiving Yards",
+"Mike Evans: 22,000+ Receiving Yards"
+],
+"strike": "greater",
+"yes": "22,896+ receiving yards"
+},
+{
+"t": "KXEFLCHAMPIONSHIP1HSPREAD",
+"title": "1st Half Spread",
+"n": 2,
+"ex": [
+"Preston wins by more than 1.5 goals in the 1st Half",
+"Burnley wins by more than 1.5 goals in the 1st Half"
+],
+"strike": "greater",
+"yes": "Preston wins the 1H by more than 1.5 goals"
+},
+{
+"t": "KXLIGUE11HTOTAL",
+"title": "1st Half Total",
+"n": 12,
+"ex": [
+"Over 3.5 1H goals scored",
+"Over 2.5 1H goals scored"
+],
+"strike": "greater",
+"yes": "Over 3.5 1H goals scored"
+},
+{
+"t": "KXNBAPOTM",
+"title": "NBA Player of the Month",
+"n": 200,
+"ex": [
+"Western Conference Player of the Month in March: Zion Williamson",
+"Western Conference Player of the Month in March: Zach LaVine"
+],
+"strike": "structured",
+"yes": "Zion Williamson"
+},
+{
+"t": "KXLIGUE1",
+"title": "LIGUE 1",
+"n": 18,
+"ex": [
+"Will Toulouse win the 2026-27 Ligue 1?",
+"Will Stade Brest 29 win the 2026-27 Ligue 1?"
+],
+"strike": "structured",
+"yes": "Toulouse"
+},
+{
+"t": "KXSERIEA1HBTTS",
+"title": "1st Half BTTS",
+"n": 6,
+"ex": [
+"Both teams score in the 1st Half?",
+"Both teams score in the 1st Half?"
+],
+"strike": null,
+"yes": "1st Half: Both Teams To Score"
+},
+{
+"t": "KXUCLGAME",
+"title": "UEFA Champions League Game",
+"n": 54,
+"ex": [
+"Tie is the result",
+"Real Betis wins"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXSERIEA1H",
+"title": "Serie A First Half Winner",
+"n": 18,
+"ex": [
+"Tie 1st Half",
+"Fiorentina wins 1st Half"
+],
+"strike": "structured",
+"yes": "Tie 1st Half"
+},
+{
+"t": "KXNBATOTAL",
+"title": "NBA Total",
+"n": 200,
+"ex": [
+"Full Game: Over 246.5 points scored",
+"Full Game: Over 244.5 points scored"
+],
+"strike": "greater",
+"yes": "Over 246.5 points"
+},
+{
+"t": "KXNFLWEEKMOSTRECYDS",
+"title": "Weekly Most Receiving Yards",
+"n": 44,
+"ex": [
+"Stefon Diggs: most receiving yards in Pro Football Week 13",
+"Chig Okonkwo: most receiving yards in Pro Football Week 13"
+],
+"strike": "structured",
+"yes": "Stefon Diggs"
+},
+{
+"t": "KXNBARETIRE",
+"title": "NBA Retirement",
+"n": 20,
+"ex": [
+"Will LeBron James announce his retirement before the 2029-30 NBA season?",
+"Will LeBron James announce his retirement before the 2028-29 NBA season?"
+],
+"strike": "structured",
+"yes": "Before the 2029-30 season"
+},
+{
+"t": "KXUCLTOTAL",
+"title": "Champions League Total Goals",
+"n": 108,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Over 5.5 goals scored"
+},
+{
+"t": "KXNFLTIES",
+"title": "Pro Football Ties",
+"n": 3,
+"ex": [
+"Will there be at least 4 ties in the 2026-27 Pro Football regular season?",
+"Will there be at least 3 ties in the 2026-27 Pro Football regular season?"
+],
+"strike": "greater_or_equal",
+"yes": "4+ ties"
+},
+{
+"t": "KXNFLFFPTSLADDER",
+"title": "Fantasy Ladder",
+"n": 55,
+"ex": [
+"Jaxon Smith-Njigba fantasy scalar ladder",
+"Javonte Williams fantasy scalar ladder"
+],
+"strike": "custom",
+"yes": "Jaxon Smith-Njigba"
+},
+{
+"t": "KXNBACLUTCH",
+"title": "NBA Clutch Player of the Year",
+"n": 54,
+"ex": [
+"Pro Basketball Clutch Player of the Year: Zion Williamson",
+"Pro Basketball Clutch Player of the Year: Zach LaVine"
+],
+"strike": "structured",
+"yes": "Zion Williamson"
+},
+{
+"t": "KXNBACITYEXPAND",
+"title": "NBA City Franchise Expansion",
+"n": 5,
+"ex": [
+"Pro Basketball expansion awarded before Jan 1, 2030?",
+"Pro Basketball expansion awarded before Jan 1, 2029?"
+],
+"strike": "custom",
+"yes": "Before Jan 1, 2030"
+},
+{
+"t": "KXUEL",
+"title": "Europa Leauge champion",
+"n": 36,
+"ex": [
+"Will Plzen win the Europa League?",
+"Will Union Gilloise win the Europa League?"
+],
+"strike": "structured",
+"yes": "Plzen"
+},
+{
+"t": "KXLIGAMX2HBTTS",
+"title": "2nd Half BTTS",
+"n": 1,
+"ex": [
+"Both teams score in the 2nd Half?"
+],
+"strike": null,
+"yes": "2nd Half: Both Teams To Score"
+},
+{
+"t": "KXNBACUPMVP",
+"title": "NBA Cup Tournament MVP",
+"n": 77,
+"ex": [
+"Pro Basketball Cup Tournament MVP: Cedric Coward",
+"Pro Basketball Cup Tournament MVP: Ty Jerome"
+],
+"strike": "structured",
+"yes": "Cedric Coward"
+},
+{
+"t": "KXNBAASTPROT",
+"title": "NBA Player Assists Protected",
+"n": 200,
+"ex": [
+"Keaton Wagler: 6+ assists",
+"Keaton Wagler: 4+ assists"
+],
+"strike": "greater",
+"yes": "Keaton Wagler: 6+"
+},
+{
+"t": "KXSERIEA2HBTTS",
+"title": "2nd Half BTTS",
+"n": 6,
+"ex": [
+"Both teams score in the 2nd Half?",
+"Both teams score in the 2nd Half?"
+],
+"strike": null,
+"yes": "2nd Half: Both Teams To Score"
+},
+{
+"t": "KXUELBTTS",
+"title": "Europa League BTTS",
+"n": 18,
+"ex": [
+"Both Teams To Score",
+"Both Teams To Score"
+],
+"strike": null,
+"yes": "Both Teams To Score"
+},
+{
+"t": "KXNBAPLAYOFFHOST",
+"title": "NBA Team Home Playoff Games",
+"n": 49,
+"ex": [
+"Miami: 8+ home playoff games",
+"Miami: 6+ home playoff games"
+],
+"strike": "greater_or_equal",
+"yes": "8+ home playoff games"
+},
+{
+"t": "KXESOCCERGAME",
+"title": "eSoccer Game",
+"n": 153,
+"ex": [
+"Game ends in a tie",
+"Manchester City (Skillz) wins"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXNBA2Q",
+"title": "NBA 2nd Quarter Winner",
+"n": 33,
+"ex": [
+"2nd quarter tie",
+"New Orleans wins the 2nd quarter"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXLIGAMXTOTAL",
+"title": "Liga MX Total",
+"n": 6,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Reg Time: Over 5.5 goals scored"
+},
+{
+"t": "KXAUTBUNDESSPREAD",
+"title": "Spread",
+"n": 12,
+"ex": [
+"Sturm Graz wins by more than 2.5 goals?",
+"Sturm Graz wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Sturm Graz wins by more than 2.5 goals"
+},
+{
+"t": "KXLIGUE1TEAMTOTAL",
+"title": "Team Total",
+"n": 18,
+"ex": [
+"Will Marseille score over 2.5 goals?",
+"Will Marseille score over 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Marseille over 2.5 goals"
+},
+{
+"t": "KXNBA4QSPREAD",
+"title": "NBA 4th Quarter Spread",
+"n": 78,
+"ex": [
+"Minnesota wins 4Q by over 7.5 points",
+"Minnesota wins 4Q by over 5.5 points"
+],
+"strike": "greater",
+"yes": "Minnesota wins by over 7.5 points"
+},
+{
+"t": "KXLIGUE11HSPREAD",
+"title": "1st Half Spread",
+"n": 6,
+"ex": [
+"Marseille wins by more than 1.5 goals in the 1st Half",
+"Nice wins by more than 1.5 goals in the 1st Half"
+],
+"strike": "greater",
+"yes": "Marseille wins the 1H by more than 1.5 goals"
+},
+{
+"t": "KXNBASPREAD",
+"title": "NBA Spread",
+"n": 200,
+"ex": [
+"San Antonio wins by over 8.5 points",
+"San Antonio wins by over 7.5 points"
+],
+"strike": "greater",
+"yes": "San Antonio wins by over 8.5 points"
+},
+{
+"t": "KXEFLTROPHYGAME",
+"title": "EFL Trophy Game",
+"n": 21,
+"ex": [
+"Reg Time: Tie is the result",
+"Reg Time: Peterborough wins"
+],
+"strike": "structured",
+"yes": "Reg Time: Tie"
+},
+{
+"t": "KXLALIGASPREAD",
+"title": "La Liga Spread",
+"n": 44,
+"ex": [
+"Santander wins by more than 2.5 goals?",
+"Santander wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Santander wins by more than 2.5 goals"
+},
+{
+"t": "KXNBAROTM",
+"title": "NBA Rookie of the Month",
+"n": 160,
+"ex": [
+"Western Conference Rookie of the Month in March: Yaxel Lendeborg",
+"Western Conference Rookie of the Month in March: Tarris Reed Jr."
+],
+"strike": "structured",
+"yes": "Yaxel Lendeborg"
+},
+{
+"t": "KXNFLSEEDOU",
+"title": "NFL Playoffs Seed Over/Unders",
+"n": 32,
+"ex": [
+"Washington: #6 seed or better",
+"Tennessee: #6 seed or better"
+],
+"strike": "less",
+"yes": "Washington: #6 seed or better"
+},
+{
+"t": "KXNFLNFCNORTH",
+"title": "National Football Conference North Winner",
+"n": 4,
+"ex": [
+"Will Minnesota win the Pro Football NFC North Division?",
+"Will Green Bay win the Pro Football NFC North Division?"
+],
+"strike": "structured",
+"yes": "Minnesota"
+},
+{
+"t": "KXFACUPSPREAD",
+"title": "FA Cup Game",
+"n": 16,
+"ex": [
+"Reg Time: Plymouth wins by more than 2.5 goals?",
+"Reg Time: Plymouth wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Reg Time: Plymouth wins by more than 2.5 goals"
+},
+{
+"t": "KXLALIGA2SPREAD",
+"title": "Spread",
+"n": 20,
+"ex": [
+"Valladolid wins by more than 2.5 goals?",
+"Valladolid wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Valladolid wins by more than 2.5 goals"
+},
+{
+"t": "KXLALIGA2HSPREAD",
+"title": "2nd Half Spread",
+"n": 10,
+"ex": [
+"Sevilla wins by more than 1.5 goals in the 2nd Half",
+"Malaga wins by more than 1.5 goals in the 2nd Half"
+],
+"strike": "greater",
+"yes": "Sevilla wins the 2H by more than 1.5 goals"
+},
+{
+"t": "KXNBAESCALATOR3PT",
+"title": "NBA Player Threes Escalator",
+"n": 5,
+"ex": [
+"Miles Bridges player threes escalator",
+"Devin Booker player threes escalator"
+],
+"strike": "custom",
+"yes": "Miles Bridges"
+},
+{
+"t": "KXLALIGA2GAME",
+"title": "LaLiga 2 Game",
+"n": 24,
+"ex": [
+"Tie is the result",
+"Tenerife wins"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXNBAALLSTARS",
+"title": "NBA All-Stars",
+"n": 63,
+"ex": [
+"Pro Basketball All-Star Selection: Darius Acuff Jr.",
+"Pro Basketball All-Star Selection: Yaxel Lendeborg"
+],
+"strike": "structured",
+"yes": "Darius Acuff Jr."
+},
+{
+"t": "KXBUNDESLIGARELEGATION",
+"title": "Bundesliga Relegation",
+"n": 18,
+"ex": [
+"Will Stuttgart be relegated from Bundesliga in 2026-27 Season?",
+"Will Union Berlin be relegated from Bundesliga in 2026-27 Season?"
+],
+"strike": "structured",
+"yes": "Stuttgart"
+},
+{
+"t": "KXAUTBUNDESGAME",
+"title": "Austrian Bundesliga Game",
+"n": 9,
+"ex": [
+"Tirol wins",
+"Tie is the result"
+],
+"strike": "structured",
+"yes": "Tirol"
+},
+{
+"t": "KXEPL1H",
+"title": "Premier League First Half Winner",
+"n": 9,
+"ex": [
+"Tottenham wins 1st Half",
+"Tie 1st Half"
+],
+"strike": "structured",
+"yes": "Tottenham wins 1st Half"
+},
+{
+"t": "KXMLSFTTS",
+"title": "First Team to Score",
+"n": 9,
+"ex": [
+"Will Vancouver Whitecaps FC record the first goal of the game?",
+"Will San Jose Earthquakes record the first goal of the game?"
+],
+"strike": "structured",
+"yes": "Vancouver Whitecaps FC"
+},
+{
+"t": "KXNFLSTAGEOFELIM",
+"title": "Pro Football Stage of Elimination",
+"n": 192,
+"ex": [
+"Will Miami be eliminated in the Wildcard Round in the 2026-27 Pro Football season?",
+"Will Miami be eliminated in the Regular Season in the 2026-27 Pro Football season?"
+],
+"strike": "custom",
+"yes": "Wildcard Round"
+},
+{
+"t": "KXSERIEARELEGATION",
+"title": "Serie A Relegation",
+"n": 20,
+"ex": [
+"Will Venezia be relegated from Serie A in 2026-27 Season?",
+"Will Udinese be relegated from Serie A in 2026-27 Season?"
+],
+"strike": "structured",
+"yes": "Venezia"
+},
+{
+"t": "KXMLSEAST",
+"title": "MLS Western Conference winner?",
+"n": 9,
+"ex": [
+"Will Philadelphia win the MLS Eastern Conference?",
+"Will Orlando win the MLS Eastern Conference?"
+],
+"strike": "structured",
+"yes": "Philadelphia"
+},
+{
+"t": "KXMLS2HSPREAD",
+"title": "2nd Half Spread",
+"n": 6,
+"ex": [
+"Vancouver wins by more than 1.5 goals in the 2nd Half",
+"San Jose wins by more than 1.5 goals in the 2nd Half"
+],
+"strike": "greater",
+"yes": "Vancouver wins the 2H by more than 1.5 goals"
+},
+{
+"t": "KXEPLH2H",
+"title": "EPL H2H Results",
+"n": 6,
+"ex": [
+"Will Tottenham win one and draw one of their two 2026-27 EPL matches against Arsenal?",
+"Will Tottenham win both 2026-27 EPL matches against Arsenal?"
+],
+"strike": "custom",
+"yes": "Tottenham wins one and draws one"
+},
+{
+"t": "KXRECORDNFLWORST",
+"title": "worst football record",
+"n": 22,
+"ex": [
+"Will Washington have the worst regular season record in the 2026-27 season?",
+"Will Tennessee have the worst regular season record in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNBASIXTH",
+"title": "NBA Sixth Man of the Year",
+"n": 87,
+"ex": [
+"Pro Basketball Sixth Man of the Year: Landry Shamet",
+"Pro Basketball Sixth Man of the Year: Andre Drummond"
+],
+"strike": "structured",
+"yes": "Landry Shamet"
+},
+{
+"t": "KXNBAESCALATORPTS",
+"title": "NBA Player Points Escalator",
+"n": 4,
+"ex": [
+"Devin Booker player points escalator",
+"Kevin Durant player points escalator"
+],
+"strike": "custom",
+"yes": "Devin Booker"
+},
+{
+"t": "KXNFLWEEKGAMEHIGH",
+"title": "NFL Week Highest Scoring Game",
+"n": 93,
+"ex": [
+"Highest Scoring Game in Week 13: Washington vs Tennessee",
+"Highest Scoring Game in Week 13: San Francisco vs New York G"
+],
+"strike": "custom",
+"yes": "Washington vs Tennessee"
+},
+{
+"t": "KXEPLLAST",
+"title": "EPL Last Place Finisher",
+"n": 20,
+"ex": [
+"Will Tottenham finish in last place in the EPL 2026-27 season?",
+"Will Sunderland finish in last place in the EPL 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Tottenham"
+},
+{
+"t": "KXNBA2D",
+"title": "NBA Player Double Double",
+"n": 61,
+"ex": [
+"Khaman Maluach: Double Double",
+"Dillon Brooks: Double Double"
+],
+"strike": "greater",
+"yes": "Khaman Maluach"
+},
+{
+"t": "KXNFLTDPROT",
+"title": "Pro Football Touchdowns Protected",
+"n": 200,
+"ex": [
+"Tetairoa McMillan: 3+ touchdowns (Protected)",
+"NE Patriots D/ST: 1+ touchdowns (Protected)"
+],
+"strike": "greater",
+"yes": "Tetairoa McMillan: 3+"
+},
+{
+"t": "KXNBAROY",
+"title": "NBA Rookie of the Year",
+"n": 19,
+"ex": [
+"Pro Basketball Rookie of the Year: Meleek Thomas",
+"Pro Basketball Rookie of the Year: Ryan Conwell"
+],
+"strike": "structured",
+"yes": "Meleek Thomas"
+},
+{
+"t": "KXNBAEAST",
+"title": "Pro Basketball Eastern Conference Champion",
+"n": 15,
+"ex": [
+"Will Washington win the Pro Basketball Eastern Conference Finals in the 2026-27 season?",
+"Will Toronto win the Pro Basketball Eastern Conference Finals in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNFLTEAMSACK",
+"title": "Pro Football Team Sacks",
+"n": 130,
+"ex": [
+"Seattle: 6+ sacks",
+"Seattle: 5+ sacks"
+],
+"strike": "greater",
+"yes": "Seattle: 6+"
+},
+{
+"t": "KXLEADERNFLSACKS",
+"title": "NFL Sacks Leader",
+"n": 29,
+"ex": [
+"Will Carl Granderson lead Pro Football in Sacks for the 2026-2027 Regular Season?",
+"Will Boye Mafe lead Pro Football in Sacks for the 2026-2027 Regular Season?"
+],
+"strike": "structured",
+"yes": "Carl Granderson"
+},
+{
+"t": "KXNFLESCALATORRSHYDS",
+"title": "Rushing Yards Escalator",
+"n": 27,
+"ex": [
+"Javonte Williams Rushing Yards Escalator",
+"Dak Prescott Rushing Yards Escalator"
+],
+"strike": "custom",
+"yes": "Javonte Williams"
+},
+{
+"t": "KXLIGAMXSPREAD",
+"title": "Liga MX Game",
+"n": 4,
+"ex": [
+"Reg Time: Monterrey wins by more than 2.5 goals?",
+"Reg Time: Monterrey wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Reg Time: Monterrey wins by more than 2.5 goals"
+},
+{
+"t": "KXNBADRAFTPICK",
+"title": "Pro Basketball Draft Pick",
+"n": 15,
+"ex": [
+"Will Tyran Stokes be picked 1st in the Pro Basketball Draft?",
+"Will Thomas Haugh be picked 1st in the Pro Basketball Draft?"
+],
+"strike": "custom",
+"yes": "Tyran Stokes"
+},
+{
+"t": "KXNBAAST",
+"title": "NBA Player Assists",
+"n": 200,
+"ex": [
+"Jared McCain: 6+ assists",
+"Jared McCain: 4+ assists"
+],
+"strike": "greater",
+"yes": "Jared McCain: 6+"
+},
+{
+"t": "KXNFLAFCNORTH",
+"title": "American Football Conference North Winner",
+"n": 4,
+"ex": [
+"Will Pittsburgh win the Pro Football AFC North Division?",
+"Will Cleveland win the Pro Football AFC North Division?"
+],
+"strike": "structured",
+"yes": "Pittsburgh"
+},
+{
+"t": "KXEFLCHAMPIONSHIP1HBTTS",
+"title": "1st Half BTTS",
+"n": 1,
+"ex": [
+"Both teams score in the 1st Half?"
+],
+"strike": null,
+"yes": "1st Half: Both Teams To Score"
+},
+{
+"t": "KXNCAAWSOCCER",
+"title": "Womens college soccer",
+"n": 32,
+"ex": [
+"Will Xavier win the 2026 Women's College Cup?",
+"Will West Virginia win the 2026 Women's College Cup?"
+],
+"strike": "custom",
+"yes": "Xavier"
+},
+{
+"t": "KXNFLLADDERREC",
+"title": "Receptions Ladder",
+"n": 56,
+"ex": [
+"Harold Fannin Jr. Receptions Ladder",
+"Jaxon Smith-Njigba Receptions Ladder"
+],
+"strike": "custom",
+"yes": "Harold Fannin Jr."
+},
+{
+"t": "KXNBA2DPROT",
+"title": "NBA Player Double Double Protected",
+"n": 62,
+"ex": [
+"Joan Beringer: Double Double",
+"Khaman Maluach: Double Double"
+],
+"strike": "greater",
+"yes": "Joan Beringer"
+},
+{
+"t": "KXNBASTATAVG",
+"title": "NBA Player Stat Average",
+"n": 188,
+"ex": [
+"Zach LaVine: 2.6+ 3PG",
+"Victor Wembanyama: 2.0+ 3PG"
+],
+"strike": "greater_or_equal",
+"yes": "Zach LaVine: 2.6+ 3PG"
+},
+{
+"t": "KXNBAGAMESPECIALS",
+"title": "Pro Basketball Game Specials",
+"n": 23,
+"ex": [
+"Will any player record 15+ steals and blocks combined in any individual game during the 2026-27 Pro Basketball regular season?",
+"Will any player record 8+ steals in any individual game during the 2026-27 Pro Basketball regular season?"
+],
+"strike": "custom",
+"yes": "Any player to record 15+ steals and blocks combined in a game"
+},
+{
+"t": "KXCITYNBAEXPAND",
+"title": "Cities NBA expand",
+"n": 3,
+"ex": [
+"Will Mexico City receive a Pro Basketball expansion team before Jan 1, 2028?",
+"Will Seattle receive a Pro Basketball expansion team before Jan 1, 2028?"
+],
+"strike": "custom",
+"yes": "Mexico City"
+},
+{
+"t": "KXCZEFLSPREAD",
+"title": "Spread",
+"n": 12,
+"ex": [
+"Hradec Kralove wins by more than 2.5 goals?",
+"Hradec Kralove wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Hradec Kralove wins by more than 2.5 goals"
+},
+{
+"t": "KXNFLFFPLAYOFFLEADER",
+"title": "Fantasy Football Playoffs Leader",
+"n": 75,
+"ex": [
+"Fantasy playoffs leading scorer: Zay Flowers",
+"Fantasy playoffs leading scorer: Tua Tagovailoa"
+],
+"strike": "structured",
+"yes": "Zay Flowers"
+},
+{
+"t": "KXNBA1Q",
+"title": "NBA 1st Quarter Winner",
+"n": 33,
+"ex": [
+"1st quarter tie",
+"New Orleans wins the 1st quarter"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXNBAEFINMVP",
+"title": "NBA Eastern Conference Finals MVP",
+"n": 50,
+"ex": [
+"Pro Basketball Eastern Conference Finals MVP: VJ Edgecombe",
+"Pro Basketball Eastern Conference Finals MVP: Trae Young"
+],
+"strike": "structured",
+"yes": "VJ Edgecombe"
+},
+{
+"t": "KXNFLDRAFTSELECT",
+"title": "NFL Draft Exact Selection",
+"n": 200,
+"ex": [
+"Will Washington make the 32nd Overall Pick in the 2027 Pro Football Draft?",
+"Will Tennessee make the 32nd Overall Pick in the 2027 Pro Football Draft?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNBA4D",
+"title": "Any Player to Record a Quadruple Double",
+"n": 1,
+"ex": [
+"Any player to record a quadruple double in the 2026-27 regular season"
+],
+"strike": "greater",
+"yes": "Any player to record a quadruple double"
+},
+{
+"t": "KXNFLESCALATORRECYDS",
+"title": "Receiving Yards Escalator",
+"n": 56,
+"ex": [
+"Harold Fannin Jr. Receiving Yards Escalator",
+"Jaxon Smith-Njigba Receiving Yards Escalator"
+],
+"strike": "custom",
+"yes": "Harold Fannin Jr."
+},
+{
+"t": "KXNFLDIVISIONWINS",
+"title": "Pro Football Division Total Wins",
+"n": 62,
+"ex": [
+"Will the teams in the NFC West record at least 42 total wins in the 2026-27 Pro Football regular season?",
+"Will the teams in the NFC West record at least 40 total wins in the 2026-27 Pro Football regular season?"
+],
+"strike": "greater_or_equal",
+"yes": "42+ total wins"
+},
+{
+"t": "KXLIGUE12HTOTAL",
+"title": "2nd Half Total",
+"n": 9,
+"ex": [
+"Over 2.5 2H goals scored",
+"Over 1.5 2H goals scored"
+],
+"strike": "greater",
+"yes": "Over 2.5 2H goals scored"
+},
+{
+"t": "KXLIGUE1LAST",
+"title": "Ligue 1 Last Place Finisher",
+"n": 18,
+"ex": [
+"Will Toulouse finish in last place in the Ligue 1 2026-27 season?",
+"Will Stade Brest 29 finish in last place in the Ligue 1 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Toulouse"
+},
+{
+"t": "KXNFLSEASONREC",
+"title": "Receptions",
+"n": 167,
+"ex": [
+"Will Zay Flowers record 120+ receptions during the 2026-27 Pro Football regular season?",
+"Will Tyler Warren record 120+ receptions during the 2026-27 Pro Football regular season?"
+],
+"strike": "structured",
+"yes": "Zay Flowers"
+},
+{
+"t": "KXNFLDRAFT1ST",
+"title": "Make the 1st pick in NFL Draft",
+"n": 32,
+"ex": [
+"Will Washington make the 1st Overall Pick in the 2027 Pro Football Draft?",
+"Will Tennessee make the 1st Overall Pick in the 2027 Pro Football Draft?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNFL3QSPREAD",
+"title": "Pro Football 3rd Quarter Spread",
+"n": 142,
+"ex": [
+"Seattle wins 3Q by over 7.5 points?",
+"Seattle wins 3Q by over 6.5 points?"
+],
+"strike": "greater",
+"yes": "Seattle wins by over 7.5 points"
+},
+{
+"t": "KXEPLBTTS",
+"title": "EPL Both Teams to Score",
+"n": 7,
+"ex": [
+"Both Teams To Score",
+"Both Teams To Score"
+],
+"strike": null,
+"yes": "Both Teams To Score"
+},
+{
+"t": "KXNBA2HSPREAD",
+"title": "NBA 2nd Half Spread",
+"n": 114,
+"ex": [
+"Minnesota wins the 2nd half by over 7.5 points",
+"Minnesota wins the 2nd half by over 5.5 points"
+],
+"strike": "greater",
+"yes": "Minnesota wins by over 7.5 points"
+},
+{
+"t": "KXSERIEASPREAD",
+"title": "Serie A Spread",
+"n": 40,
+"ex": [
+"Como wins by more than 2.5 goals?",
+"Como wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Como wins by more than 2.5 goals"
+},
+{
+"t": "KXEREDIVISIE1H",
+"title": "1st Half Winner",
+"n": 12,
+"ex": [
+"Tie 1st Half",
+"Excelsior wins 1st Half"
+],
+"strike": "structured",
+"yes": "Tie 1st Half"
+},
+{
+"t": "KXNFLFG",
+"title": "Pro Football Field Goals",
+"n": 104,
+"ex": [
+"Seattle: 4+ Field Goals",
+"Seattle: 3+ Field Goals"
+],
+"strike": "greater",
+"yes": "Seattle: 4+"
+},
+{
+"t": "KXNFLLONGESTFG",
+"title": "Pro Football Longest Field Goal",
+"n": 4,
+"ex": [
+"Longest field goal in 2026-27 regular season: 70+ yards",
+"Longest field goal in 2026-27 regular season: 69+ yards"
+],
+"strike": "greater_or_equal",
+"yes": "70+ yards"
+},
+{
+"t": "KXNFLDROTY",
+"title": "AP Pro Football Defensive Rookie of the Year",
+"n": 40,
+"ex": [
+"Will Derrick Moore win the Defensive Rookie of the Year?",
+"Will Dani Dennis-Sutton win the Defensive Rookie of the Year?"
+],
+"strike": "structured",
+"yes": "Derrick Moore"
+},
+{
+"t": "KXBUNDESLIGA1H",
+"title": "Bundesliga First Half Winner",
+"n": 6,
+"ex": [
+"Stuttgart wins 1st Half",
+"Tie 1st Half"
+],
+"strike": "structured",
+"yes": "Stuttgart wins 1st Half"
+},
+{
+"t": "KXLALIGA2H",
+"title": "2nd Half Winner",
+"n": 15,
+"ex": [
+"Tie 2nd Half",
+"Sevilla wins 2nd Half"
+],
+"strike": "structured",
+"yes": "Tie 2nd Half"
+},
+{
+"t": "KXNFL1HTOTAL",
+"title": "Pro Football 1st  Half Total Points",
+"n": 179,
+"ex": [
+"Will there be over 7.5 1H points scored?",
+"Will there be over 42.5 1H points scored?"
+],
+"strike": "greater",
+"yes": "Over 7.5 points"
+},
+{
+"t": "KXEREDIVISIE1HTOTAL",
+"title": "1st Half Total",
+"n": 16,
+"ex": [
+"Over 3.5 1H goals scored",
+"Over 2.5 1H goals scored"
+],
+"strike": "greater",
+"yes": "Over 3.5 1H goals scored"
+},
+{
+"t": "KXSERIEATOP",
+"title": "Serie A Top Finishers",
+"n": 20,
+"ex": [
+"Will Venezia finish in the top 4 in the Serie A season?",
+"Will Udinese finish in the top 4 in the Serie A season?"
+],
+"strike": "structured",
+"yes": "Venezia"
+},
+{
+"t": "KXEREDIVISIE",
+"title": "Eredivisie League Winner",
+"n": 18,
+"ex": [
+"Will Zwolle win the 2026-27 Eredivisie?",
+"Will Willem II win the 2026-27 Eredivisie?"
+],
+"strike": "structured",
+"yes": "Zwolle"
+},
+{
+"t": "KXLIGUE11HBTTS",
+"title": "1st Half BTTS",
+"n": 3,
+"ex": [
+"Both teams score in the 1st Half?",
+"Both teams score in the 1st Half?"
+],
+"strike": null,
+"yes": "1st Half: Both Teams To Score"
+},
+{
+"t": "KXBUNDESLIGA1HSCORE",
+"title": "1st Half Correct Score",
+"n": 30,
+"ex": [
+"Will the 1st half score be SV 07 Elversberg wins 3-2?",
+"Will the 1st half score be SV 07 Elversberg wins 3-1?"
+],
+"strike": "custom",
+"yes": "SV 07 Elversberg wins 1H 3-2"
+},
+{
+"t": "KXNBANEXTTEAM",
+"title": "Pro Basketball Next Team",
+"n": 200,
+"ex": [
+"Dejounte Murray's next team before Feb 12, 2027: Washington",
+"Dejounte Murray's next team before Feb 12, 2027: Utah"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXBBSERIEATOTAL",
+"title": "Italy Serie A Total",
+"n": 22,
+"ex": [
+"Over 199.5 points scored",
+"Over 189.5 points scored"
+],
+"strike": "greater",
+"yes": "Over 199.5 points scored"
+},
+{
+"t": "KXLIGAMX1H",
+"title": "1st Half Winner",
+"n": 3,
+"ex": [
+"Tie 1st Half",
+"Monterrey wins 1st Half"
+],
+"strike": "structured",
+"yes": "Tie 1st Half"
+},
+{
+"t": "KXLALIGAGAME",
+"title": "La Liga Game",
+"n": 75,
+"ex": [
+"Tie is the result",
+"Vallecano wins"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXNFLSTADIUM",
+"title": "Will NFL Stadium Project be complete by date",
+"n": 2,
+"ex": [
+"Will Tennessee complete the New Nissan Stadium before Mar 1, 2027?",
+"Will Jacksonville complete the renovation of EverBank Stadium before Sep 1, 2028?"
+],
+"strike": null,
+"yes": "Before Mar 1, 2027"
+},
+{
+"t": "KXLIGAMX2HSPREAD",
+"title": "2nd Half Spread",
+"n": 2,
+"ex": [
+"Monterrey wins by more than 1.5 goals in the 2nd Half",
+"Guadalajara wins by more than 1.5 goals in the 2nd Half"
+],
+"strike": "greater",
+"yes": "Monterrey wins the 2H by more than 1.5 goals"
+},
+{
+"t": "KXEFLCHAMPIONSHIPGAME",
+"title": "EFL Championship Game",
+"n": 75,
+"ex": [
+"Tie is the result",
+"Norwich wins"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXBUNDESLIGA2H",
+"title": "2nd Half Winner",
+"n": 6,
+"ex": [
+"Stuttgart wins 2nd Half",
+"Tie 2nd Half"
+],
+"strike": "structured",
+"yes": "Stuttgart wins 2nd Half"
+},
+{
+"t": "KXNBACONF",
+"title": "NBA Conference to Win the Championship",
+"n": 2,
+"ex": [
+"Will any team from the Western Conference win the Pro Basketball Finals in the 2026-27 season?",
+"Will any team from the Eastern Conference win the Pro Basketball Finals in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Western Conference"
+},
+{
+"t": "KXNBAROOKIE2NDTEAM",
+"title": "NBA All-Rookie 2nd Team",
+"n": 40,
+"ex": [
+"All-Rookie Second Team Selection: Zuby Ejiofor",
+"All-Rookie Second Team Selection: Yaxel Lendeborg"
+],
+"strike": "structured",
+"yes": "Zuby Ejiofor"
+},
+{
+"t": "KXSERIEABTTS",
+"title": "Serie A BTTS",
+"n": 10,
+"ex": [
+"Both Teams To Score",
+"Both Teams To Score"
+],
+"strike": null,
+"yes": "Both Teams To Score"
+},
+{
+"t": "KXNFLPASSYDSPROT",
+"title": "Passing Yards Protected",
+"n": 200,
+"ex": [
+"Brock Purdy: 400+ passing yards (Protected)",
+"Brock Purdy: 375+ passing yards (Protected)"
+],
+"strike": "greater",
+"yes": "Brock Purdy: 400+"
+},
+{
+"t": "KXLIGUE1TOTAL",
+"title": "Ligue 1 Total",
+"n": 48,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Over 5.5 goals scored"
+},
+{
+"t": "KXNBATOJOINCBA",
+"title": "NBA Players to Join the CBA",
+"n": 25,
+"ex": [
+"Ben Simmons to sign with a CBA team before Oct 1, 2027",
+"Yuki Kawamura to sign with a CBA team before Oct 1, 2027"
+],
+"strike": "custom",
+"yes": "Ben Simmons"
+},
+{
+"t": "KXNFLGAMESPECIALS",
+"title": "Pro Football Game Specials",
+"n": 21,
+"ex": [
+"Will any player record 225+ rushing yards in any individual game during the 2026-27 Pro Football regular season?",
+"Will any player record 20+ tackles in any individual game during the 2026-27 Pro Football regular season?"
+],
+"strike": "custom",
+"yes": "Any player to record 225+ rushing yards in a game"
+},
+{
+"t": "KXNBA3Q",
+"title": "NBA 3rd Quarter Winner",
+"n": 33,
+"ex": [
+"3rd quarter tie",
+"New Orleans wins the 3rd quarter"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXCZEFLBTTS",
+"title": "BTTS",
+"n": 3,
+"ex": [
+"Both Teams To Score",
+"Both Teams To Score"
+],
+"strike": null,
+"yes": "Both Teams To Score"
+},
+{
+"t": "KXLALIGALEADER",
+"title": "La Liga Leader",
+"n": 24,
+"ex": [
+"Will Yan Diomande lead La Liga in goals for the 2026-27 season?",
+"Will Vinicius Junior lead La Liga in goals for the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Yan Diomande"
+},
+{
+"t": "KXEPL2HBTTS",
+"title": "2nd Half BTTS",
+"n": 3,
+"ex": [
+"Both teams score in the 2nd Half?",
+"Both teams score in the 2nd Half?"
+],
+"strike": null,
+"yes": "2nd Half: Both Teams To Score"
+},
+{
+"t": "KXNFL4Q",
+"title": "Pro Football 4th Quarter Winner",
+"n": 39,
+"ex": [
+"Will neither team win the 4th Quarter?",
+"Will Seattle win the 4th Quarter?"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXUELTOTAL",
+"title": "Europa League Total",
+"n": 108,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Over 5.5 goals scored"
+},
+{
+"t": "KXNFLDSTTD",
+"title": "Pro Football D/ST Touchdown",
+"n": 13,
+"ex": [
+"D/ST touchdown in the game?",
+"D/ST touchdown in the game?"
+],
+"strike": "greater",
+"yes": "D/ST touchdown"
+},
+{
+"t": "KXWNBADPOY",
+"title": "WNBA Defensive Player of the Year",
+"n": 85,
+"ex": [
+"2027 Women's Pro Basketball Defensive Player of the Year: Veronica Burton",
+"2027 Women's Pro Basketball Defensive Player of the Year: Stephanie Talbot"
+],
+"strike": "structured",
+"yes": "Veronica Burton"
+},
+{
+"t": "KXNFL1HTEAMTOTAL",
+"title": "Pro Football 1st Half Team Total",
+"n": 200,
+"ex": [
+"Washington over 10.5 1H points scored",
+"New Orleans over 8.5 1H points scored"
+],
+"strike": "greater",
+"yes": "Washington over 10.5 points"
+},
+{
+"t": "KXSOCCERTREBLE",
+"title": "Soccer Treble Winners",
+"n": 2,
+"ex": [
+"Will Arsenal win the continental treble in the 2026-27 season?",
+"Will Arsenal win the domestic treble in the 2026-27 season?"
+],
+"strike": "custom",
+"yes": "Arsenal wins the continental treble"
+},
+{
+"t": "KXNFLDIVUNDEFEATED",
+"title": "Team to go undefeated in division",
+"n": 33,
+"ex": [
+"Will Washington go undefeated in their division?",
+"Will Tennessee go undefeated in their division?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXLIGUE1RELEGATION",
+"title": "Ligue 1 Relegation",
+"n": 18,
+"ex": [
+"Will Toulouse be relegated from Ligue 1 in 2026-27 Season?",
+"Will Stade Brest 29 be relegated from Ligue 1 in 2026-27 Season?"
+],
+"strike": "structured",
+"yes": "Toulouse"
+},
+{
+"t": "KXNFLTEAMFIRSTTD",
+"title": "Pro Football First Touchdown",
+"n": 200,
+"ex": [
+"Cade Stover: 1st Houston Touchdown",
+"AJ Dillon: 1st Philadelphia Touchdown"
+],
+"strike": "structured",
+"yes": "Cade Stover"
+},
+{
+"t": "KXNBAWEST1SEED",
+"title": "NBA Western Conference 1 Seed",
+"n": 15,
+"ex": [
+"Will Utah be the #1 seed in the Western Conference at the conclusion of the 2026-27 Pro Basketball regular season?",
+"Will San Antonio be the #1 seed in the Western Conference at the conclusion of the 2026-27 Pro Basketball regular season?"
+],
+"strike": "structured",
+"yes": "Utah"
+},
+{
+"t": "KXSERIEA2H",
+"title": "2nd Half Winner",
+"n": 18,
+"ex": [
+"Tie 2nd Half",
+"Fiorentina wins 2nd Half"
+],
+"strike": "structured",
+"yes": "Tie 2nd Half"
+},
+{
+"t": "KXNFLSPREAD",
+"title": "Pro Football Spread",
+"n": 200,
+"ex": [
+"New England wins by over 7.5 points?",
+"New England wins by over 6.5 points?"
+],
+"strike": "greater",
+"yes": "New England wins by over 7.5 points"
+},
+{
+"t": "KXNCAAMBCONFLEADER",
+"title": "Men's College Basketball Conference Stat Leader",
+"n": 200,
+"ex": [
+"Donovan Dent records the most points per game in the SEC",
+"Quentin Coleman records the most points per game in the Big East"
+],
+"strike": "custom",
+"yes": "Donovan Dent"
+},
+{
+"t": "KXNFLDPOYSPECIALS",
+"title": "NFL Defensive Player of the Year Specials",
+"n": 2,
+"ex": [
+"2026-27 Defensive Player of the Year Conference: NFC",
+"2026-27 Defensive Player of the Year Conference: AFC"
+],
+"strike": "custom",
+"yes": "NFC"
+},
+{
+"t": "KXSERIEALEADER",
+"title": "Serie A Leader",
+"n": 20,
+"ex": [
+"Will Riccardo Orsolini lead Serie A in goals for the 2026-27 season?",
+"Will Randal Kolo Muani lead Serie A in goals for the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Riccardo Orsolini"
+},
+{
+"t": "KXNFLSEED",
+"title": "NFL Playoff Seed",
+"n": 192,
+"ex": [
+"Will Washington be the #6 seed in the National Football Conference in the 2026-27 Pro Football playoffs?",
+"Will Tampa Bay be the #6 seed in the National Football Conference in the 2026-27 Pro Football playoffs?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNFL2QSPREAD",
+"title": "Pro Football 2nd Quarter Spread",
+"n": 134,
+"ex": [
+"Seattle wins 2Q by over 7.5 points?",
+"Seattle wins 2Q by over 6.5 points?"
+],
+"strike": "greater",
+"yes": "Seattle wins by over 7.5 points"
+},
+{
+"t": "KXNFLSFPRACFIELD",
+"title": "Practice Field Relocation",
+"n": 1,
+"ex": [
+"Will the San Francisco Pro Football Team relocate their practice facility before the 2027 preseason?"
+],
+"strike": null,
+"yes": "San Francisco Pro Football Team relocates practice facility before the 2027 preseason"
+},
+{
+"t": "KXBUNDESLIGA2SPREAD",
+"title": "Spread",
+"n": 12,
+"ex": [
+"Wolfsburg wins by more than 2.5 goals?",
+"Wolfsburg wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Wolfsburg wins by more than 2.5 goals"
+},
+{
+"t": "KXNFLFFPTS",
+"title": "Pro Football Player Fantasy Points",
+"n": 133,
+"ex": [
+"Zach Charbonnet: Over 14.8 fantasy points",
+"SEA Seahawks D/ST: Over 6.7 fantasy points"
+],
+"strike": "greater",
+"yes": "Zach Charbonnet: Over 14.8"
+},
+{
+"t": "KXAUTBUNDESBTTS",
+"title": "Both teams to score",
+"n": 3,
+"ex": [
+"Both Teams To Score",
+"Both Teams To Score"
+],
+"strike": null,
+"yes": "Both Teams To Score"
+},
+{
+"t": "KXNBA3DPROT",
+"title": "NBA Player Triple Double Protected",
+"n": 12,
+"ex": [
+"Nikola Joki\u0107: Triple Double",
+"Shai Gilgeous-Alexander: Triple Double"
+],
+"strike": "greater",
+"yes": "Nikola Joki\u0107"
+},
+{
+"t": "KXBBWSERIEAGAME",
+"title": "Italy Serie A (W) Game",
+"n": 8,
+"ex": [
+"Umana Reyer Venezia Mestre wins",
+"Famila Wuber Schio wins"
+],
+"strike": "structured",
+"yes": "Umana Reyer Venezia Mestre"
+},
+{
+"t": "KXNBAATLANTIC",
+"title": "Pro Basketball Atlantic Division Winner",
+"n": 5,
+"ex": [
+"Will Toronto be the Atlantic Division winner in the 2026-27 season?",
+"Will Philadelphia be the Atlantic Division winner in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Toronto"
+},
+{
+"t": "KXFACUPGAME",
+"title": "FA Cup Game",
+"n": 15,
+"ex": [
+"Reg Time: Tie is the result",
+"Reg Time: Notts wins"
+],
+"strike": "structured",
+"yes": "Reg Time: Tie"
+},
+{
+"t": "KXNFLREC",
+"title": "Pro Football Player Receptions",
+"n": 200,
+"ex": [
+"Brevyn Spann-Ford: 6+ receptions",
+"Brevyn Spann-Ford: 5+ receptions"
+],
+"strike": "greater",
+"yes": "Brevyn Spann-Ford: 6+"
+},
+{
+"t": "KXNFLRECPROT",
+"title": "Receptions Protected",
+"n": 200,
+"ex": [
+"Brevyn Spann-Ford: 6+ receptions (Protected)",
+"Brevyn Spann-Ford: 5+ receptions (Protected)"
+],
+"strike": "greater",
+"yes": "Brevyn Spann-Ford: 6+"
+},
+{
+"t": "KXLIGUE1TOP",
+"title": "Ligue 1 Top Finishers",
+"n": 18,
+"ex": [
+"Will Toulouse finish in the top 4 in the Ligue 1 season?",
+"Will Stade Brest 29 finish in the top 4 in the Ligue 1 season?"
+],
+"strike": "structured",
+"yes": "Toulouse"
+},
+{
+"t": "KXEFLCHAMPIONSHIPSPREAD",
+"title": "EFL Championship Spread",
+"n": 36,
+"ex": [
+"West Ham wins by more than 2.5 goals?",
+"West Ham wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "West Ham wins by more than 2.5 goals"
+},
+{
+"t": "KXNFLAFCCHAMP",
+"title": "American Football Conference Champion",
+"n": 16,
+"ex": [
+"Will Tennessee win the Pro Football AFC Championship?",
+"Will Pittsburgh win the Pro Football AFC Championship?"
+],
+"strike": "structured",
+"yes": "Tennessee"
+},
+{
+"t": "KXNBASOUTHEAST",
+"title": "Pro Basketball Southeast Division Winner",
+"n": 5,
+"ex": [
+"Will Washington be the Southeast Division winner in the 2026-27 season?",
+"Will Orlando be the Southeast Division winner in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNBAMIMP",
+"title": "NBA Most Improved Player",
+"n": 49,
+"ex": [
+"Pro Basketball Most Improved Player: Anthony Black",
+"Pro Basketball Most Improved Player: Kyshawn George"
+],
+"strike": "structured",
+"yes": "Anthony Black"
+},
+{
+"t": "KXUCLSPREAD",
+"title": "Champions League Spread",
+"n": 72,
+"ex": [
+"Stuttgart wins by more than 2.5 goals?",
+"Stuttgart wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Stuttgart wins by more than 2.5 goals"
+},
+{
+"t": "KXNFLAFCSOUTH",
+"title": "American Football Conference South Winner",
+"n": 4,
+"ex": [
+"Will Tennessee win the Pro Football AFC South Division?",
+"Will Jacksonville win the Pro Football AFC South Division?"
+],
+"strike": "structured",
+"yes": "Tennessee"
+},
+{
+"t": "KXNFLTIE",
+"title": "NFL Game to Tie",
+"n": 14,
+"ex": [
+"Game to end in a tie",
+"Game to end in a tie"
+],
+"strike": null,
+"yes": "Game to end in a tie"
+},
+{
+"t": "KXLEADERNFLPINT",
+"title": "Pro Football Pass INT ",
+"n": 30,
+"ex": [
+"Will Tua Tagovailoa lead Pro Football in Passing Interceptions for the 2026-2027 Regular Season?",
+"Will Tyler Shough lead Pro Football in Passing Interceptions for the 2026-2027 Regular Season?"
+],
+"strike": "structured",
+"yes": "Tua Tagovailoa"
+},
+{
+"t": "KXNFL1QTOTAL",
+"title": "Pro Football 1st Quarter Total",
+"n": 130,
+"ex": [
+"Will there be over 7.5 1Q points scored?",
+"Will there be over 6.5 1Q points scored?"
+],
+"strike": "greater",
+"yes": "Over 7.5 points"
+},
+{
+"t": "KXSERIEALAST",
+"title": "Serie A Last Place Finisher",
+"n": 20,
+"ex": [
+"Will Venezia finish in last place in the Serie A 2026-27 season?",
+"Will Udinese finish in last place in the Serie A 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Venezia"
+},
+{
+"t": "KXNFLDPOTY",
+"title": "AP Pro Football Defensive Player Of The Year",
+"n": 74,
+"ex": [
+"Will Boye Mafe win the Defensive Player of the Year?",
+"Will Arvell Reese win the Defensive Player of the Year?"
+],
+"strike": "structured",
+"yes": "Boye Mafe"
+},
+{
+"t": "KXNFLPASSTDSPROT",
+"title": "Passing Touchdowns Protected",
+"n": 102,
+"ex": [
+"Brock Purdy: 5+ passing touchdowns (Protected)",
+"Brock Purdy: 4+ passing touchdowns (Protected)"
+],
+"strike": "greater",
+"yes": "Brock Purdy: 5+"
+},
+{
+"t": "KXNFLRACE",
+"title": "Pro Football Race to Points",
+"n": 195,
+"ex": [
+"Will Seattle reach 35 points first?",
+"Will neither team reach 35 points?"
+],
+"strike": "structured",
+"yes": "Seattle"
+},
+{
+"t": "KXNFLWINSTREAK",
+"title": "Pro Football Win Streak",
+"n": 6,
+"ex": [
+"Will any team win at least 9 consecutive games in the 2026-27 Pro Football regular season?",
+"Will any team win at least 8 consecutive games in the 2026-27 Pro Football regular season?"
+],
+"strike": "greater_or_equal",
+"yes": "9+ games"
+},
+{
+"t": "KXBUNDESLIGALEADER",
+"title": "Bundesliga Leader",
+"n": 18,
+"ex": [
+"Will Younes Ebnoutalib lead Bundesliga in goals for the 2026-27 season?",
+"Will Tim Kleindienst lead Bundesliga in goals for the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Younes Ebnoutalib"
+},
+{
+"t": "KXLALIGAFTTS",
+"title": "First Team to Score",
+"n": 15,
+"ex": [
+"Will Sevilla FC record the first goal of the game?",
+"Will no goal be scored?"
+],
+"strike": "structured",
+"yes": "Sevilla FC"
+},
+{
+"t": "KXNFL4QTOTAL",
+"title": "Pro Football 4th Quarter Total",
+"n": 130,
+"ex": [
+"Will there be over 7.5 4Q points scored?",
+"Will there be over 6.5 4Q points scored?"
+],
+"strike": "greater",
+"yes": "Over 7.5 points"
+},
+{
+"t": "KXLALIGATOP",
+"title": "La Liga Top Finishers",
+"n": 40,
+"ex": [
+"Will Villarreal finish in the top 6 in the La Liga season?",
+"Will Valencia finish in the top 6 in the La Liga season?"
+],
+"strike": "structured",
+"yes": "Villarreal"
+},
+{
+"t": "KXLALIGA2HBTTS",
+"title": "2nd Half BTTS",
+"n": 5,
+"ex": [
+"Both teams score in the 2nd Half?",
+"Both teams score in the 2nd Half?"
+],
+"strike": null,
+"yes": "2nd Half: Both Teams To Score"
+},
+{
+"t": "KXNFLSBOUTCOME",
+"title": "NFL Championship Outcome",
+"n": 200,
+"ex": [
+"Pro Football Championship: Washington beats Tennessee",
+"Pro Football Championship: Washington beats Pittsburgh"
+],
+"strike": "custom",
+"yes": "Washington beats Tennessee"
+},
+{
+"t": "KXNFLWEEKHIGHSCORE",
+"title": "NFL Highest Scoring Team of the Week",
+"n": 186,
+"ex": [
+"Highest Scoring Team in Week 18: Washington",
+"Highest Scoring Team in Week 18: Tennessee"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNFLDIVISIONORDER",
+"title": "Pro Football Division Exact Order",
+"n": 192,
+"ex": [
+"What will be the exact order of standings for the NFC North at the conclusion of the 2026-27 Pro Football regular season?",
+"What will be the exact order of standings for the NFC North at the conclusion of the 2026-27 Pro Football regular season?"
+],
+"strike": "custom",
+"yes": "1: Minnesota / 2: Green Bay / 3: Detroit / 4: Chicago"
+},
+{
+"t": "KXLIGUE1GAME",
+"title": "Ligue 1 Game",
+"n": 33,
+"ex": [
+"Tie is the result",
+"Lille wins"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXLIGAMXFTTS",
+"title": "First Team to Score",
+"n": 3,
+"ex": [
+"Will no goal be scored?",
+"Will CF Monterrey record the first goal of the game?"
+],
+"strike": "structured",
+"yes": "No Goal"
+},
+{
+"t": "KXUCLBOTTOM",
+"title": "UCL League Phase Bottom of Table",
+"n": 36,
+"ex": [
+"Will Villarreal finish bottom of the table in the league phase for the Champions League?",
+"Will Viking finish bottom of the table in the league phase for the Champions League?"
+],
+"strike": "structured",
+"yes": "Villarreal"
+},
+{
+"t": "KXMLS2HBTTS",
+"title": "2nd Half BTTS",
+"n": 3,
+"ex": [
+"Both teams score in the 2nd Half?",
+"Both teams score in the 2nd Half?"
+],
+"strike": null,
+"yes": "2nd Half: Both Teams To Score"
+},
+{
+"t": "KXNBASTAKESALE",
+"title": "NBA Team Ownership Stake Sale Agreement",
+"n": 1,
+"ex": [
+"Will Jeanie Buss agree to sell all of her remaining ownership interest in Los Angeles L before Jan 1, 2027?"
+],
+"strike": null,
+"yes": "Agreement before Jan 1, 2027"
+},
+{
+"t": "KXEPL2HTOTAL",
+"title": "2nd Half Total",
+"n": 9,
+"ex": [
+"Over 2.5 2H goals scored",
+"Over 1.5 2H goals scored"
+],
+"strike": "greater",
+"yes": "Over 2.5 2H goals scored"
+},
+{
+"t": "KXNBA1HTEAMTOTAL",
+"title": "NBA 1st Half Team Total",
+"n": 132,
+"ex": [
+"Minnesota over 65.5 1st half points scored",
+"Minnesota over 63.5 1st half points scored"
+],
+"strike": "greater",
+"yes": "Minnesota over 65.5 points"
+},
+{
+"t": "KXBUNDESLIGAPOINTMARGIN",
+"title": "Bundesliga Champion Winning Margin",
+"n": 6,
+"ex": [
+"Will the Bundesliga champion win by 15+ points?",
+"Will the Bundesliga champion win by 8 to 10 points?"
+],
+"strike": "greater_or_equal",
+"yes": "15+ points"
+},
+{
+"t": "KXLIGUE1POINTMARGIN",
+"title": "Ligue 1 Champion Winning Margin",
+"n": 6,
+"ex": [
+"Will the Ligue 1 champion win by 15+ points?",
+"Will the Ligue 1 champion win by 9 to 11 points?"
+],
+"strike": "greater_or_equal",
+"yes": "15+ points"
+},
+{
+"t": "KXNBAPRAPROT",
+"title": "Pts + Reb + Ast Protected",
+"n": 200,
+"ex": [
+"Jusuf Nurki\u0107: 30+ combined points, rebounds, and assists",
+"Jusuf Nurki\u0107: 25+ combined points, rebounds, and assists"
+],
+"strike": "greater",
+"yes": "Jusuf Nurki\u0107: 30+"
+},
+{
+"t": "KXLALIGA2HTOTAL",
+"title": "2nd Half Total",
+"n": 15,
+"ex": [
+"Over 2.5 2H goals scored",
+"Over 1.5 2H goals scored"
+],
+"strike": "greater",
+"yes": "Over 2.5 2H goals scored"
+},
+{
+"t": "KXEPLSPREAD",
+"title": "English Premier League Spread",
+"n": 28,
+"ex": [
+"Manchester City wins by more than 2.5 goals?",
+"Manchester City wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Manchester City wins by more than 2.5 goals"
+},
+{
+"t": "KXNFL3QBTTS",
+"title": "Pro Football Both Teams to Score in 3rd Quarter",
+"n": 13,
+"ex": [
+"Both teams to score in the 3rd quarter",
+"Both teams to score in the 3rd quarter"
+],
+"strike": null,
+"yes": "Both teams score"
+},
+{
+"t": "KXNFLRRYDS",
+"title": "Pro Football Rush and Receiving Yards",
+"n": 108,
+"ex": [
+"Sione Vaki: 70+ rushing and receiving yards combined",
+"Sione Vaki: 40+ rushing and receiving yards combined"
+],
+"strike": "greater",
+"yes": "Sione Vaki: 70+"
+},
+{
+"t": "KXMLS2H",
+"title": "2nd Half Winner",
+"n": 9,
+"ex": [
+"Vancouver wins 2nd Half",
+"Tie 2nd Half"
+],
+"strike": "structured",
+"yes": "Vancouver wins 2nd Half"
+},
+{
+"t": "KXNBAFINMVP",
+"title": "NBA Finals MVP",
+"n": 75,
+"ex": [
+"Pro Basketball Finals MVP: Zion Williamson",
+"Pro Basketball Finals MVP: Victor Wembanyama"
+],
+"strike": "structured",
+"yes": "Zion Williamson"
+},
+{
+"t": "KXNBAPLAYOFF",
+"title": "Pro Basketball Playoff Qualifier",
+"n": 30,
+"ex": [
+"Pro Basketball Playoff Qualifiers",
+"Pro Basketball Playoff Qualifiers"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNFLPLAYOFF",
+"title": "Pro Football Playoff Qualifiers",
+"n": 32,
+"ex": [
+"Will Washington be one of the 2026-27 Pro Football playoff qualifiers?",
+"Will Tennessee be one of the 2026-27 Pro Football playoff qualifiers?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNBANEWCHAMPION",
+"title": "Pro Basketball New Champion",
+"n": 1,
+"ex": [
+"Will a team who has not won a championship in the previous 8 seasons (2018-19 through 2025-26) win the championship in the 2026-27 Pro Basketball season?"
+],
+"strike": null,
+"yes": "9th straight different Pro Basketball champion"
+},
+{
+"t": "KXNBA2NDTEAMDEF",
+"title": "NBA All-Defensive 2nd Team",
+"n": 51,
+"ex": [
+"All-Defensive Second Team Selection: Zach Edey",
+"All-Defensive Second Team Selection: Walker Kessler"
+],
+"strike": "structured",
+"yes": "Zach Edey"
+},
+{
+"t": "KXMLSWEST",
+"title": "MLS Western Conference winner?",
+"n": 9,
+"ex": [
+"Will Vancouver win the MLS Western Conference?",
+"Will Saint Louis win the MLS Western Conference?"
+],
+"strike": "structured",
+"yes": "Vancouver"
+},
+{
+"t": "KXNFLHKANE",
+"title": "Harry Kane Pro Football signing",
+"n": 1,
+"ex": [
+"Harry Kane to sign with a Pro Football team before 2030?"
+],
+"strike": null,
+"yes": "Harry Kane to sign with a Pro Football team before 2030"
+},
+{
+"t": "KXNBARELOCATION",
+"title": "Pro Basketball Team Relocation",
+"n": 11,
+"ex": [
+"Will the Portland Pro Basketball team announce they are relocating to Tampa Bay before the start of the 2027-28 regular season?",
+"Will the Portland Pro Basketball team announce they are relocating to St. Louis before the start of the 2027-28 regular season?"
+],
+"strike": "custom",
+"yes": "Tampa Bay"
+},
+{
+"t": "KXNFLSEASONRECYDS",
+"title": "Receiving Yards",
+"n": 184,
+"ex": [
+"Will Xavier Worthy record 750+ receiving yards during 2026-27 Pro Football regular season?",
+"Will Wan'Dale Robinson record 750+ receiving yards during 2026-27 Pro Football regular season?"
+],
+"strike": "structured",
+"yes": "Xavier Worthy"
+},
+{
+"t": "KXNFL1QSPREAD",
+"title": "Pro Football 1st Quarter Spread",
+"n": 130,
+"ex": [
+"Seattle wins 1Q by over 7.5 points?",
+"Seattle wins 1Q by over 6.5 points?"
+],
+"strike": "greater",
+"yes": "Seattle wins by over 7.5 points"
+},
+{
+"t": "KXEPL1HBTTS",
+"title": "EPL 1st Half BTTS",
+"n": 3,
+"ex": [
+"Both teams score in the 1st Half?",
+"Both teams score in the 1st Half?"
+],
+"strike": null,
+"yes": "1st Half: Both Teams To Score"
+},
+{
+"t": "KXSERIEA1HSPREAD",
+"title": "1st Half Spread",
+"n": 12,
+"ex": [
+"Fiorentina wins by more than 1.5 goals in the 1st Half",
+"Cagliari wins by more than 1.5 goals in the 1st Half"
+],
+"strike": "greater",
+"yes": "Fiorentina wins the 1H by more than 1.5 goals"
+},
+{
+"t": "KXEREDIVISIESPREAD",
+"title": "Eredivisie Spread",
+"n": 16,
+"ex": [
+"Excelsior wins by more than 2.5 goals?",
+"Excelsior wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Excelsior wins by more than 2.5 goals"
+},
+{
+"t": "KXNFLHALLOFFAME",
+"title": "Pro Football Hall of Fame",
+"n": 28,
+"ex": [
+"Will Willie Anderson be announced as a inductee for the 2027 Pro Football Hall of Fame class?",
+"Will Terrell Suggs be announced as a inductee for the 2027 Pro Football Hall of Fame class?"
+],
+"strike": "custom",
+"yes": "Willie Anderson"
+},
+{
+"t": "KXLEADERNFLRYDS",
+"title": "NFL leader receiving yards",
+"n": 29,
+"ex": [
+"Will Matthew Golden lead Pro Football in Receiving Yards for the 2026-2027 regular season?",
+"Will Christian Watson lead Pro Football in Receiving Yards for the 2026-2027 regular season?"
+],
+"strike": "structured",
+"yes": "Matthew Golden"
+},
+{
+"t": "KXNFL1Q",
+"title": "Pro Football 1st Quarter Winner",
+"n": 39,
+"ex": [
+"Will neither team win the 1st Quarter?",
+"Will Seattle win the 1st Quarter?"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXLIGAMX2H",
+"title": "2nd Half Winner",
+"n": 3,
+"ex": [
+"Tie 2nd Half",
+"Monterrey wins 2nd Half"
+],
+"strike": "structured",
+"yes": "Tie 2nd Half"
+},
+{
+"t": "KXMLSSCORE",
+"title": "Correct Score",
+"n": 90,
+"ex": [
+"Reg Time: Final score Vancouver Whitecaps FC wins 5-2?",
+"Reg Time: Final score Vancouver Whitecaps FC wins 5-1?"
+],
+"strike": "custom",
+"yes": "Reg Time: Vancouver Whitecaps FC wins 5-2"
+},
+{
+"t": "KXNFLRECYDSPROT",
+"title": "Receiving Yards Protected",
+"n": 200,
+"ex": [
+"Brevyn Spann-Ford: 60+ receiving yards (Protected)",
+"Brevyn Spann-Ford: 50+ receiving yards (Protected)"
+],
+"strike": "greater",
+"yes": "Brevyn Spann-Ford: 60+"
+},
+{
+"t": "KXNFL2H",
+"title": "Pro Football 2nd Half",
+"n": 39,
+"ex": [
+"Will neither team win the 2nd Half?",
+"Will Seattle win the 2nd Half?"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXMLS1HSCORE",
+"title": "1st Half Correct Score",
+"n": 45,
+"ex": [
+"Will the 1st half score be Vancouver Whitecaps FC wins 3-2?",
+"Will the 1st half score be Vancouver Whitecaps FC wins 3-1?"
+],
+"strike": "custom",
+"yes": "Vancouver Whitecaps FC wins 1H 3-2"
+},
+{
+"t": "KXLIGUE1BTTS",
+"title": "Ligue 1 BTTS",
+"n": 8,
+"ex": [
+"Both Teams To Score",
+"Both Teams To Score"
+],
+"strike": null,
+"yes": "Both Teams To Score"
+},
+{
+"t": "KXNFLAFCWEST",
+"title": "American Football Conference West Winner",
+"n": 4,
+"ex": [
+"Will Las Vegas win the Pro Football AFC West Division?",
+"Will Los Angeles C win the Pro Football AFC West Division?"
+],
+"strike": "structured",
+"yes": "Las Vegas"
+},
+{
+"t": "KXNBAGAME",
+"title": "NBA Game",
+"n": 56,
+"ex": [
+"Portland wins",
+"Dallas wins"
+],
+"strike": "structured",
+"yes": "Portland"
+},
+{
+"t": "KXNBAWHATTEND",
+"title": "Pro Basketball White House Attend",
+"n": 1,
+"ex": [
+"Will the New York Pro Basketball team visit the White House before Dec 31, 2026?"
+],
+"strike": null,
+"yes": "New York Pro Basketball team to visit the White House"
+},
+{
+"t": "KXNFLFIRSTTDTEAM",
+"title": "Pro Football First Team to Score a Touchdown",
+"n": 39,
+"ex": [
+"Seattle scores first TD",
+"No team scores a TD"
+],
+"strike": "structured",
+"yes": "Seattle"
+},
+{
+"t": "KXMLS2HTOTAL",
+"title": "2nd Half Total",
+"n": 9,
+"ex": [
+"Over 2.5 2H goals scored",
+"Over 1.5 2H goals scored"
+],
+"strike": "greater",
+"yes": "Over 2.5 2H goals scored"
+},
+{
+"t": "KXSERIEA1HTOTAL",
+"title": "1st Half Total",
+"n": 24,
+"ex": [
+"Over 3.5 1H goals scored",
+"Over 2.5 1H goals scored"
+],
+"strike": "greater",
+"yes": "Over 3.5 1H goals scored"
+},
+{
+"t": "KXWNBANEXTTEAM",
+"title": "WNBA Next Team",
+"n": 160,
+"ex": [
+"Natasha Cloud's Next Team Before May 1, 2027: Washington",
+"Natasha Cloud's Next Team Before May 1, 2027: Toronto"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXBUNDESLIGA2GAME",
+"title": "Bundesliga 2 Game",
+"n": 9,
+"ex": [
+"Wolfsburg wins",
+"Tie is the result"
+],
+"strike": "structured",
+"yes": "Wolfsburg"
+},
+{
+"t": "KXNFLNEXTTEAM",
+"title": "Player Next Team",
+"n": 200,
+"ex": [
+"Michael Penix Jr.'s next team before May 1, 2027: Washington",
+"Michael Penix Jr.'s next team before May 1, 2027: Tennessee"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXEPLFTTS",
+"title": "First Team to Score",
+"n": 9,
+"ex": [
+"Will Tottenham Hotspur record the first goal of the game?",
+"Will no goal be scored?"
+],
+"strike": "structured",
+"yes": "Tottenham Hotspur"
+},
+{
+"t": "KXEPL1HSPREAD",
+"title": "EPL 1st Half Spread",
+"n": 6,
+"ex": [
+"Tottenham wins by more than 1.5 goals in the 1st Half",
+"Arsenal wins by more than 1.5 goals in the 1st Half"
+],
+"strike": "greater",
+"yes": "Tottenham wins the 1H by more than 1.5 goals"
+},
+{
+"t": "KXLALIGATCORNERS",
+"title": "Team Corners",
+"n": 10,
+"ex": [
+"Real Betis: 4+ corners",
+"Atletico: 6+ corners"
+],
+"strike": "greater_or_equal",
+"yes": "Real Betis: 4+"
+},
+{
+"t": "KXFACUP",
+"title": "FA cup",
+"n": 24,
+"ex": [
+"Will Wrexham win the 2026-27 FA Cup?",
+"Will Wolverhampton win the 2026-27 FA Cup?"
+],
+"strike": "structured",
+"yes": "Wrexham"
+},
+{
+"t": "KXNFLRRYDSPROT",
+"title": "Rushing and Receiving Yards Protected",
+"n": 108,
+"ex": [
+"Sione Vaki: 70+ rushing and receiving yards combined (protected)",
+"Sione Vaki: 40+ rushing and receiving yards combined (protected)"
+],
+"strike": "greater",
+"yes": "Sione Vaki: 70+"
+},
+{
+"t": "KXNFLMOSTRSHYDS",
+"title": "Pro Football Most Rushing Yards",
+"n": 56,
+"ex": [
+"Tommy DeVito: most rushing yards in the BUF vs NE game",
+"Keaton Mitchell: most rushing yards in the LAC vs TB game"
+],
+"strike": "structured",
+"yes": "Tommy DeVito"
+},
+{
+"t": "KXBUNDESLIGA2HBTTS",
+"title": "2nd Half BTTS",
+"n": 2,
+"ex": [
+"Both teams score in the 2nd Half?",
+"Both teams score in the 2nd Half?"
+],
+"strike": null,
+"yes": "2nd Half: Both Teams To Score"
+},
+{
+"t": "KXNFLALLPRO",
+"title": "Pro Football All-Pro Teams",
+"n": 200,
+"ex": [
+"Will Dallas Turner be selected to the Pro Football All-Pro First-Team Defense in the 2026-27 season?",
+"Will Zack Baun be selected to the Pro Football All-Pro Second-Team Defense in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Dallas Turner"
+},
+{
+"t": "KXPREMIERLEAGUE",
+"title": "PREMIER LEAGUE",
+"n": 20,
+"ex": [
+"Will Tottenham win the English Premier League?",
+"Will Sunderland win the English Premier League?"
+],
+"strike": "structured",
+"yes": "Tottenham"
+},
+{
+"t": "KXNBATOTALPRECISE",
+"title": "NBA Total Points Range",
+"n": 200,
+"ex": [
+"Full Game: Over 360.5 points scored",
+"Full Game: Over 359.5 points scored"
+],
+"strike": "greater",
+"yes": "Over 360.5 points"
+},
+{
+"t": "KXNFLNEXTCOACHOUT",
+"title": "Next NFL Coach Out",
+"n": 32,
+"ex": [
+"Will Zac Taylor be the next coach out in Pro Football?",
+"Will Todd Monken be the next coach out in Pro Football?"
+],
+"strike": "custom",
+"yes": "Zac Taylor"
+},
+{
+"t": "KXNFLAWARDFIN",
+"title": "Pro Football Award Finalists",
+"n": 200,
+"ex": [
+"Will Kenneth Walker be selected as a finalist for the Pro Football Most Valuable Player award in the 2026-27 season?",
+"Will Zac Taylor be selected as a finalist for the Pro Football Coach of the Year award in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Kenneth Walker"
+},
+{
+"t": "KXLIGAMX2HTOTAL",
+"title": "2nd Half Total",
+"n": 3,
+"ex": [
+"Over 2.5 2H goals scored",
+"Over 1.5 2H goals scored"
+],
+"strike": "greater",
+"yes": "Over 2.5 2H goals scored"
+},
+{
+"t": "KXNBAPTSLEADER",
+"title": "NBA Game Points Leader",
+"n": 46,
+"ex": [
+"Shai Gilgeous-Alexander: Points leader",
+"Kenrich Williams: Points leader"
+],
+"strike": "structured",
+"yes": "Shai Gilgeous-Alexander"
+},
+{
+"t": "KXLALIGA1HSCORE",
+"title": "1st Half Correct Score",
+"n": 76,
+"ex": [
+"Will the 1st half score be Sevilla FC wins 3-2?",
+"Will the 1st half score be Sevilla FC wins 3-1?"
+],
+"strike": "custom",
+"yes": "Sevilla FC wins 1H 3-2"
+},
+{
+"t": "KXNBA1HTOTAL",
+"title": "NBA 1st Half Total",
+"n": 114,
+"ex": [
+"1st Half: Over 98.5 points scored",
+"1st Half: Over 96.5 points scored"
+],
+"strike": "greater",
+"yes": "Over 98.5 points"
+},
+{
+"t": "KXLIGAMX",
+"title": "Liga MX Winner",
+"n": 22,
+"ex": [
+"Will Toluca win the Liga MX Clausura?",
+"Will Tijuana de Caliente win the Liga MX Clausura?"
+],
+"strike": "structured",
+"yes": "Toluca"
+},
+{
+"t": "KXNBA2HTOTAL",
+"title": "NBA 2nd Half Total",
+"n": 114,
+"ex": [
+"2nd Half: Over 98.5 points scored",
+"2nd Half: Over 96.5 points scored"
+],
+"strike": "greater",
+"yes": "Over 98.5 points"
+},
+{
+"t": "KXLIGAMX1HSPREAD",
+"title": "1st Half Spread",
+"n": 2,
+"ex": [
+"Monterrey wins by more than 1.5 goals in the 1st Half",
+"Guadalajara wins by more than 1.5 goals in the 1st Half"
+],
+"strike": "greater",
+"yes": "Monterrey wins the 1H by more than 1.5 goals"
+},
+{
+"t": "KXNBAGAMEHIGHSCORE",
+"title": "NBA Highest Scoring Game of the Season",
+"n": 9,
+"ex": [
+"Highest scoring game: 325+ points",
+"Highest scoring game: 320+ points"
+],
+"strike": "greater_or_equal",
+"yes": "325+ points"
+},
+{
+"t": "KXNFLESCALATORREC",
+"title": "Receptions Escalator",
+"n": 56,
+"ex": [
+"Harold Fannin Jr. Receptions Escalator",
+"Jaxon Smith-Njigba Receptions Escalator"
+],
+"strike": "custom",
+"yes": "Harold Fannin Jr."
+},
+{
+"t": "KXNBATEAMTOTAL",
+"title": "NBA Team Total",
+"n": 200,
+"ex": [
+"Sacramento over 97.5 points scored",
+"Sacramento over 95.5 points scored"
+],
+"strike": "greater",
+"yes": "Sacramento over 97.5 points"
+},
+{
+"t": "KXNBASTOCKPROT",
+"title": "NBA Player Steals + Blocks Protected",
+"n": 23,
+"ex": [
+"Jaxson Hayes: 3+ combined steals and blocks",
+"Jaxson Hayes: 2+ combined steals and blocks"
+],
+"strike": "greater",
+"yes": "Jaxson Hayes: 3+"
+},
+{
+"t": "KXLALIGA2BTTS",
+"title": "BTTS",
+"n": 5,
+"ex": [
+"Both Teams To Score",
+"Both Teams To Score"
+],
+"strike": null,
+"yes": "Both Teams To Score"
+},
+{
+"t": "KXEFLCUP",
+"title": "EFL Cup Winner",
+"n": 8,
+"ex": [
+"Will Fleetwood Town win the 2026-27 EFL Cup?",
+"Will Bradford win the 2026-27 EFL Cup?"
+],
+"strike": "structured",
+"yes": "Fleetwood Town"
+},
+{
+"t": "KXMLSSPREAD",
+"title": "MLS Spread",
+"n": 12,
+"ex": [
+"Reg Time: Vancouver wins by more than 2.5 goals?",
+"Reg Time: Vancouver wins by more than 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Reg Time: Vancouver wins by more than 2.5 goals"
+},
+{
+"t": "KXNBAMVP",
+"title": "NBA MVP",
+"n": 54,
+"ex": [
+"Pro Basketball MVP: Kawhi Leonard",
+"Will Deni Avdija win MVP?"
+],
+"strike": "structured",
+"yes": "Kawhi Leonard"
+},
+{
+"t": "KXBBSERIEA2GAME",
+"title": "Italy Serie A2 Game",
+"n": 14,
+"ex": [
+"Juvecaserta 2021 wins",
+"Benedetto Xiv Cento wins"
+],
+"strike": "structured",
+"yes": "Juvecaserta 2021"
+},
+{
+"t": "KXNBAONE3PT",
+"title": "NBA Players to Make One Three",
+"n": 7,
+"ex": [
+"Ivica Zubac to make at least 1 three-pointer",
+"Moussa Diabat\u00e9 to make at least 1 three-pointer"
+],
+"strike": "greater",
+"yes": "Ivica Zubac"
+},
+{
+"t": "KXLEADERNFLRUSHYDS",
+"title": "NFL leader rushing yards",
+"n": 29,
+"ex": [
+"Will Braelon Allen lead Pro Football in rushing yards for the 2026-2027 regular season?",
+"Will Tony Pollard lead Pro Football in rushing yards for the 2026-2027 regular season?"
+],
+"strike": "structured",
+"yes": "Braelon Allen"
+},
+{
+"t": "KXNFLRETIRE",
+"title": "NFL Retirement",
+"n": 20,
+"ex": [
+"Aaron Rodgers announces his retirement from the NFL before the 2029-30 season",
+"Aaron Rodgers announces his retirement from the NFL before the 2028-29 season"
+],
+"strike": "custom",
+"yes": "Before the 2029-30 season"
+},
+{
+"t": "KXNBAAWARDFIN",
+"title": "NBA Award Finalists",
+"n": 200,
+"ex": [
+"Pro Basketball Coach of the Year Finalists: Will Hardy",
+"Pro Basketball Coach of the Year Finalists: Tiago Splitter"
+],
+"strike": "custom",
+"yes": "Will Hardy"
+},
+{
+"t": "KXNBAPLAYIN",
+"title": "Which Team Will Make the Play-In Tournament",
+"n": 30,
+"ex": [
+"Will Utah qualify for the Pro Basketball Western Conference Play-In Tournament?",
+"Will San Antonio qualify for the Pro Basketball Western Conference Play-In Tournament?"
+],
+"strike": "structured",
+"yes": "Utah"
+},
+{
+"t": "KXNBASJC",
+"title": "NBA Social Justice Champion",
+"n": 75,
+"ex": [
+"Pro Basketball Kareem Abdul-Jabbar Social Justice Champion: Wendell Carter Jr.",
+"Pro Basketball Kareem Abdul-Jabbar Social Justice Champion: Victor Wembanyama"
+],
+"strike": "structured",
+"yes": "Wendell Carter Jr."
+},
+{
+"t": "KXEPLTEAMTOTAL",
+"title": "Team Total",
+"n": 18,
+"ex": [
+"Will Tottenham score over 2.5 goals?",
+"Will Tottenham score over 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Tottenham over 2.5 goals"
+},
+{
+"t": "KXLIGUE1SCORE",
+"title": "Correct Score",
+"n": 90,
+"ex": [
+"Final score Olympique Marseille wins 5-2?",
+"Final score Olympique Marseille wins 5-1?"
+],
+"strike": "custom",
+"yes": "Olympique Marseille wins 5-2"
+},
+{
+"t": "KXNBAJOINCONF",
+"title": "Pro Basketball Join Conference",
+"n": 1,
+"ex": [
+"Minnesota to join the Eastern Conference before the 2028-29 regular season"
+],
+"strike": null,
+"yes": "Minnesota to join the Eastern Conference"
+},
+{
+"t": "KXEPLTEAMPOINTS",
+"title": "Team Points",
+"n": 80,
+"ex": [
+"Will Tottenham finish the 2026-27 EPL season with 75+ points?",
+"Will Tottenham finish the 2026-27 EPL season with 70+ points?"
+],
+"strike": "structured",
+"yes": "Tottenham: 75+ Points"
+},
+{
+"t": "KXNFLDELAY",
+"title": "NFL Weather Delay",
+"n": 22,
+"ex": [
+"Pittsburgh vs Jacksonville game to be delayed due to weather",
+"Buffalo vs Green Bay game to be delayed due to weather"
+],
+"strike": null,
+"yes": "Game to be delayed due to weather"
+},
+{
+"t": "KXNBASTATLEADER",
+"title": "NBA Regular Season League Leader",
+"n": 200,
+"ex": [
+"Steals per game leader in the 2026-27 regular season: Cooper Flagg",
+"Steals per game leader in the 2026-27 regular season: Christian Braun"
+],
+"strike": "structured",
+"yes": "Cooper Flagg"
+},
+{
+"t": "KXNFL1HSPREAD",
+"title": "Pro Football 1st Half Spread",
+"n": 200,
+"ex": [
+"Seattle wins 1H by over 7.5 points?",
+"Seattle wins 1H by over 6.5 points?"
+],
+"strike": "greater",
+"yes": "Seattle wins by over 7.5 points"
+},
+{
+"t": "KXNBA4Q",
+"title": "NBA 4th Quarter Winner",
+"n": 33,
+"ex": [
+"4th quarter tie",
+"New Orleans wins the 4th quarter"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXNBAPTSPROT",
+"title": "NBA Player Points Protected",
+"n": 200,
+"ex": [
+"Sandro Mamukelashvili: 15+ points",
+"Sandro Mamukelashvili: 10+ points"
+],
+"strike": "greater",
+"yes": "Sandro Mamukelashvili: 15+"
+},
+{
+"t": "KXNFL1H",
+"title": "Pro Football 1st Half Winner",
+"n": 39,
+"ex": [
+"Will neither team win the 1st Half?",
+"Will Seattle win the 1st Half?"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXNBA1H",
+"title": "NBA 1st Half Winner",
+"n": 33,
+"ex": [
+"Tie in the 1st half",
+"New Orleans wins the 1st half"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXEFLCHAMPIONSHIP1H",
+"title": "1st Half Winner",
+"n": 3,
+"ex": [
+"Tie 1st Half",
+"Preston wins 1st Half"
+],
+"strike": "structured",
+"yes": "Tie 1st Half"
+},
+{
+"t": "KXNBAPRA",
+"title": "NBA Player Points + Rebounds + Assists",
+"n": 200,
+"ex": [
+"Jusuf Nurki\u0107: 30+ combined points, rebounds, and assists",
+"Jusuf Nurki\u0107: 25+ combined points, rebounds, and assists"
+],
+"strike": "greater",
+"yes": "Jusuf Nurki\u0107: 30+"
+},
+{
+"t": "KXRECORDNFLBEST",
+"title": "best football record",
+"n": 22,
+"ex": [
+"Will Washington have the best regular season record in the 2026-27 season?",
+"Will San Francisco have the best regular season record in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNBABLKPROT",
+"title": "NBA Player Blocks Protected",
+"n": 23,
+"ex": [
+"Jaxson Hayes: 2+ blocks",
+"Jaxson Hayes: 1+ blocks"
+],
+"strike": "greater",
+"yes": "Jaxson Hayes: 2+"
+},
+{
+"t": "KXNFLEXECOTY",
+"title": "Pro Football Executive of the Year",
+"n": 32,
+"ex": [
+"Will Tie/Co-Winners win the Executive of the Year?",
+"Will Joe Schoen win the Executive of the Year?"
+],
+"strike": "custom",
+"yes": "Tie/Co-Winners"
+},
+{
+"t": "KXNFLFFPLAYERHIGH",
+"title": "Pro Football Player's Highest Scoring Fantasy Performance",
+"n": 26,
+"ex": [
+"Trey McBride to score at least 34 fantasy points in any game in the 2026-27 regular season",
+"Saquon Barkley to score at least 37 fantasy points in any game in the 2026-27 regular season"
+],
+"strike": "greater_or_equal",
+"yes": "Trey McBride: 34+ points in any game"
+},
+{
+"t": "KXNFLDEBUT",
+"title": "Pro Football Player to Make Debut",
+"n": 6,
+"ex": [
+"Cade Klubnik first start: Week 15 to Week 18",
+"Cade Klubnik first start: Week 11 to Week 14"
+],
+"strike": "custom",
+"yes": "Week 15 to Week 18"
+},
+{
+"t": "KXSERIEAGAME",
+"title": "Serie A Game",
+"n": 78,
+"ex": [
+"Tie is the result",
+"Fiorentina wins"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXNFLAFCEAST",
+"title": "American Football Conference East Winner",
+"n": 4,
+"ex": [
+"Will New York J win the Pro Football AFC East Division?",
+"Will New England win the Pro Football AFC East Division?"
+],
+"strike": "structured",
+"yes": "New York J"
+},
+{
+"t": "KXNFLLADDERRSHYDS",
+"title": "Rushing Yards Ladder",
+"n": 29,
+"ex": [
+"Javonte Williams rushing yards ladder",
+"Dak Prescott rushing yards ladder"
+],
+"strike": "custom",
+"yes": "Javonte Williams"
+},
+{
+"t": "KXEPLTOP",
+"title": "EPL Top Finishers",
+"n": 80,
+"ex": [
+"Will Tottenham finish in the top 6 in the 2026-27 EPL season?",
+"Will Sunderland finish in the top 6 in the 2026-27 EPL season?"
+],
+"strike": "structured",
+"yes": "Tottenham"
+},
+{
+"t": "KXNBACUPQUAL",
+"title": "Pro Basketball Cup Qualifiers",
+"n": 4,
+"ex": [
+"Will San Antonio qualify for the Pro Basketball Cup Finals in the 2026-27 Pro Basketball season?",
+"Will Memphis qualify for the Pro Basketball Cup Finals in the 2026-27 Pro Basketball season?"
+],
+"strike": "structured",
+"yes": "San Antonio"
+},
+{
+"t": "KXNBA1STTEAMDEF",
+"title": "NBA All-Defensive 1st Team",
+"n": 41,
+"ex": [
+"All-Defensive First Team Selection: Zach Edey",
+"All-Defensive First Team Selection: Walker Kessler"
+],
+"strike": "structured",
+"yes": "Zach Edey"
+},
+{
+"t": "KXNFL2QTOTAL",
+"title": "Pro Football 2nd Quarter Total",
+"n": 130,
+"ex": [
+"Will there be over 7.5 2Q points scored?",
+"Will there be over 6.5 2Q points scored?"
+],
+"strike": "greater",
+"yes": "Over 7.5 points"
+},
+{
+"t": "KXLEADERNFLRUSHTDS",
+"title": "NFL leader rushing TDs",
+"n": 27,
+"ex": [
+"Will Tony Pollard lead Pro Football in rushing touchdowns for the 2026-2027 regular season?",
+"Will D'Andre Swift lead Pro Football in rushing touchdowns for the 2026-2027 regular season?"
+],
+"strike": "structured",
+"yes": "Tony Pollard"
+},
+{
+"t": "KXEFLCHAMPIONSHIP1HTOTAL",
+"title": "1st Half Total",
+"n": 4,
+"ex": [
+"Over 3.5 1H goals scored",
+"Over 2.5 1H goals scored"
+],
+"strike": "greater",
+"yes": "Over 3.5 1H goals scored"
+},
+{
+"t": "KXSERIEASCORE",
+"title": "Correct Score",
+"n": 180,
+"ex": [
+"Final score ACF Fiorentina wins 5-2?",
+"Final score ACF Fiorentina wins 5-1?"
+],
+"strike": "custom",
+"yes": "ACF Fiorentina wins 5-2"
+},
+{
+"t": "KXLIGUE11H",
+"title": "Ligue 1 First Half Winner",
+"n": 9,
+"ex": [
+"Tie 1st Half",
+"Marseille wins 1st Half"
+],
+"strike": "structured",
+"yes": "Tie 1st Half"
+},
+{
+"t": "KXEFLCHAMPIONSHIP",
+"title": "EFL Championship League Winner",
+"n": 24,
+"ex": [
+"Will Wrexham win the EFL Championship?",
+"Will Wolverhampton win the EFL Championship?"
+],
+"strike": "structured",
+"yes": "Wrexham"
+},
+{
+"t": "KXNBA2QTOTAL",
+"title": "NBA 2nd Quarter Total",
+"n": 78,
+"ex": [
+"2nd Quarter: Over 64.5 points scored",
+"2nd Quarter: Over 62.5 points scored"
+],
+"strike": "greater",
+"yes": "Over 64.5 points"
+},
+{
+"t": "KXMLSADVANCE",
+"title": "MLS To Advance",
+"n": 6,
+"ex": [
+"Charlotte To Advance",
+"Cincinnati To Advance"
+],
+"strike": "structured",
+"yes": "Charlotte advances"
+},
+{
+"t": "KXLIGUE11HSCORE",
+"title": "1st Half Correct Score",
+"n": 45,
+"ex": [
+"Will the 1st half score be Olympique Marseille wins 3-2?",
+"Will the 1st half score be Olympique Marseille wins 3-1?"
+],
+"strike": "custom",
+"yes": "Olympique Marseille wins 1H 3-2"
+},
+{
+"t": "KXNFL2QBTTS",
+"title": "Pro Football Both Teams to Score in 2nd Quarter",
+"n": 13,
+"ex": [
+"Both teams to score in the 2nd quarter",
+"Both teams to score in the 2nd quarter"
+],
+"strike": null,
+"yes": "Both teams score"
+},
+{
+"t": "KXNFLTD",
+"title": "Pro Football Touchdowns",
+"n": 200,
+"ex": [
+"Tetairoa McMillan: 3+ touchdowns",
+"NE Patriots D/ST: 1+ touchdowns"
+],
+"strike": "greater",
+"yes": "Tetairoa McMillan: 3+"
+},
+{
+"t": "KXEFLPROMO",
+"title": "EFL Promotion",
+"n": 24,
+"ex": [
+"Will Wrexham be promoted from the EFL Championship in the 2026-27 season?",
+"Will Wolverhampton be promoted from the EFL Championship in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Wrexham"
+},
+{
+"t": "KXLIGUE2GAME",
+"title": "Ligue 2 Game",
+"n": 3,
+"ex": [
+"Tie is the result",
+"Reims wins"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXMLSTOTAL",
+"title": "MLS Total",
+"n": 18,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Reg Time: Over 5.5 goals scored"
+},
+{
+"t": "KXLALIGARELEGATION",
+"title": "La Liga Relegation",
+"n": 20,
+"ex": [
+"Will Villarreal be relegated from La Liga in 2026-27 Season?",
+"Will Valencia be relegated from La Liga in 2026-27 Season?"
+],
+"strike": "structured",
+"yes": "Villarreal"
+},
+{
+"t": "KXNBA3RDTEAM",
+"title": "All-NBA 3rd Team",
+"n": 55,
+"ex": [
+"All-Pro Basketball Third Team Selection: Zion Williamson",
+"All-Pro Basketball Third Team Selection: Victor Wembanyama"
+],
+"strike": "structured",
+"yes": "Zion Williamson"
+},
+{
+"t": "KXNBASEED",
+"title": "NBA Playoff Seed",
+"n": 200,
+"ex": [
+"Western Conference #8 Seed: Utah",
+"Western Conference #8 Seed: San Antonio"
+],
+"strike": "structured",
+"yes": "Utah"
+},
+{
+"t": "KXLALIGATEAMPOINTS",
+"title": "Team Points",
+"n": 80,
+"ex": [
+"Will Villarreal finish the 2026-27 La Liga season with 75+ points?",
+"Will Villarreal finish the 2026-27 La Liga season with 70+ points?"
+],
+"strike": "structured",
+"yes": "Villarreal: 75+ Points"
+},
+{
+"t": "KXNFL3Q",
+"title": "Pro Football 3rd Quarter Winner",
+"n": 39,
+"ex": [
+"Will neither team win the 3rd Quarter?",
+"Will Seattle win the 3rd Quarter?"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXNFLOROTY",
+"title": "AP Pro Football Offensive Rookie of the Year",
+"n": 43,
+"ex": [
+"Will Skyler Bell win the Offensive Rookie of the Year?",
+"Will Cole Payton win the Offensive Rookie of the Year?"
+],
+"strike": "structured",
+"yes": "Skyler Bell"
+},
+{
+"t": "KXLIGAMXSCORE",
+"title": "Correct Score",
+"n": 30,
+"ex": [
+"Reg Time: Final score CD Guadalajara wins 5-2?",
+"Reg Time: Final score CD Guadalajara wins 5-1?"
+],
+"strike": "custom",
+"yes": "Reg Time: CD Guadalajara wins 5-2"
+},
+{
+"t": "KXNBAWINMARGIN",
+"title": "NBA Win Margin",
+"n": 56,
+"ex": [
+"Sacramento wins by 6 to 10 points",
+"Sacramento wins by 1 to 5 points"
+],
+"strike": "custom",
+"yes": "Sacramento wins by 6-10 points"
+},
+{
+"t": "KXLALIGA1HSPREAD",
+"title": "1st Half Spread",
+"n": 10,
+"ex": [
+"Sevilla wins by more than 1.5 goals in the 1st Half",
+"Malaga wins by more than 1.5 goals in the 1st Half"
+],
+"strike": "greater",
+"yes": "Sevilla wins the 1H by more than 1.5 goals"
+},
+{
+"t": "KXCOACHOUTNBADATE",
+"title": "NBA Coach Out Date",
+"n": 6,
+"ex": [
+"Will Nick Nurse be out before Jul 1, 2027?",
+"Will Nick Nurse be out before Feb 12, 2027?"
+],
+"strike": "custom",
+"yes": "Out before Jul 1, 2027"
+},
+{
+"t": "KXNFLLONGREC",
+"title": "Longest Reception",
+"n": 136,
+"ex": [
+"Brevyn Spann-Ford: longest reception over 8.5 yards",
+"Cooper Kupp: longest reception over 14.5 yards"
+],
+"strike": "greater",
+"yes": "Brevyn Spann-Ford: over 8.5 yards"
+},
+{
+"t": "KXNBAWINSTREAK",
+"title": "NBA Longest Win Streak",
+"n": 7,
+"ex": [
+"Longest win streak: 26+ games",
+"Longest win streak: 24+ games"
+],
+"strike": "greater_or_equal",
+"yes": "26+ games"
+},
+{
+"t": "KXNFLTEAMDPTS",
+"title": "Who will allow the least/most points this season",
+"n": 32,
+"ex": [
+"Will Washington allow the fewest points scored?",
+"Will Tennessee allow the fewest points scored?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNBA2DSTREAK",
+"title": "NBA Double Double Streak",
+"n": 8,
+"ex": [
+"Karl-Anthony Towns Consecutive Games Recording a Double Double: 60+ games",
+"Karl-Anthony Towns Consecutive Games Recording a Double Double: 55+ games"
+],
+"strike": "greater_or_equal",
+"yes": "60+ games"
+},
+{
+"t": "KXNBAROOKIE1STTEAM",
+"title": "NBA All-Rookie 1st Team",
+"n": 30,
+"ex": [
+"All-Rookie First Team Selection: Zuby Ejiofor",
+"All-Rookie First Team Selection: Yaxel Lendeborg"
+],
+"strike": "structured",
+"yes": "Zuby Ejiofor"
+},
+{
+"t": "KXNFLOPOYSPECIALS",
+"title": "NFL Offensive Player of the Year Specials",
+"n": 2,
+"ex": [
+"2026-27 Offensive Player of the Year Conference: NFC",
+"2026-27 Offensive Player of the Year Conference: AFC"
+],
+"strike": "custom",
+"yes": "NFC"
+},
+{
+"t": "KXNFLPASSCOMP",
+"title": "Pro Football Passing Completions",
+"n": 75,
+"ex": [
+"Sam Darnold: 26+ passing completions",
+"Sam Darnold: 21+ passing completions"
+],
+"strike": "greater",
+"yes": "Sam Darnold: 26+"
+},
+{
+"t": "KXLALIGA",
+"title": "LA LIGA",
+"n": 20,
+"ex": [
+"Will Malaga win the La Liga?",
+"Will Villarreal win La Liga?"
+],
+"strike": "structured",
+"yes": "Malaga"
+},
+{
+"t": "KXNFLLONGESTPLAY",
+"title": "NFL Longest Touchdown",
+"n": 5,
+"ex": [
+"Longest Play From Scrimmage This Season: 99+ yards",
+"Longest Play From Scrimmage This Season: 97+ yards"
+],
+"strike": "greater_or_equal",
+"yes": "99 yards"
+},
+{
+"t": "KXEPLSTANDINGS",
+"title": "EPL Standings",
+"n": 39,
+"ex": [
+"Will Liverpool rank in the top 1 before May 28, 2027?",
+"Will Liverpool rank in the top 1 before May 3, 2027?"
+],
+"strike": "custom",
+"yes": "Before May 28, 2027"
+},
+{
+"t": "KXNBACUP",
+"title": "Pro Basketball Cup Champion",
+"n": 4,
+"ex": [
+"Will San Antonio be the Emirates 2026 Pro Basketball Cup champion in the 2026-27 season?",
+"Will Memphis be the Emirates 2026 Pro Basketball Cup champion in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "San Antonio"
+},
+{
+"t": "KXWNBATRADE",
+"title": "WNBA Players Traded",
+"n": 56,
+"ex": [
+"Players Traded After Issuance and Before May 1, 2027: Veronica Burton",
+"Players Traded After Issuance and Before May 1, 2027: Satou Sabally"
+],
+"strike": "structured",
+"yes": "Veronica Burton"
+},
+{
+"t": "KXNBA3D",
+"title": "NBA Player Triple Double",
+"n": 12,
+"ex": [
+"Nikola Joki\u0107: Triple Double",
+"Shai Gilgeous-Alexander: Triple Double"
+],
+"strike": "greater",
+"yes": "Nikola Joki\u0107"
+},
+{
+"t": "KXBUNDESLIGATEAMPOINTS",
+"title": "Team Points",
+"n": 72,
+"ex": [
+"Will Stuttgart finish the 2026-27 Bundesliga season with 70+ points?",
+"Will Stuttgart finish the 2026-27 Bundesliga season with 65+ points?"
+],
+"strike": "structured",
+"yes": "Stuttgart: 70+ Points"
+},
+{
+"t": "KXNBA1STTEAM",
+"title": "All-NBA 1st Team",
+"n": 39,
+"ex": [
+"All-Pro Basketball First Team Selection: Victor Wembanyama",
+"All-Pro Basketball First Team Selection: Tyrese Maxey"
+],
+"strike": "structured",
+"yes": "Victor Wembanyama"
+},
+{
+"t": "KXUCLTOP8",
+"title": "UCL League Phase Top 8 Finishers",
+"n": 36,
+"ex": [
+"Will Villarreal finish in the top 8 of the table in the league phase for the Champions League?",
+"Will Viking finish in the top 8 of the table in the league phase for the Champions League?"
+],
+"strike": "structured",
+"yes": "Villarreal"
+},
+{
+"t": "KXUCLLEADER",
+"title": "Champions League Leader",
+"n": 66,
+"ex": [
+"Will Yan Diomande lead Champions League in assists for the 2026-27 season?",
+"Will Vinicius Junior lead Champions League in assists for the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Yan Diomande"
+},
+{
+"t": "KXWNBANEXTCOMMISH",
+"title": "Women's Pro Basketball Next Commissioner",
+"n": 33,
+"ex": [
+"Next Commissioner of WNBA: Angie Craig",
+"Next Commissioner of WNBA: Taj McWilliams-Franklin"
+],
+"strike": "custom",
+"yes": "Angie Craig"
+},
+{
+"t": "KXUCLCORNERS",
+"title": "UCL Corners",
+"n": 5,
+"ex": [
+"9+ total corners",
+"8+ total corners"
+],
+"strike": "greater_or_equal",
+"yes": "9+ corners"
+},
+{
+"t": "KXNFLTOTAL",
+"title": "Pro Football Total Points",
+"n": 200,
+"ex": [
+"Full Game: over 60.5 points scored?",
+"Full Game: over 57.5 points scored?"
+],
+"strike": "greater",
+"yes": "Over 60.5 points"
+},
+{
+"t": "KXLEADERNFLPYDS",
+"title": "NFL leader passing yards",
+"n": 29,
+"ex": [
+"Will Kirk Cousins lead Pro Football in Passing Yards for the 2026-2027 Regular Season?",
+"Will Tyler Shough lead Pro Football in Passing Yards for the 2026-2027 Regular Season?"
+],
+"strike": "structured",
+"yes": "Kirk Cousins"
+},
+{
+"t": "KXNFLWINMARGIN",
+"title": "Pro Football Win Margin",
+"n": 91,
+"ex": [
+"Will Dallas vs Seattle end in a tie?",
+"Will Seattle win by 7 to 14 points?"
+],
+"strike": "custom",
+"yes": "Tie"
+},
+{
+"t": "KXNFLFFHIGHSCORE",
+"title": "Fantasy Football Highest Scoring Performance",
+"n": 16,
+"ex": [
+"Highest scoring game by a rookie: 49+ points",
+"Highest scoring game by a rookie: 46+ points"
+],
+"strike": "greater_or_equal",
+"yes": "49+ points"
+},
+{
+"t": "KXBUNDESLIGA",
+"title": "BUNDESLIGA",
+"n": 18,
+"ex": [
+"Will Stuttgart win the 2026-27 Bundesliga?",
+"Will Union Berlin win the 2026-27 Bundesliga?"
+],
+"strike": "structured",
+"yes": "Stuttgart"
+},
+{
+"t": "KXNFLDRAFTQB",
+"title": "Pro Football Quarterback Drafted",
+"n": 45,
+"ex": [
+"Will Trinidad Chambliss be the 3rd Quarterback drafted?",
+"Will Sam Leavitt be the 3rd Quarterback drafted?"
+],
+"strike": "custom",
+"yes": "Trinidad Chambliss"
+},
+{
+"t": "KXNBA3QTOTAL",
+"title": "NBA 3rd Quarter Total",
+"n": 78,
+"ex": [
+"3rd Quarter: Over 69.5 points scored",
+"3rd Quarter: Over 67.5 points scored"
+],
+"strike": "greater",
+"yes": "Over 69.5 points"
+},
+{
+"t": "KXNBAMVPCHAMP",
+"title": "MVP to Win the NBA Finals",
+"n": 1,
+"ex": [
+"2026-27 regular season MVP to win the Pro Basketball Championship"
+],
+"strike": null,
+"yes": "Regular season MVP to win the championship"
+},
+{
+"t": "KXEPL2H",
+"title": "2nd Half Winner",
+"n": 9,
+"ex": [
+"Tottenham wins 2nd Half",
+"Tie 2nd Half"
+],
+"strike": "structured",
+"yes": "Tottenham wins 2nd Half"
+},
+{
+"t": "KXNBAMVPDPOY",
+"title": "Pro Basketball Player to Win MVP and DPOY",
+"n": 1,
+"ex": [
+"Will Victor Wembanyama win the Most Valuable Player (MVP) and Defensive Player of the Year (DPOY) awards in the 2026-27 Pro Basketball season?"
+],
+"strike": "structured",
+"yes": "Victor Wembanyama to win MVP and DPOY in 2026-27 season"
+},
+{
+"t": "KXMLS1H",
+"title": "1st Half Winner",
+"n": 9,
+"ex": [
+"Vancouver wins 1st Half",
+"Tie 1st Half"
+],
+"strike": "structured",
+"yes": "Vancouver wins 1st Half"
+},
+{
+"t": "KXNFLROUNDQUAL",
+"title": "Pro Football Round Qualifier",
+"n": 64,
+"ex": [
+"Washington qualifies for the divisional round in the 2026-27 season",
+"Tennessee qualifies for the divisional round in the 2026-27 season"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXMLS1HTOTAL",
+"title": "1st Half Total",
+"n": 12,
+"ex": [
+"Over 3.5 1H goals scored",
+"Over 2.5 1H goals scored"
+],
+"strike": "greater",
+"yes": "Over 3.5 1H goals scored"
+},
+{
+"t": "KXLIGAMX1HSCORE",
+"title": "1st Half Correct Score",
+"n": 15,
+"ex": [
+"Will the 1st half score be CD Guadalajara wins 3-2?",
+"Will the 1st half score be CD Guadalajara wins 3-1?"
+],
+"strike": "custom",
+"yes": "CD Guadalajara wins 1H 3-2"
+},
+{
+"t": "KXNCAAMSOCCER",
+"title": "Mens College Soccer",
+"n": 16,
+"ex": [
+"Will Wisconsin win the 2026 Men's College Cup?",
+"Will Washington win the 2026 Men's College Cup?"
+],
+"strike": "structured",
+"yes": "Wisconsin"
+},
+{
+"t": "KXBUNDESLIGASCORE",
+"title": "Correct Score",
+"n": 60,
+"ex": [
+"Final score SV 07 Elversberg wins 5-2?",
+"Final score SV 07 Elversberg wins 5-1?"
+],
+"strike": "custom",
+"yes": "SV 07 Elversberg wins 5-2"
+},
+{
+"t": "KXEFLL1GAME",
+"title": "EFL League One Game",
+"n": 36,
+"ex": [
+"Wimbledon wins",
+"Tie is the result"
+],
+"strike": "structured",
+"yes": "Wimbledon"
+},
+{
+"t": "KXNBAPLAYERHIGHSCORE",
+"title": "NBA Highest Scoring Performance in Regular Season",
+"n": 33,
+"ex": [
+"Cade Cunningham highest-scoring performance: 54+ points",
+"Victor Wembanyama highest-scoring performance: 54+ points"
+],
+"strike": "greater",
+"yes": "Cade Cunningham: 54+ points"
+},
+{
+"t": "KXLALIGA1HBTTS",
+"title": "1st Half BTTS",
+"n": 5,
+"ex": [
+"Both teams score in the 1st Half?",
+"Both teams score in the 1st Half?"
+],
+"strike": null,
+"yes": "1st Half: Both Teams To Score"
+},
+{
+"t": "KXUCL",
+"title": "UEFA Champions League",
+"n": 36,
+"ex": [
+"Will Viking win the Champions League?",
+"Will Slovan Bratislava win the Champions League?"
+],
+"strike": "structured",
+"yes": "Viking"
+},
+{
+"t": "KXNFLLADDERRECYDS",
+"title": "Receiving Yards Ladder",
+"n": 56,
+"ex": [
+"Harold Fannin Jr. receiving yards ladder",
+"Jaxon Smith-Njigba receiving yards ladder"
+],
+"strike": "custom",
+"yes": "Harold Fannin Jr."
+},
+{
+"t": "KXNBAFINALSOUTCOME",
+"title": "NBA Finals Outcome",
+"n": 200,
+"ex": [
+"Pro Basketball Finals: Washington beats San Antonio",
+"Pro Basketball Finals: Washington beats Oklahoma City"
+],
+"strike": "custom",
+"yes": "Washington beats San Antonio"
+},
+{
+"t": "KXNFLSELLOUT",
+"title": "Pro Football Sellouts",
+"n": 1,
+"ex": [
+"Will the Buffalo Pro Football Team have a reported attendance of at least 60,108 in all home games in the 2026-27 regular season?"
+],
+"strike": "greater_or_equal",
+"yes": "Reported attendance of at least 60,108 in all home games"
+},
+{
+"t": "KXNBASEEDCHAMP",
+"title": "NBA Seed of Champion",
+"n": 8,
+"ex": [
+"Seed of Pro Basketball champion: #8 seed",
+"Seed of Pro Basketball champion: #7 seed"
+],
+"strike": "custom",
+"yes": "#8 seed"
+},
+{
+"t": "KXNFL4QSPREAD",
+"title": "Pro Football 4th Quarter Spread",
+"n": 140,
+"ex": [
+"Seattle wins 4Q by over 7.5 points?",
+"Seattle wins 4Q by over 6.5 points?"
+],
+"strike": "greater",
+"yes": "Seattle wins by over 7.5 points"
+},
+{
+"t": "KXNFLNFCCHAMP",
+"title": "National Football Conference Champion",
+"n": 16,
+"ex": [
+"Will Washington win the Pro Football NFC Championship?",
+"Will Tampa Bay win the Pro Football NFC Championship?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNFLDIVMOSTWINS",
+"title": "Pro Football Division with the Least Wins",
+"n": 8,
+"ex": [
+"Will the teams in the NFC West have the most total wins out of any division in the 2026-27 Pro Football regular season?",
+"Will the teams in the NFC South have the most total wins out of any division in the 2026-27 Pro Football regular season?"
+],
+"strike": "custom",
+"yes": "NFC West"
+},
+{
+"t": "KXNFLSEASONPASSTDS",
+"title": "Passing Touchdowns",
+"n": 101,
+"ex": [
+"Will Patrick Mahomes record 40+ passing touchdowns during the 2026-27 Pro Football regular season?",
+"Will Lamar Jackson record 40+ passing touchdowns during the 2026-27 Pro Football regular season?"
+],
+"strike": "structured",
+"yes": "Patrick Mahomes"
+},
+{
+"t": "KXLIGUE12HBTTS",
+"title": "2nd Half BTTS",
+"n": 3,
+"ex": [
+"Both teams score in the 2nd Half?",
+"Both teams score in the 2nd Half?"
+],
+"strike": null,
+"yes": "2nd Half: Both Teams To Score"
+},
+{
+"t": "KXSOCCERTROPHIES",
+"title": "Soccer Trophies",
+"n": 30,
+"ex": [
+"Will Barcelona win at least 4 trophies in the 2026-27 season?",
+"Will Barcelona win at least 3 trophies in the 2026-27 season?"
+],
+"strike": "greater_or_equal",
+"yes": "4 Trophies"
+},
+{
+"t": "KXNBASPORTSMANSHIP",
+"title": "NBA Sportsmanship Award",
+"n": 100,
+"ex": [
+"Pro Basketball Sportsmanship Award: Wendell Carter Jr.",
+"Pro Basketball Sportsmanship Award: Victor Wembanyama"
+],
+"strike": "structured",
+"yes": "Wendell Carter Jr."
+},
+{
+"t": "KXMLS1HSPREAD",
+"title": "1st Half Spread",
+"n": 6,
+"ex": [
+"Vancouver wins by more than 1.5 goals in the 1st Half",
+"San Jose wins by more than 1.5 goals in the 1st Half"
+],
+"strike": "greater",
+"yes": "Vancouver wins the 1H by more than 1.5 goals"
+},
+{
+"t": "KXNFLTSPEC",
+"title": "NFL Team Specials",
+"n": 200,
+"ex": [
+"Mike Washington Jr. records 500+ rushing yards?",
+"Mike Washington Jr. records 100+ rushing yards in a single game?"
+],
+"strike": "structured",
+"yes": "Mike Washington Jr. records 500+ rushing yards"
+},
+{
+"t": "KXNFL1QBTTS",
+"title": "Pro Football Both Teams to Score in 1st Quarter",
+"n": 13,
+"ex": [
+"Both teams to score in the 1st quarter",
+"Both teams to score in the 1st quarter"
+],
+"strike": null,
+"yes": "Both teams score"
+},
+{
+"t": "KXFACUPADVANCE",
+"title": "FA Cup Advance",
+"n": 10,
+"ex": [
+"Notts To Advance",
+"Guiseley To Advance"
+],
+"strike": "structured",
+"yes": "Notts advances"
+},
+{
+"t": "KXNFLSEASONRSHYDS",
+"title": "Rushing Yards",
+"n": 102,
+"ex": [
+"Will Saquon Barkley record 1500+ rushing yards during 2026-27 Pro Football regular season?",
+"Will Omarion Hampton record 1500+ rushing yards during 2026-27 Pro Football regular season?"
+],
+"strike": "structured",
+"yes": "Saquon Barkley"
+},
+{
+"t": "KXNFLMVPSPECIALS",
+"title": "NFL MVP Award Specials",
+"n": 14,
+"ex": [
+"2026-27 Pro Football MVP Division: NFC West",
+"2026-27 Pro Football MVP Division: NFC South"
+],
+"strike": "custom",
+"yes": "NFC West"
+},
+{
+"t": "KXNFLCAREERRSHYDS",
+"title": "NFL Career Rushing Yards",
+"n": 6,
+"ex": [
+"Derrick Henry: 18,356+ Rushing Yards",
+"Derrick Henry: 18,000+ Rushing Yards"
+],
+"strike": "greater",
+"yes": "18,356+ rushing yards"
+},
+{
+"t": "KXBUNDESLIGAFTTS",
+"title": "First Team to Score",
+"n": 6,
+"ex": [
+"Will VfB Stuttgart record the first goal of the game?",
+"Will SV 07 Elversberg record the first goal of the game?"
+],
+"strike": "structured",
+"yes": "VfB Stuttgart"
+},
+{
+"t": "KXNFLRSHATT",
+"title": "Pro Football Rushing Attempts",
+"n": 135,
+"ex": [
+"Cam Ward: 7+ rushing attempts",
+"Cam Ward: 4+ rushing attempts"
+],
+"strike": "greater",
+"yes": "Cam Ward: 7+"
+},
+{
+"t": "KXNFLDIVLEASTWINS",
+"title": "Pro Football Division with the Most Wins",
+"n": 8,
+"ex": [
+"Will the teams in the NFC West have the least total wins out of any division in the 2026-27 Pro Football regular season?",
+"Will the teams in the NFC South have the least total wins out of any division in the 2026-27 Pro Football regular season?"
+],
+"strike": "custom",
+"yes": "NFC West"
+},
+{
+"t": "KXLIGUE12HSPREAD",
+"title": "2nd Half Spread",
+"n": 6,
+"ex": [
+"Marseille wins by more than 1.5 goals in the 2nd Half",
+"Nice wins by more than 1.5 goals in the 2nd Half"
+],
+"strike": "greater",
+"yes": "Marseille wins the 2H by more than 1.5 goals"
+},
+{
+"t": "KXNBANORTHWEST",
+"title": "Pro Basketball Northwest Division Winner",
+"n": 5,
+"ex": [
+"Will Utah be the Northwest Division winner in the 2026-27 season?",
+"Will Portland be the Northwest Division winner in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Utah"
+},
+{
+"t": "KXNFLALLROOK",
+"title": "NFL All Rookie Team",
+"n": 164,
+"ex": [
+"Will Zion Young be selected to the Pro Football Writers of America All-Rookie Team in the 2026-27 season?",
+"Will Zakee Wheatley be selected to the Pro Football Writers of America All-Rookie Team in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Zion Young"
+},
+{
+"t": "KXNBASTLPROT",
+"title": "NBA Player Steals Protected",
+"n": 82,
+"ex": [
+"Keyonte George: 3+ steals",
+"Keyonte George: 2+ steals"
+],
+"strike": "greater",
+"yes": "Keyonte George: 3+"
+},
+{
+"t": "KXSERIEATEAMTOTAL",
+"title": "Team Total",
+"n": 36,
+"ex": [
+"Will Fiorentina score over 2.5 goals?",
+"Will Fiorentina score over 1.5 goals?"
+],
+"strike": "greater",
+"yes": "Fiorentina over 2.5 goals"
+},
+{
+"t": "KXBUNDESLIGA2HSPREAD",
+"title": "2nd Half Spread",
+"n": 4,
+"ex": [
+"Stuttgart wins by more than 1.5 goals in the 2nd Half",
+"Elversberg wins by more than 1.5 goals in the 2nd Half"
+],
+"strike": "greater",
+"yes": "Stuttgart wins the 2H by more than 1.5 goals"
+},
+{
+"t": "KXNBAFRANCHISEOWNER",
+"title": "NBA Franchise Owner",
+"n": 3,
+"ex": [
+"Las Vegas Pro Basketball expansion franchise controlling owner",
+"Las Vegas Pro Basketball expansion franchise controlling owner"
+],
+"strike": "custom",
+"yes": "Nancy Walton Laurie and/or Bill Laurie"
+},
+{
+"t": "KXNBASTL",
+"title": "NBA Player Steals",
+"n": 82,
+"ex": [
+"Keyonte George: 3+ steals",
+"Keyonte George: 2+ steals"
+],
+"strike": "greater",
+"yes": "Keyonte George: 3+"
+},
+{
+"t": "KXLEADERNFLINT",
+"title": "NFL leader interceptions",
+"n": 34,
+"ex": [
+"Will Xavier McKinney lead Pro Football in Interceptions for the 2026-2027 Regular Season?",
+"Will Renardo Green lead Pro Football in Interceptions for the 2026-2027 Regular Season?"
+],
+"strike": "structured",
+"yes": "Xavier McKinney"
+},
+{
+"t": "KXNBA2QSPREAD",
+"title": "NBA 2nd Quarter Spread",
+"n": 78,
+"ex": [
+"Minnesota wins 2Q by over 7.5 points",
+"Minnesota wins 2Q by over 5.5 points"
+],
+"strike": "greater",
+"yes": "Minnesota wins by over 7.5 points"
+},
+{
+"t": "KXNBASOUTHWEST",
+"title": "Pro Basketball Southwest Division Winner",
+"n": 5,
+"ex": [
+"Will San Antonio be the Southwest Division winner in the 2026-27 season?",
+"Will New Orleans be the Southwest Division winner in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "San Antonio"
+},
+{
+"t": "KXBUNDESLIGA1HTOTAL",
+"title": "1st Half Total",
+"n": 8,
+"ex": [
+"Over 3.5 1H goals scored",
+"Over 2.5 1H goals scored"
+],
+"strike": "greater",
+"yes": "Over 3.5 1H goals scored"
+},
+{
+"t": "KXLEADERNFLPTDS",
+"title": "NFL leader passing TDs",
+"n": 29,
+"ex": [
+"Will Kirk Cousins lead Pro Football in Passing Touchdowns for the 2026-2027 Regular Season?",
+"Will Tyler Shough lead Pro Football in Passing Touchdowns for the 2026-2027 Regular Season?"
+],
+"strike": "structured",
+"yes": "Kirk Cousins"
+},
+{
+"t": "KXNFLPRIMETIME",
+"title": "Pro Football Primetime Games",
+"n": 32,
+"ex": [
+"Pro Football: Teams with 5+ Primetime Games",
+"Pro Football: Teams with 5+ Primetime Games"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNFLOT",
+"title": "Pro Football Overtime",
+"n": 14,
+"ex": [
+"Minnesota vs New England goes to overtime?",
+"Dallas vs Seattle goes to overtime?"
+],
+"strike": null,
+"yes": "Game goes to overtime"
+},
+{
+"t": "KXNFLPLAYOFFC",
+"title": "Will both teams make the NFL Playoffs",
+"n": 1,
+"ex": [
+"Will New York J and New York G both make the playoffs in the 2026-27 Pro Football season?"
+],
+"strike": "custom",
+"yes": "New York J and New York G both make playoffs"
+},
+{
+"t": "KXNBAEAST1SEED",
+"title": "NBA Eastern Conference 1 Seed",
+"n": 15,
+"ex": [
+"Will Washington be the #1 seed in the Eastern Conference at the conclusion of the 2026-27 Pro Basketball regular season?",
+"Will Toronto be the #1 seed in the Eastern Conference at the conclusion of the 2026-27 Pro Basketball regular season?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNBAREBPROT",
+"title": "NBA Player Rebounds Protected",
+"n": 200,
+"ex": [
+"Sandro Mamukelashvili: 8+ rebounds",
+"Sandro Mamukelashvili: 6+ rebounds"
+],
+"strike": "greater",
+"yes": "Sandro Mamukelashvili: 8+"
+},
+{
+"t": "KXNBATEAM",
+"title": "NBA team",
+"n": 1,
+"ex": [
+"Will the NBA approve a new franchise before 2030?"
+],
+"strike": null,
+"yes": "Before 2030"
+},
+{
+"t": "KXWNBA",
+"title": "WNBA Champion",
+"n": 15,
+"ex": [
+"2027 Women's Pro Basketball Champion: Washington",
+"2027 Women's Pro Basketball Champion: Toronto"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNFLDIVISIONQUAL",
+"title": "Number of NFL Teams to Make the Playoffs in Each Division",
+"n": 6,
+"ex": [
+"4 NFC West teams to make the playoffs",
+"3+ NFC West teams to make the playoffs"
+],
+"strike": "greater_or_equal",
+"yes": "4 teams"
+},
+{
+"t": "KXNFLTEAMYDS",
+"title": "Pro Football Team Yards",
+"n": 130,
+"ex": [
+"Seattle: 450+ Total Yards",
+"Seattle: 400+ Total Yards"
+],
+"strike": "greater",
+"yes": "Seattle: 450+"
+},
+{
+"t": "KXLEADERNFLRTDS",
+"title": "NFL leader receiving TDs",
+"n": 33,
+"ex": [
+"Will Trey McBride lead Pro Football in Receiving Touchdowns for the 2026-2027 regular season?",
+"Will Stefon Diggs lead Pro Football in Receiving Touchdowns for the 2026-2027 regular season?"
+],
+"strike": "structured",
+"yes": "Trey McBride"
+},
+{
+"t": "KXNBAFRANCHISECOST",
+"title": "NBA Franchise Cost",
+"n": 7,
+"ex": [
+"Las Vegas Pro Basketball expansion franchise price above $9 billion",
+"Las Vegas Pro Basketball expansion franchise price above $8 billion"
+],
+"strike": "greater",
+"yes": "Above $9 billion"
+},
+{
+"t": "KXEPLTCORNERS",
+"title": "EPL Team Corners",
+"n": 6,
+"ex": [
+"Tottenham: 5+ corners",
+"Arsenal: 6+ corners"
+],
+"strike": "greater_or_equal",
+"yes": "Tottenham: 5+"
+},
+{
+"t": "KXEREDIVISIE1HBTTS",
+"title": "1st Half BTTS",
+"n": 4,
+"ex": [
+"Both teams score in the 1st Half?",
+"Both teams score in the 1st Half?"
+],
+"strike": null,
+"yes": "1st Half: Both Teams To Score"
+},
+{
+"t": "KXNBAPACIFIC",
+"title": "Pro Basketball Pacific Division Winner",
+"n": 5,
+"ex": [
+"Will Sacramento be the Pacific Division winner in the 2026-27 season?",
+"Will Phoenix be the Pacific Division winner in the 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Sacramento"
+},
+{
+"t": "KXSERIEATEAMPOINTS",
+"title": "Team Points",
+"n": 80,
+"ex": [
+"Will Venezia finish the 2026-27 Serie A season with 35+ points?",
+"Will Venezia finish the 2026-27 Serie A season with 30+ points?"
+],
+"strike": "structured",
+"yes": "Venezia: 35+ Points"
+},
+{
+"t": "KXNBARACE",
+"title": "NBA Race to Points",
+"n": 66,
+"ex": [
+"New Orleans reaches 30 points first",
+"Golden State reaches 30 points first"
+],
+"strike": "custom",
+"yes": "New Orleans"
+},
+{
+"t": "KXNBADPOY",
+"title": "NBA Defensive Player of the Year",
+"n": 48,
+"ex": [
+"Will Zach Edey win Defensive Player of the Year?",
+"Will Walker Kessler win Defensive Player of the Year?"
+],
+"strike": "structured",
+"yes": "Zach Edey"
+},
+{
+"t": "KXLALIGASCORE",
+"title": "Correct Score",
+"n": 178,
+"ex": [
+"Final score Sevilla FC wins 7-2?",
+"Final score Sevilla FC wins 7-1?"
+],
+"strike": "custom",
+"yes": "Sevilla FC wins 7-2"
+},
+{
+"t": "KXNFLMVP",
+"title": "AP Pro Football Regular Season MVP",
+"n": 49,
+"ex": [
+"Will Kirk Cousins win the MVP?",
+"Will Deshaun Watson win the MVP?"
+],
+"strike": "structured",
+"yes": "Kirk Cousins"
+},
+{
+"t": "KXWNBAMATCHUP",
+"title": "WNBA Finals Matchup",
+"n": 105,
+"ex": [
+"2027 Women's Pro Basketball Finals Matchup: Toronto vs Washington",
+"2027 Women's Pro Basketball Finals Matchup: Seattle vs Washington"
+],
+"strike": "custom",
+"yes": "Toronto vs Washington"
+},
+{
+"t": "KXNBAWFINMVP",
+"title": "NBA Western Conference Finals MVP",
+"n": 50,
+"ex": [
+"Pro Basketball Western Conference Finals MVP: Zion Williamson",
+"Pro Basketball Western Conference Finals MVP: Victor Wembanyama"
+],
+"strike": "structured",
+"yes": "Zion Williamson"
+},
+{
+"t": "KXNFLPASSTDS",
+"title": "Pro Football player Passing Touchdowns",
+"n": 102,
+"ex": [
+"Brock Purdy: 5+ passing touchdowns",
+"Brock Purdy: 4+ passing touchdowns"
+],
+"strike": "greater",
+"yes": "Brock Purdy: 5+"
+},
+{
+"t": "KXLIGAMXADVANCE",
+"title": "Liga MX Advance",
+"n": 2,
+"ex": [
+"Monterrey To Advance",
+"Guadalajara To Advance"
+],
+"strike": "structured",
+"yes": "Monterrey advances"
+},
+{
+"t": "KXWNBAPLAYOFF",
+"title": "WNBA Playoff Qualifiers",
+"n": 15,
+"ex": [
+"2027 Women's Pro Basketball Playoff Qualifiers: Washington",
+"2027 Women's Pro Basketball Playoff Qualifiers: Toronto"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXSERIEA2HTOTAL",
+"title": "2nd Half Total",
+"n": 18,
+"ex": [
+"Over 2.5 2H goals scored",
+"Over 1.5 2H goals scored"
+],
+"strike": "greater",
+"yes": "Over 2.5 2H goals scored"
+},
+{
+"t": "KXNFL1SEED",
+"title": "Will team win conference in regular season",
+"n": 32,
+"ex": [
+"Will Washington be the NFC 1 Seed?",
+"Will Tampa Bay be the NFC 1 Seed?"
+],
+"strike": "structured",
+"yes": "Washington"
+},
+{
+"t": "KXNFLWEEKMOSTRSHYDS",
+"title": "Weekly Most Rushing Yards",
+"n": 22,
+"ex": [
+"Jayden Daniels: most rushing yards in Pro Football Week 13",
+"Jacory Croskey-Merritt: most rushing yards in Pro Football Week 13"
+],
+"strike": "structured",
+"yes": "Jayden Daniels"
+},
+{
+"t": "KXNBASEEDOU",
+"title": "NBA Playoff Seed Over/Unders",
+"n": 30,
+"ex": [
+"Washington: #10 seed or better",
+"Utah: #9 seed or better"
+],
+"strike": "less",
+"yes": "Washington: #10 seed or better"
+},
+{
+"t": "KXNFLGAME",
+"title": "NFL Game",
+"n": 56,
+"ex": [
+"Pittsburgh wins",
+"Jacksonville wins"
+],
+"strike": "structured",
+"yes": "Pittsburgh"
+},
+{
+"t": "KXBUNDESLIGALAST",
+"title": "Bundesliga Last Place Finisher",
+"n": 18,
+"ex": [
+"Will Stuttgart finish in last place in the Bundesliga 2026-27 season?",
+"Will Union Berlin finish in last place in the Bundesliga 2026-27 season?"
+],
+"strike": "structured",
+"yes": "Stuttgart"
+},
+{
+"t": "KXNBAWINS",
+"title": "Pro Basketball Win Totals",
+"n": 200,
+"ex": [
+"Will the Utah Pro Basketball team win at least 60 games in the 2026-27 regular season?",
+"Will the Utah Pro Basketball team win at least 55 games in the 2026-27 regular season?"
+],
+"strike": "greater_or_equal",
+"yes": "60+ wins"
+},
+{
+"t": "KXNFLPASSYDS",
+"title": "Pro Football Passing Yards",
+"n": 200,
+"ex": [
+"Brock Purdy: 400+ passing yards",
+"Brock Purdy: 375+ passing yards"
+],
+"strike": "greater",
+"yes": "Brock Purdy: 400+"
+},
+{
+"t": "KXNFLPASSINT",
+"title": "Pro Football Passing Interceptions",
+"n": 75,
+"ex": [
+"Sam Darnold: 3+ passing interceptions",
+"Sam Darnold: 2+ passing interceptions"
+],
+"strike": "greater",
+"yes": "Sam Darnold: 3+"
+},
+{
+"t": "KXNBA4QTOTAL",
+"title": "NBA 4th Quarter Total",
+"n": 52,
+"ex": [
+"4th Quarter: Over 66.5 points scored",
+"4th Quarter: Over 64.5 points scored"
+],
+"strike": "greater",
+"yes": "Over 66.5 points"
+},
+{
+"t": "KXNFL2Q",
+"title": "Pro Football 2nd Quarter Winner",
+"n": 39,
+"ex": [
+"Will neither team win the 2nd Quarter?",
+"Will Seattle win the 2nd Quarter?"
+],
+"strike": "structured",
+"yes": "Tie"
+},
+{
+"t": "KXEFLTROPHYADVANCE",
+"title": "EFL trophy advance",
+"n": 14,
+"ex": [
+"Peterborough To Advance",
+"Plymouth To Advance"
+],
+"strike": "structured",
+"yes": "Peterborough advances"
+},
+{
+"t": "KXUCLBTTS",
+"title": "Champions League BTTS",
+"n": 18,
+"ex": [
+"Both Teams To Score",
+"Both Teams To Score"
+],
+"strike": null,
+"yes": "Both Teams To Score"
+},
+{
+"t": "KXBUNDESLIGA2TOTAL",
+"title": "Point Total",
+"n": 18,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Over 5.5 goals scored"
+},
+{
+"t": "KXNFLEQBTTS",
+"title": "Pro Football Both Teams to Score in Every Quarter",
+"n": 13,
+"ex": [
+"Both teams to score in every quarter",
+"Both teams to score in every quarter"
+],
+"strike": null,
+"yes": "Both teams to score in every quarter"
+},
+{
+"t": "KXMLSBTTS",
+"title": "MLS BTTS",
+"n": 3,
+"ex": [
+"Reg Time: Both Teams To Score",
+"Reg Time: Both Teams To Score"
+],
+"strike": null,
+"yes": "Reg Time: Both Teams To Score"
+},
+{
+"t": "KXBUNDESLIGATOTAL",
+"title": "Bundesliga Total",
+"n": 48,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Over 5.5 goals scored"
+},
+{
+"t": "KXEREDIVISIETOTAL",
+"title": "Eredivisie Total",
+"n": 24,
+"ex": [
+"Will over 5.5 goals be scored?",
+"Will over 4.5 goals be scored?"
+],
+"strike": "greater",
+"yes": "Over 5.5 goals scored"
+},
+{
+"t": "KXNBAOT",
+"title": "NBA Overtime",
+"n": 11,
+"ex": [
+"Game goes to overtime",
+"Game goes to overtime"
+],
+"strike": "greater",
+"yes": "Game goes to overtime"
+},
+{
+"t": "KXEFLCHAMPIONSHIPBTTS",
+"title": "BTTS",
+"n": 9,
+"ex": [
+"Both Teams To Score",
+"Both Teams To Score"
+],
+"strike": null,
+"yes": "Both Teams To Score"
+},
+{
+"t": "KXNFLCPOTY",
+"title": "AP Pro Football Comeback Player of the Year",
+"n": 23,
+"ex": [
+"Will Jayden Daniels win the Comeback Player of the Year?",
+"Will J.J. McCarthy win the Comeback Player of the Year?"
+],
+"strike": "structured",
+"yes": "Jayden Daniels"
+},
+{
+"t": "KXNFLCOMPETE",
+"title": "Will an NFL Player Compete in game",
+"n": 1,
+"ex": [
+"Jake Paul to compete in a Pro Football game in the 2026-27 season?"
+],
+"strike": "custom",
+"yes": "Jake Paul to play in a Pro Football game in the 2026-27 season"
+},
+{
+"t": "KXNFLSZNRECORD",
+"title": "Will single season record be broken?",
+"n": 7,
+"ex": [
+"Will the single season passing touchdown record be broken?",
+"Will the single season rookie sack record be broken?"
+],
+"strike": "greater",
+"yes": "Over 55 passing touchdowns"
+},
+{
+"t": "KXNFLCAREERPASSYDS",
+"title": "NFL Career Passing Yards",
+"n": 13,
+"ex": [
+"Josh Allen: 89,215+ Passing Yards",
+"Josh Allen: 80,000+ Passing Yards"
+],
+"strike": "greater",
+"yes": "89,215+ passing yards"
+}
+]
