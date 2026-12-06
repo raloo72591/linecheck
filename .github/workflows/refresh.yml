@@ -1,7 +1,7 @@
-name: Refresh stats and prices
+name: Refresh stats
 on:
   schedule:
-    - cron: '*/30 0-7,14-23 * * *'   # every 30 min, 7 AM to 1 AM Phoenix time (UTC-7)
+    - cron: '25 2,6,14,18,22 * * *'   # every 4 hours in the 7 AM-1 AM Phoenix window
   workflow_dispatch:
 concurrency:
   group: refresh
@@ -18,7 +18,7 @@ jobs:
       - name: Stats (every 4 hours, or if missing)
         run: |
           H=$(date -u +%H); M=$(date -u +%M)
-          if [ ! -f docs/nfl.json ] || [ ! -f docs/soccer.json ] || { [ $((10#$H % 4)) = 2 ] && [ "$M" -lt 30 ]; } || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ ! -f docs/nfl.json ] || [ ! -f docs/soccer.json ] || [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             pip install -q pandas pyarrow
             mkdir -p dl nfl
             R=https://github.com/sportsdataverse/sportsdataverse-data/releases/download
@@ -33,7 +33,7 @@ jobs:
             python scripts/build_nfl.py nfl docs/nfl.json $Y
             python scripts/build_soccer.py docs/soccer.json
           fi
-      - name: Kalshi prices and injury reports
+      - name: Kalshi prices and injury reports (fallback copy on main)
         run: python scripts/fetch_kalshi.py docs
       - name: Commit
         run: |
