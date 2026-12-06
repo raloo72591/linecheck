@@ -1,0 +1,14 @@
+name: Explore Kalshi series
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/explore_kalshi.py scripts/kalshi_series.json
+      - run: |
+          git config user.name "linecheck-bot"; git config user.email "linecheck-bot@users.noreply.github.com"
+          git add scripts/kalshi_series.json; git commit -m "Kalshi series snapshot" || true
+          git pull --rebase -q origin main && git push
