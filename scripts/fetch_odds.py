@@ -1,7 +1,7 @@
 """Fetch NBA game and player prop odds from The Odds API into a compact odds.json.
 Usage: ODDS_API_KEY=... python fetch_odds.py out.json [--markets player_points,...] [--regions us,us_ex] [--hours 36]
 Cost per game = number of markets x number of regions credits. The events list is free."""
-import os, sys, json, argparse, urllib.request, urllib.parse, datetime as dt
+import os, sys, json, argparse, urllib.request, urllib.error, urllib.parse, datetime as dt
 ap = argparse.ArgumentParser()
 ap.add_argument('out')
 ap.add_argument('--markets', default=os.environ.get('ODDS_MARKETS') or 'player_points')
@@ -61,9 +61,16 @@ for ev in events:
 # Kalshi: public market data, no key. Player prop series are ladders ("Name: 25+ points") = Over (line - 0.5).
 KAPI = 'https://api.elections.kalshi.com/trade-api/v2'
 KMK = [('points', 'pts'), ('rebounds', 'reb'), ('assists', 'ast'), ('three', '3pm'), ('threes', '3pm'), ('steals', 'stl'), ('blocks', 'blk')]
+import time
 def kget(path, **q):
-    with urllib.request.urlopen(KAPI + path + '?' + urllib.parse.urlencode(q), timeout=30) as r:
-        return json.load(r)
+    for i in range(4):
+        time.sleep(.25)
+        try:
+            with urllib.request.urlopen(KAPI + path + '?' + urllib.parse.urlencode(q), timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == 3: raise
+            time.sleep(2 * (i + 1))
 def american(p):
     p = float(p)
     if p <= 0 or p >= 1: return None
@@ -132,6 +139,8 @@ try:
                     if outs[0].lower() == 'yes' and line == int(line): line -= .5  # "25+" style
                     out['props'].setdefault(pm.group('name').strip() + '|' + k, []).append(['polymarket', 'Polymarket', line, american(ask0), american(ask1)])
         off += 100
+except urllib.error.HTTPError as e:
+    print('polymarket failed', e, e.read()[:300], file=sys.stderr)
 except Exception as e:
     print('polymarket failed', e, file=sys.stderr)
 out['credits_left'] = left
