@@ -158,6 +158,7 @@ const ds=s=>new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8));
 const md=s=>s?(+s.slice(4,6))+'/'+(+s.slice(6,8)):'';
 const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 const todayKey=()=>{const d=new Date();return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+const dayPlus=n=>{const d=new Date();d.setDate(d.getDate()+n);return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
 const dayLbl=d=>d==todayKey()?'Today':ds(d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
@@ -256,9 +257,22 @@ function lgStats(per){const x=X[S];x.lgs=x.lgs||{};if(x.lgs[per])return x.lgs[pe
  let [F,M,T]=coll(false);if(M.length<40)[F,M,T]=coll(true);
  const mean=a=>a.reduce((s,v)=>s+v,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(v=>(v-m)**2)))};
  return x.lgs[per]={avg:mean(F),hca:mean(M),sdM:sd(M)*.93,sdT:sd(T)*.98,sdS:sd(F)*.97}}
-function expScores(t,o,home,per){const L=lgStats(per),RT=tRows(t,per),RO=tRows(o,per),K=.55;
- const oT=wmean(RT,r=>r.f)-L.avg,dT=wmean(RT,r=>r.a)-L.avg,oO=wmean(RO,r=>r.f)-L.avg,dO=wmean(RO,r=>r.a)-L.avg,h=(home?1:-1)*L.hca/2;
- return {sT:Math.max(.05,L.avg+h+K*(oT+dO)),sO:Math.max(.05,L.avg-h+K*(oO+dT)),L}}
+// Team ratings adjusted for who they played (all competitions, recent games count more)
+const RC={nba:[60,3],nfl:[120,2],soccer:[365,5]};
+function rateFit(per){const x=X[S];x.rt=x.rt||{};if(x.rt[per])return x.rt[per];const [HL,PR]=RC[S],now=Date.now(),gs=[];
+ G().forEach((g,i)=>{if(g[5]==null)return;const v=pv({g:i,home:1},per);if(!v||v[0]==null||v[1]==null)return;const w=Math.pow(.5,(now-ds(g[0]))/864e5/HL);if(w>.01)gs.push([g[3],g[4],v[0],v[1],w])});
+ let sw=0,sf=0,sh=0,sa=0;for(const [,,f,a,w] of gs){sw+=w;sf+=w*(f+a);sh+=w*f;sa+=w*a}const avg=sf/(2*sw);const A={},D={};
+ if(S=='soccer'){const H=Math.sqrt(sh/Math.max(sa,1e-6));
+  for(let it=0;it<12;it++){const na={},da={},nd={},dn={};for(const [h,a,fh,fa,w] of gs)for(const [t,o,f,hm] of [[h,a,fh,H],[a,h,fa,1/H]]){na[t]=(na[t]||0)+w*f;da[t]=(da[t]||0)+w*avg*hm*(D[o]??1);nd[o]=(nd[o]||0)+w*f;dn[o]=(dn[o]||0)+w*avg*hm*(A[t]??1)}
+   for(const t in na)A[t]=(PR+na[t])/(PR+da[t]);for(const t in nd)D[t]=(PR+nd[t])/(PR+dn[t])}
+  return x.rt[per]={soc:1,avg,H,A,D}}
+ const H=(sh-sa)/sw/2;
+ for(let it=0;it<12;it++){const no={},so={},nd={},sd={};for(const [h,a,fh,fa,w] of gs)for(const [t,o,f,hm] of [[h,a,fh,H],[a,h,fa,-H]]){no[t]=(no[t]||0)+w*(f-avg-hm-(D[o]||0));so[t]=(so[t]||0)+w;nd[o]=(nd[o]||0)+w*(f-avg-hm-(A[t]||0));sd[o]=(sd[o]||0)+w}
+  for(const t in no)A[t]=no[t]/(so[t]+PR);for(const t in nd)D[t]=nd[t]/(sd[t]+PR)}
+ return x.rt[per]={soc:0,avg,H,A,D}}
+function expScores(t,o,home,per){const L=lgStats(per),R=rateFit(per);
+ if(R.soc){const hm=home?R.H:1/R.H;return {sT:Math.max(.05,R.avg*hm*(R.A[t]??1)*(R.D[o]??1)),sO:Math.max(.05,R.avg/hm*(R.A[o]??1)*(R.D[t]??1)),L}}
+ const h=home?R.H:-R.H;return {sT:Math.max(.05,R.avg+h+(R.A[t]||0)+(R.D[o]||0)),sO:Math.max(.05,R.avg-h+(R.A[o]||0)+(R.D[t]||0)),L}}
 function pois(l){const a=[];let p=Math.exp(-l);for(let i=0;i<=12;i++){a.push(p);p*=l/(i+1)}return a}
 function modelYes(k,line,E,per){const {sT,sO,L}=E;
  if(S=='soccer'){const A=pois(sT),B=pois(sO);let p=0;for(let f=0;f<=12;f++)for(let a=0;a<=12;a++)if(yesEv(k,f,a,line))p+=A[f]*B[a];return p}
@@ -308,7 +322,7 @@ function buildCands(){
  const x=X[S],idx={},all=[];for(const p of x.d.players)idx[norm(p[1])]=idx[norm(p[1])]||p;
  for(const [k,v] of Object.entries(x.op)){const [nm,m]=k.split('|'),p=idx[nm];if(!p||!SP[S].props.some(q=>q[0]==m)||outSt(injOf(p[1]))||/questionable|day-to-day/i.test(injOf(p[1])?.st||''))continue;
   for(const r of v)for(const [side,pr] of [['o',r[1]],['u',r[2]]]){const c=scoreProp(p,m,side,r[0],pr,r[3],side=='o'?r[2]:r[1]);if(c)all.push(c)}}
- for(const gm of O.games?.[S]||[]){if(gm.d<todayKey())continue;for(const mk of gm.m)for(const yes of [true,false]){const c=scoreGame(gm,mk,yes);if(!c)continue;c.bk=c.key+(c.k=='sp'||c.k=='tt'||c.k=='ml'?c.side+yes:'');all.push(c)}}
+ for(const gm of O.games?.[S]||[]){if(gm.d<todayKey()||(S=='soccer'&&gm.d>dayPlus(2)))continue;for(const mk of gm.m)for(const yes of [true,false]){const c=scoreGame(gm,mk,yes);if(!c)continue;c.bk=c.key+(c.k=='sp'||c.k=='tt'||c.k=='ml'?c.side+yes:'');all.push(c)}}
  x.cal=fitCal(all);const best={};for(const c of all){applyCal(c);const key=c.bk||c.key;if(!best[key]||c.edge>best[key].edge)best[key]=c}
  x.cands=Object.values(best).filter(c=>c.edge>0);
 }
@@ -321,7 +335,7 @@ let bf={k:'all',per:'all',sort:'edge',game:'',n:24};
 function renderBest(){
  const x=X[S],cf=SP[S];
  $('btitle').textContent=`Best ${cf.name} lines right now`;
- $('bnote').textContent=cf.props.length?'Every open Kalshi line, player props and game lines, scored on recent form, home or away, head to head, teammates out and the opponent\'s defense. Click a card for the full breakdown.':'Every open Kalshi game line, scored on both teams\' recent form, home or away splits and head to head. Click a card for the full breakdown.';
+ $('bnote').textContent=cf.props.length?'Every open Kalshi line, player props and game lines, scored on recent form, home or away, head to head, teammates out and the opponent\'s defense. Click a card for the full breakdown.':'Kalshi game lines for today and the next two days, scored on a projected score from team ratings adjusted for who each side has played. Click a card for the full breakdown.';
  const pool=x.cands.filter(inLeague);
  const kinds=[...(cf.props.length?[['props','Player props']]:[]),...Object.entries(GK).filter(([k])=>pool.some(c=>c.kind=='g'&&c.k==k))];
  if(bf.k!='all'&&!kinds.some(q=>q[0]==bf.k))bf.k='all';
@@ -491,7 +505,7 @@ $('save').addEventListener('click',()=>{const t=teamOfSel(),ng=nextGame(t),q=quo
 
 // ---------- injuries & lineups view ----------
 function renderGames(){
- const x=X[S],t0=todayKey(),days=[...new Set(x.d.sched.filter(s=>s[0]>=t0).map(s=>s[0]))].slice(0,S=='nfl'?4:2);
+ const x=X[S],t0=todayKey(),days=[...new Set(x.d.sched.filter(s=>s[0]>=t0&&(S!='soccer'||s[0]<=dayPlus(2))).map(s=>s[0]))].slice(0,S=='nfl'?4:S=='soccer'?3:2);
  $('gtitle').textContent=SP[S].start?'Injuries and projected lineups':'Injury report';
  $('gnote').textContent=SP[S].start?'Projected starters are the last game\'s starters with injured players swapped for the next man up. Injury report from ESPN.':'Injury report from ESPN.';
  $('glist').innerHTML=days.map(d=>`<h3 class="gday">${ds(d).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</h3><div class="gg">`+x.d.sched.filter(s=>s[0]==d).map(s=>`<section class="card"><h3>${esc(tShort(s[2]))} @ ${esc(tShort(s[1]))}</h3><div class="mu2">${teamBox(s[2])}${teamBox(s[1])}</div></section>`).join('')+'</div>').join('')||'<p class="empty">No upcoming games.</p>';
