@@ -306,7 +306,7 @@ function scoreGame(gm,mk,yes,loose){const [per,k,side,line,py,pn]=mk;const price
  R.push({t:`Hit in ${cnt(o10,evO)} of ${tShort(o)}'s last ${o10.length}`,r:cnt(o10,evO)/o10.length});
  if(vT.length>=3)R.push({t:`Hit in ${cnt(vT,evT)} of ${tShort(t)}'s last ${vT.length} ${home?'home':'away'}`,r:cnt(vT,evT)/vT.length});
  if(h2.length>=2)R.push({t:`Hit in ${cnt(h2,evT)} of last ${h2.length} meetings`,r:cnt(h2,evT)/h2.length});
- const c={kind:'g',gm,per,k,line,yes,t,o,home,price,ip,prob:p,pm,mkt,edge:p-ip,R,gd:gm.d,side};c.wt=MW*Math.min(1,RT.length/15,RO.length/15)*(S=='soccer'&&!['epl','laliga','seriea','bundesliga','ligue1'].includes(gm.c)?.5:1);c.label=gameLabel(c);c.key=gm.d+gm.h+gm.a+per+k;return c}
+ const c={kind:'g',gm,per,k,line,yes,t,o,home,price,ip,prob:p,pm,mkt,edge:p-ip,R,gd:gm.d,side,E};c.wt=MW*Math.min(1,RT.length/15,RO.length/15)*(S=='soccer'&&!['epl','laliga','seriea','bundesliga','ligue1'].includes(gm.c)?.5:1);c.label=gameLabel(c);c.key=gm.d+gm.h+gm.a+per+k;return c}
 // ---------- scoring: player props ----------
 function propRows(p,m){const x=X[S],f=SP[S].props.find(q=>q[0]==m)[3];return p[4].map(r=>({g:r[0],home:r[1],v:f(r),raw:r,team:r[1]?x.d.games[r[0]][3]:x.d.games[r[0]][4]}))}
 function scoreProp(p,m,side,line,price,gd,other,loose){
@@ -328,14 +328,19 @@ function scoreProp(p,m,side,line,price,gd,other,loose){
   if(soft||tough)R.push({t:`${tAbbr(opp)} ranks ${ord(dd.rank)} of ${dd.n} in ${cf.props.find(q=>q[0]==m)[1].toLowerCase()} allowed to ${cf.gn[gr]}${soft?' (soft)':' (tough)'}`,def:true})}
  const W=F.reduce((a,q)=>a+q.w,0),pm=Math.min(.97,Math.max(.03,base*(1-W)+F.reduce((a,q)=>a+q.r*q.w,0))),mkt=noVig(price,other),prob=mkt+PW*(pm-mkt);R.push({t:`Our stats alone: ${Math.round(pm*100)}%, Kalshi without fees: ${Math.round(mkt*100)}%`,def:true});
  const c={kind:'p',p,m,side,line,price,ip,prob,pm,mkt,base,edge:prob-ip,R,F,gd:ng[0],home,opp,t,inj:injOf(p[1])};c.label=`${side=='o'?'Over':'Under'} ${line} ${cf.props.find(q=>q[0]==m)[1]}`;c.key=p[0]+m;c.wt=PW*Math.min(1,cur.length/15);return c}
+function backs(c){const th=S=='soccer'?.15:0,d=c.E.sT-c.E.sO,proj=d>th?'T':d<-th?'O':'D',tie=S=='soccer'||c.per!='g';
+ if(c.k=='ml')return c.yes?proj=='T':(tie?proj!='T':proj=='O');
+ if(c.k=='draw'&&S=='soccer')return c.yes?proj=='D':proj!='D';
+ return c.pm>.5}
 function buildCands(){
  const x=X[S],idx={},all=[];for(const p of x.d.players)idx[norm(p[1])]=idx[norm(p[1])]||p;
  for(const [k,v] of Object.entries(x.op)){const [nm,m]=k.split('|'),p=idx[nm];if(!p||!SP[S].props.some(q=>q[0]==m)||outSt(injOf(p[1]))||/questionable|day-to-day/i.test(injOf(p[1])?.st||''))continue;
   for(const r of v)for(const [side,pr] of [['o',r[1]],['u',r[2]]]){const c=scoreProp(p,m,side,r[0],pr,r[3],side=='o'?r[2]:r[1]);if(c)all.push(c)}}
  for(const gm of O.games?.[S]||[]){if(gm.d<todayKey()||(S=='soccer'&&gm.d>dayPlus(2)))continue;for(const mk of gm.m){if(!SP[S].per.includes(mk[0]))continue;for(const yes of [true,false]){const c=scoreGame(gm,mk,yes);if(!c)continue;const flip=c.k=='ml'&&!yes&&c.per=='g'&&S!='soccer';// 'HOU no' is the same bet as 'PHX yes' when ties can't happen
  c.bk=c.key+(c.k=='sp'||c.k=='tt'||c.k=='ml'?(flip?(c.side=='h'?'a':'h')+true:c.side+yes):'');all.push(c)}}}
- x.cal=fitCal(all);const best={};for(const c of all){applyCal(c);const key=c.bk||c.key;if(!best[key]||c.edge>best[key].edge)best[key]=c}
- x.cands=Object.values(best).filter(c=>c.edge>0);
+ x.cal=fitCal(all);const best={};for(const c of all){applyCal(c);if(c.kind=='g'&&!backs(c))continue;// game lines: only the side our projected score backs
+ const key=c.bk||c.key;if(!best[key]||c.edge>best[key].edge)best[key]=c}
+ x.cands=Object.values(best).filter(c=>c.kind=='g'||c.edge>0);
 }
 const compOf=c=>c.kind=='g'?c.gm.c:(X[S].d.sched.find(s=>s[0]==c.gd&&(s[1]==c.t||s[2]==c.t))?.[3]||'');
 const inLeague=c=>S!='soccer'||LG=='all'||compOf(c)==LG;
@@ -346,7 +351,7 @@ let bf={k:'all',per:'all',sort:'edge',game:'',n:24};
 function renderBest(){
  const x=X[S],cf=SP[S];
  $('btitle').textContent=`Best ${cf.name} lines right now`;
- $('bnote').textContent=cf.props.length?'Every open Kalshi line, player props and game lines, scored on recent form, home or away, head to head, teammates out and the opponent\'s defense. Click a card for the full breakdown.':'Kalshi game lines for today and the next two days, scored on a projected score from team ratings adjusted for who each side has played. Click a card for the full breakdown.';
+ $('bnote').textContent=cf.props.length?'Every open Kalshi line, player props and game lines, scored on recent form, home or away, head to head, teammates out and the opponent\'s defense. Game lines always take the side our projected score backs. Click a card for the full breakdown.':'Kalshi game lines for today and the next two days, scored on a projected score from team ratings adjusted for who each side has played, always taking the side that score backs. Click a card for the full breakdown.';
  const pool=x.cands.filter(inLeague);
  const kinds=[...(cf.props.length?[['props','Player props']]:[]),...Object.entries(GK).filter(([k])=>pool.some(c=>c.kind=='g'&&c.k==k))];
  if(bf.k!='all'&&!kinds.some(q=>q[0]==bf.k))bf.k='all';
@@ -357,13 +362,13 @@ function renderBest(){
  $('bg').innerHTML='<option value="">All games</option>'+games.map(g=>`<option ${bf.game==g?'selected':''}>${esc(g)}</option>`).join('');
  let L=pool.filter(c=>(bf.k=='all'||(bf.k=='props'?c.kind=='p':c.kind=='g'&&c.k==bf.k))&&(bf.per=='all'||c.kind=='p'||c.per==bf.per)&&(!bf.game||matchLbl(c)==bf.game));
  L.sort(bf.sort=='edge'?(a,b)=>b.edge-a.edge:(a,b)=>b.prob-a.prob);
- $('bcount').textContent=`${L.length} lines with value`;
+ $('bcount').textContent=`${L.length} lines`;
  const el=$('cards');
  el.innerHTML=L.slice(0,bf.n).map((c,i)=>{const who=c.kind=='p'?c.p[1]:matchLbl(c),tc=TN(c.t)[1],sub=c.kind=='p'?`${c.home?'vs':'@'} ${esc(tShort(c.opp))} · ${dayLbl(c.gd)}`:`${esc(GK[c.k])}${c.per!='g'?' · '+PER[c.per]:''} · ${dayLbl(c.gd)}`;
   return `<article class="pick" data-i="${i}" tabindex="0" role="button" aria-label="${esc(who+' '+c.label)}">
   <div class="ph"><span class="tm" style="background:${esc(tc)}">${esc(tAbbr(c.t).slice(0,4))}</span><div class="pn"><b>${esc(who)}</b><span>${sub}</span></div><div class="pp"><b>${esc(amer(c.price))}</b><span>Kalshi</span></div></div>
   <div class="pk"><span>${esc(c.label)}</span><button type="button" class="add" data-add="${i}">+ My picks</button></div>
-  <div class="pm"><span>Our chance <b>${Math.round(c.prob*100)}%</b></span><span>Price says <b>${Math.round(c.ip*100)}%</b></span><span class="g">Edge +${Math.round(c.edge*100)}</span></div>
+  <div class="pm"><span>Our chance <b>${Math.round(c.prob*100)}%</b></span><span>Price says <b>${Math.round(c.ip*100)}%</b></span><span class="${c.edge>0?'g':'r'}">Edge ${c.edge>0?'+':''}${Math.round(c.edge*100)}</span></div>
   <ul>${c.R.map(r=>`<li><span>${esc(r.t)}</span>${r.def?'':`<b class="${cls(Math.round(r.r*100))}">${Math.round(r.r*100)}%</b>`}</li>`).join('')}${c.edge>.25?'<li><span style="color:var(--warn)">Big gap with the price: check news or lineup changes first</span></li>':''}</ul></article>`}).join('')+(L.length>bf.n?'<button type="button" id="more" class="morebtn">Show more</button>':'')||`<p class="empty">${O.games?.[S]?.length||Object.keys(O.props?.[S]||{}).length?'No lines with value match these filters.':'Kalshi has no open '+cf.name+' lines right now.'}</p>`;
  el.onclick=e=>{if(e.target.id=='more'){bf.n+=24;renderBest();return}const ad=e.target.closest('[data-add]');if(ad){addPick(L[+ad.dataset.add],ad);return}const a=e.target.closest('.pick');if(a)openCand(L[+a.dataset.i])};
  el.onkeydown=e=>{if(e.key=='Enter'){const a=e.target.closest('.pick');if(a)openCand(L[+a.dataset.i])}};
@@ -372,7 +377,7 @@ function renderBest(){
 let TOPN=+LS.get('lc-topn',10)||10;
 function renderTop10(pool){
  const days=[...new Set(pool.map(c=>c.gd))].sort(),d=days.includes(todayKey())?todayKey():days[0];
- const seen=new Set(),L=pool.filter(c=>c.gd==d&&c.prob>=.55&&c.edge<=.25).sort((a,b)=>(b.edge*.7+b.prob*.3)-(a.edge*.7+a.prob*.3)).filter(c=>{const k=c.kind=='p'?c.p[0]:c.gm.h+c.gm.a+c.k+c.per;if(seen.has(k))return false;seen.add(k);return true}).slice(0,TOPN);
+ const seen=new Set(),L=pool.filter(c=>c.gd==d&&c.prob>=.55&&c.edge>0&&c.edge<=.25).sort((a,b)=>(b.edge*.7+b.prob*.3)-(a.edge*.7+a.prob*.3)).filter(c=>{const k=c.kind=='p'?c.p[0]:c.gm.h+c.gm.a+c.k+c.per;if(seen.has(k))return false;seen.add(k);return true}).slice(0,TOPN);
  $('t10h').textContent=`Top ${TOPN} ${SP[S].name} plays`;$('t10s').value=TOPN;$('t10s').onchange=e=>{TOPN=+e.target.value;LS.set('lc-topn',TOPN);renderTop10(pool)};
  $('t10n').textContent=d?`${dayLbl(d)}. Ranked by edge over the Kalshi price, weighted toward likely hits (our chance 55% or better). One per player or market. Injured players and suspiciously big gaps (over 25 points, usually news the stats miss) are left out.`:'';
  $('t10').innerHTML=L.map((c,i)=>`<li data-i="${i}" tabindex="0"><span class="tn">${esc(c.kind=='p'?c.p[1]:matchLbl(c))}</span><span class="tp">${esc(c.label)}</span><span class="tr"><b>${esc(amer(c.price))}</b><span>${Math.round(c.prob*100)}% · <span class="g">+${Math.round(c.edge*100)}</span></span></span><button type="button" class="add sm" data-add="${i}" aria-label="Add to my picks">+</button></li>`).join('')||'<li class="note" style="display:block">No strong plays yet.</li>';
