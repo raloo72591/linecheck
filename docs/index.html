@@ -169,6 +169,9 @@ const md=s=>s?(+s.slice(4,6))+'/'+(+s.slice(6,8)):'';
 const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 const todayKey=()=>{const d=new Date();return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
 const dayPlus=n=>{const d=new Date();d.setDate(d.getDate()+n);return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+// NFL: only this week's games (through the Monday night game); soccer: today + 2 days
+function lastDay(){if(S=='soccer')return dayPlus(2);if(S!='nfl')return '99999999';const t0=todayKey(),f=(X[S]?.d.sched||[]).map(s=>s[0]).filter(d=>d>=t0).sort()[0];if(!f)return t0;
+ const d=ds(f);do{d.setDate(d.getDate()+1)}while(d.getDay()!=2);d.setDate(d.getDate()-1);return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
 const dayLbl=d=>d==todayKey()?'Today':ds(d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
@@ -333,10 +336,10 @@ function backs(c){const th=S=='soccer'?.15:0,d=c.E.sT-c.E.sO,proj=d>th?'T':d<-th
  if(c.k=='draw'&&S=='soccer')return c.yes?proj=='D':proj!='D';
  return c.pm>.5}
 function buildCands(){
- const x=X[S],idx={},all=[];for(const p of x.d.players)idx[norm(p[1])]=idx[norm(p[1])]||p;
+ const x=X[S],idx={},all=[],LD=lastDay();for(const p of x.d.players)idx[norm(p[1])]=idx[norm(p[1])]||p;
  for(const [k,v] of Object.entries(x.op)){const [nm,m]=k.split('|'),p=idx[nm];if(!p||!SP[S].props.some(q=>q[0]==m)||outSt(injOf(p[1]))||/questionable|day-to-day/i.test(injOf(p[1])?.st||''))continue;
-  for(const r of v)for(const [side,pr] of [['o',r[1]],['u',r[2]]]){const c=scoreProp(p,m,side,r[0],pr,r[3],side=='o'?r[2]:r[1]);if(c)all.push(c)}}
- for(const gm of O.games?.[S]||[]){if(gm.d<todayKey()||(S=='soccer'&&gm.d>dayPlus(2)))continue;for(const mk of gm.m){if(!SP[S].per.includes(mk[0]))continue;for(const yes of [true,false]){const c=scoreGame(gm,mk,yes);if(!c)continue;const flip=c.k=='ml'&&!yes&&c.per=='g'&&S!='soccer';// 'HOU no' is the same bet as 'PHX yes' when ties can't happen
+  for(const r of v)for(const [side,pr] of [['o',r[1]],['u',r[2]]]){const c=scoreProp(p,m,side,r[0],pr,r[3],side=='o'?r[2]:r[1]);if(c&&c.gd<=LD)all.push(c)}}
+ for(const gm of O.games?.[S]||[]){if(gm.d<todayKey()||gm.d>LD)continue;for(const mk of gm.m){if(!SP[S].per.includes(mk[0]))continue;for(const yes of [true,false]){const c=scoreGame(gm,mk,yes);if(!c)continue;const flip=c.k=='ml'&&!yes&&c.per=='g'&&S!='soccer';// 'HOU no' is the same bet as 'PHX yes' when ties can't happen
  c.bk=c.key+(c.k=='sp'||c.k=='tt'||c.k=='ml'?(flip?(c.side=='h'?'a':'h')+true:c.side+yes):'');all.push(c)}}}
  x.cal=fitCal(all);const best={};for(const c of all){applyCal(c);if(c.kind=='g'&&!backs(c))continue;// game lines: only the side our projected score backs
  const key=c.bk||c.key;if(!best[key]||c.edge>best[key].edge)best[key]=c}
@@ -522,7 +525,7 @@ $('save').addEventListener('click',()=>{const t=teamOfSel(),ng=nextGame(t),q=quo
 
 // ---------- injuries & lineups view ----------
 function renderGames(){
- const x=X[S],t0=todayKey(),days=[...new Set(x.d.sched.filter(s=>s[0]>=t0&&(S!='soccer'||s[0]<=dayPlus(2))).map(s=>s[0]))].slice(0,S=='nfl'?4:S=='soccer'?3:2);
+ const x=X[S],t0=todayKey(),days=[...new Set(x.d.sched.filter(s=>s[0]>=t0&&s[0]<=lastDay()).map(s=>s[0]))].slice(0,S=='nfl'?4:S=='soccer'?3:2);
  $('gtitle').textContent=SP[S].start?'Injuries and projected lineups':'Injury report';
  $('gnote').textContent=SP[S].start?'Projected starters are the last game\'s starters with injured players swapped for the next man up. Injury report from ESPN.':'Injury report from ESPN.';
  $('glist').innerHTML=days.map(d=>`<h3 class="gday">${ds(d).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</h3><div class="gg">`+x.d.sched.filter(s=>s[0]==d).map(s=>`<section class="card"><h3>${esc(tShort(s[2]))} @ ${esc(tShort(s[1]))}</h3><div class="mu2">${teamBox(s[2])}${teamBox(s[1])}</div></section>`).join('')+'</div>').join('')||'<p class="empty">No upcoming games.</p>';
