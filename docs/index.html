@@ -236,30 +236,58 @@ function gameLabel(c){const T=tShort(c.t),Op=tShort(c.o),P=c.per=='g'?'':' '+PER
   case 'tot':return `${yes?'Over':'Under'} ${L}${P}`;
   case 'tt':return `${T} ${yes?'over':'under'} ${L}${P}`;
   case 'btts':return yes?`Both teams score${P}`:`Not both score${P}`}}
-function scoreGame(gm,mk,yes){const [per,k,side,line,py,pn]=mk;const price=yes?py:pn;const ip=implied(price);if(ip==null||ip<.15||ip>.88)return null;
+// ---------- game model: projected scores ----------
+const Phi=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),q=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-q:q};
+const MW=.4,PW=.4;// how far our numbers move the market's own (no-vig) chance
+function noVig(a,b){const x=implied(a),y=implied(b);return x==null?null:y==null?x:x/(x+y)}
+const lgt=p=>{p=Math.min(.99,Math.max(.01,p));return Math.log(p/(1-p))},sig=z=>1/(1+Math.exp(-z));
+// Our stats regress to the average, the market doesn't, so raw gaps lean toward underdogs and longshots.
+// Fit that lean across the whole slate (per market type) and only keep what's left over.
+const calKey=c=>c.kind=='g'?'g|'+c.k+'|'+(c.per=='g'?'g':c.per[1]):'p|'+c.m,calKey2=c=>c.kind=='g'?'g|'+c.k:'p';
+function fitCal(list){const grp={};for(const c of list)for(const k of [calKey(c),calKey2(c),'all'])(grp[k]=grp[k]||[]).push([lgt(c.mkt),lgt(c.pm)]);
+ const cal={};for(const [k,pts] of Object.entries(grp)){if(pts.length<10)continue;const n=pts.length,mx=pts.reduce((a,q)=>a+q[0],0)/n,my=pts.reduce((a,q)=>a+q[1],0)/n;
+  let sxy=0,sxx=0;for(const [x,y] of pts){sxy+=(x-mx)*(y-my);sxx+=(x-mx)**2}const b=sxx>1e-6?Math.min(1.5,Math.max(.2,sxy/sxx)):1;cal[k]={a:my-b*mx,b,n}}return cal}
+function applyCal(c){const cal=X[S].cal||{},f=cal[calKey(c)]||cal[calKey2(c)]||cal.all||{a:0,b:1};const x=lgt(c.mkt),r=lgt(c.pm)-(f.a+f.b*x);
+ c.prob=Math.min(.97,Math.max(.03,sig(x+(c.wt??(c.kind=='g'?MW:PW))*r)));c.edge=c.prob-c.ip;c.fair=sig(f.a+f.b*x);return c}
+function wmean(rows,f){const cur=X[S].d.cur;const m=a=>a.length?a.reduce((s,r)=>s+f(r),0)/a.length:null;const cs=rows.filter(r=>G()[r.g][1]==cur);
+ const parts=[[m(rows.slice(-10)),.3],[m(rows.slice(-20)),.3],[m(cs.length>=5?cs:rows.slice(-30)),.4]].filter(q=>q[0]!=null);const w=parts.reduce((a,q)=>a+q[1],0);return w?parts.reduce((a,q)=>a+q[0]*q[1],0)/w:null}
+function lgStats(per){const x=X[S];x.lgs=x.lgs||{};if(x.lgs[per])return x.lgs[per];
+ const coll=all=>{const F=[],M=[],T=[];for(const t in x.teamRows)for(const r of tRows(t,per)){if(!all&&G()[r.g][1]!=x.d.cur)continue;F.push(r.f);if(r.home){M.push(r.f-r.a);T.push(r.f+r.a)}}return [F,M,T]};
+ let [F,M,T]=coll(false);if(M.length<40)[F,M,T]=coll(true);
+ const mean=a=>a.reduce((s,v)=>s+v,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(v=>(v-m)**2)))};
+ return x.lgs[per]={avg:mean(F),hca:mean(M),sdM:sd(M)*.93,sdT:sd(T)*.98,sdS:sd(F)*.97}}
+function expScores(t,o,home,per){const L=lgStats(per),RT=tRows(t,per),RO=tRows(o,per),K=.55;
+ const oT=wmean(RT,r=>r.f)-L.avg,dT=wmean(RT,r=>r.a)-L.avg,oO=wmean(RO,r=>r.f)-L.avg,dO=wmean(RO,r=>r.a)-L.avg,h=(home?1:-1)*L.hca/2;
+ return {sT:Math.max(.05,L.avg+h+K*(oT+dO)),sO:Math.max(.05,L.avg-h+K*(oO+dT)),L}}
+function pois(l){const a=[];let p=Math.exp(-l);for(let i=0;i<=12;i++){a.push(p);p*=l/(i+1)}return a}
+function modelYes(k,line,E,per){const {sT,sO,L}=E;
+ if(S=='soccer'){const A=pois(sT),B=pois(sO);let p=0;for(let f=0;f<=12;f++)for(let a=0;a<=12;a++)if(yesEv(k,f,a,line))p+=A[f]*B[a];return p}
+ const thr=v=>Number.isInteger(v)?v+.5:v,mu=sT-sO;
+ switch(k){case 'ml':return Phi((mu-(per=='g'?0:.5))/L.sdM);case 'draw':return Phi((mu+.5)/L.sdM)-Phi((mu-.5)/L.sdM);
+  case 'sp':return Phi((mu-thr(line))/L.sdM);case 'tot':return Phi((sT+sO-thr(line))/L.sdT);case 'tt':return Phi((sT-thr(line))/L.sdS);
+  case 'btts':return (1-Math.exp(-sT))*(1-Math.exp(-sO))}return null}
+function scoreGame(gm,mk,yes,loose){const [per,k,side,line,py,pn]=mk;const price=yes?py:pn;const ip=implied(price);if(ip==null||(!loose&&(ip<.15||ip>.88)))return null;
  const t=side=='a'?gm.a:gm.h,o=side=='a'?gm.h:gm.a,home=side!='a';
  const evY=r=>yesEv(k,r.f,r.a,line),evYo=r=>yesEv(k,r.a,r.f,line);
  const RT=tRows(t,per),RO=tRows(o,per);if(RT.length<5||RO.length<5)return null;
  const want=b=>yes?b:!b;const evT=r=>want(evY(r)),evO=r=>want(evYo(r));
- const pT=blend(RT,evT),pO=blend(RO,evO);if(pT==null||pO==null)return null;
- const vT=RT.filter(r=>r.home==(home?1:0)).slice(-10),vO=RO.filter(r=>r.home==(home?0:1)).slice(-10);
- const h2=RT.filter(r=>r.o==o).slice(-6);
- const rv=(a,ev)=>a.length?a.filter(ev).length/a.length:null;
- let p=.5*(pT*.75+(rv(vT,evT)??pT)*.25)+.5*(pO*.75+(rv(vO,evO)??pO)*.25);
- if(h2.length){const w=.15*h2.length/(h2.length+4);p=p*(1-w)+rv(h2,evT)*w}
- p=Math.min(.95,Math.max(.05,p));
- const cnt=(a,ev)=>a.filter(ev).length;const R=[];
- const l10=RT.slice(-10),o10=RO.slice(-10);
+ const E=expScores(t,o,home,per),pmY=modelYes(k,line,E,per);if(pmY==null)return null;
+ const mY=noVig(py,pn),pm=yes?pmY:1-pmY,mkt=yes?mY:1-mY;
+ const p=Math.min(.97,Math.max(.03,mkt+MW*(pm-mkt)));
+ const vT=RT.filter(r=>r.home==(home?1:0)).slice(-10),h2=RT.filter(r=>r.o==o).slice(-6);
+ const cnt=(a,ev)=>a.filter(ev).length;const R=[];const l10=RT.slice(-10),o10=RO.slice(-10);const dec=S=='soccer'?1:0,fx=v=>v.toFixed(dec);
+ const ps=k=='tot'||k=='btts'?`${tShort(t)} ${fx(E.sT)}, ${tShort(o)} ${fx(E.sO)} (total ${fx(E.sT+E.sO)})`:k=='tt'?`${tShort(t)} ${fx(E.sT)}`:`${tShort(t)} ${fx(E.sT)}, ${tShort(o)} ${fx(E.sO)}`;
+ R.push({t:`Projected${per=='g'?'':' '+PER[per].toLowerCase()}: ${ps}. Our stats alone: ${Math.round(pm*100)}%, Kalshi without fees: ${Math.round(mkt*100)}%`,def:true});
  R.push({t:`Hit in ${cnt(l10,evT)} of ${tShort(t)}'s last ${l10.length}`,r:cnt(l10,evT)/l10.length});
  R.push({t:`Hit in ${cnt(o10,evO)} of ${tShort(o)}'s last ${o10.length}`,r:cnt(o10,evO)/o10.length});
  if(vT.length>=3)R.push({t:`Hit in ${cnt(vT,evT)} of ${tShort(t)}'s last ${vT.length} ${home?'home':'away'}`,r:cnt(vT,evT)/vT.length});
  if(h2.length>=2)R.push({t:`Hit in ${cnt(h2,evT)} of last ${h2.length} meetings`,r:cnt(h2,evT)/h2.length});
- const c={kind:'g',gm,per,k,line,yes,t,o,home,price,ip,prob:p,edge:p-ip,R,gd:gm.d,side};c.label=gameLabel(c);c.key=gm.d+gm.h+gm.a+per+k;return c}
+ const c={kind:'g',gm,per,k,line,yes,t,o,home,price,ip,prob:p,pm,mkt,edge:p-ip,R,gd:gm.d,side};c.wt=MW*Math.min(1,RT.length/15,RO.length/15)*(S=='soccer'&&!['epl','laliga','seriea','bundesliga','ligue1'].includes(gm.c)?.5:1);c.label=gameLabel(c);c.key=gm.d+gm.h+gm.a+per+k;return c}
 // ---------- scoring: player props ----------
 function propRows(p,m){const x=X[S],f=SP[S].props.find(q=>q[0]==m)[3];return p[4].map(r=>({g:r[0],home:r[1],v:f(r),raw:r,team:r[1]?x.d.games[r[0]][3]:x.d.games[r[0]][4]}))}
-function scoreProp(p,m,side,line,price,gd){
+function scoreProp(p,m,side,line,price,gd,other,loose){
  const x=X[S],cf=SP[S],t=p[2],ng=nextGame(t,gd);if(!ng)return null;const home=ng[1]==t,opp=home?ng[2]:ng[1];
- const ip=implied(price);if(ip==null||ip<.2||ip>.85)return null;
+ const ip=implied(price);if(ip==null||(!loose&&(ip<.2||ip>.85)))return null;
  const rows=propRows(p,m),hit=v=>side=='o'?v>line:v<line,cnt=a=>a.filter(r=>hit(r.v)).length;
  const cur=rows.filter(r=>x.d.games[r.g][1]==x.d.cur);if(cur.length<4)return null;
  const base=blend(rows,r=>hit(r.v)),F=[],R=[];
@@ -274,13 +302,14 @@ function scoreProp(p,m,side,line,price,gd){
  const gr=cf.grp(p[3]),dd=x.def[opp]?.[gr]?.[m];
  if(dd){const adj=cur.slice(-20).map(r=>({v:r.v*dd.f}));F.push({name:'Matchup',r:cnt(adj)/adj.length,w:.18});const soft=dd.rank>dd.n*2/3,tough=dd.rank<=dd.n/3;
   if(soft||tough)R.push({t:`${tAbbr(opp)} ranks ${ord(dd.rank)} of ${dd.n} in ${cf.props.find(q=>q[0]==m)[1].toLowerCase()} allowed to ${cf.gn[gr]}${soft?' (soft)':' (tough)'}`,def:true})}
- const W=F.reduce((a,q)=>a+q.w,0),prob=Math.min(.97,Math.max(.03,base*(1-W)+F.reduce((a,q)=>a+q.r*q.w,0)));
- const c={kind:'p',p,m,side,line,price,ip,prob,base,edge:prob-ip,R,F,gd:ng[0],home,opp,t,inj:injOf(p[1])};c.label=`${side=='o'?'Over':'Under'} ${line} ${cf.props.find(q=>q[0]==m)[1]}`;c.key=p[0]+m;return c}
+ const W=F.reduce((a,q)=>a+q.w,0),pm=Math.min(.97,Math.max(.03,base*(1-W)+F.reduce((a,q)=>a+q.r*q.w,0))),mkt=noVig(price,other),prob=mkt+PW*(pm-mkt);R.push({t:`Our stats alone: ${Math.round(pm*100)}%, Kalshi without fees: ${Math.round(mkt*100)}%`,def:true});
+ const c={kind:'p',p,m,side,line,price,ip,prob,pm,mkt,base,edge:prob-ip,R,F,gd:ng[0],home,opp,t,inj:injOf(p[1])};c.label=`${side=='o'?'Over':'Under'} ${line} ${cf.props.find(q=>q[0]==m)[1]}`;c.key=p[0]+m;c.wt=PW*Math.min(1,cur.length/15);return c}
 function buildCands(){
- const x=X[S],idx={},best={};for(const p of x.d.players)idx[norm(p[1])]=idx[norm(p[1])]||p;
+ const x=X[S],idx={},all=[];for(const p of x.d.players)idx[norm(p[1])]=idx[norm(p[1])]||p;
  for(const [k,v] of Object.entries(x.op)){const [nm,m]=k.split('|'),p=idx[nm];if(!p||!SP[S].props.some(q=>q[0]==m)||outSt(injOf(p[1]))||/questionable|day-to-day/i.test(injOf(p[1])?.st||''))continue;
-  for(const r of v)for(const [side,pr] of [['o',r[1]],['u',r[2]]]){const c=scoreProp(p,m,side,r[0],pr,r[3]);if(c&&(!best[c.key]||c.edge>best[c.key].edge))best[c.key]=c}}
- for(const gm of O.games?.[S]||[]){if(gm.d<todayKey())continue;for(const mk of gm.m)for(const yes of [true,false]){const c=scoreGame(gm,mk,yes);if(!c)continue;const key=c.key+(c.k=='sp'||c.k=='tt'||c.k=='ml'?c.side+yes:'');if(!best[key]||c.edge>best[key].edge)best[key]=c}}
+  for(const r of v)for(const [side,pr] of [['o',r[1]],['u',r[2]]]){const c=scoreProp(p,m,side,r[0],pr,r[3],side=='o'?r[2]:r[1]);if(c)all.push(c)}}
+ for(const gm of O.games?.[S]||[]){if(gm.d<todayKey())continue;for(const mk of gm.m)for(const yes of [true,false]){const c=scoreGame(gm,mk,yes);if(!c)continue;c.bk=c.key+(c.k=='sp'||c.k=='tt'||c.k=='ml'?c.side+yes:'');all.push(c)}}
+ x.cal=fitCal(all);const best={};for(const c of all){applyCal(c);const key=c.bk||c.key;if(!best[key]||c.edge>best[key].edge)best[key]=c}
  x.cands=Object.values(best).filter(c=>c.edge>0);
 }
 const compOf=c=>c.kind=='g'?c.gm.c:(X[S].d.sched.find(s=>s[0]==c.gd&&(s[1]==c.t||s[2]==c.t))?.[3]||'');
@@ -392,18 +421,20 @@ function renderResearch(){
  matchup();
 }
 function quotes(){// Kalshi quotes for current selection: [{line,o,u}]
- const x=X[S];if(st.kind=='p'){return (x.op[norm(nameOf())+'|'+st.mkt]||[]).map(r=>({line:r[0],o:r[1],u:r[2]}))}
+ const x=X[S];if(st.kind=='p'){return (x.op[norm(nameOf())+'|'+st.mkt]||[]).map(r=>({line:r[0],o:r[1],u:r[2],d:r[3]}))}
  const q=[],ngq=nextGame(st.id);for(const gm of O.games?.[S]||[]){if(gm.h!=st.id&&gm.a!=st.id)continue;if(ngq&&Math.abs(ds(gm.d)-ds(ngq[0]))>864e5*1.1)continue;for(const m of gm.m){const [per,k,side,line,py,pn]=m;if(per!=st.per||k!=st.mkt)continue;
-  const mine=side==''||(side=='h')==(gm.h==st.id);if(k=='tot'||k=='btts'||k=='draw')q.push({line,o:py,u:pn});else if(mine)q.push({line:line??0,o:py,u:pn})}}return q}
+  const mine=side==''||(side=='h')==(gm.h==st.id);if(k=='tot'||k=='btts'||k=='draw')q.push({line,o:py,u:pn,gm,mk:m});else if(mine)q.push({line:line??0,o:py,u:pn,gm,mk:m})}}return q}
 function prices(){
  $('pxupd').textContent=O.updated?'As of '+new Date(O.updated).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
  const q=quotes();if(!q.length){$('px').innerHTML='';$('pxnote').textContent='Kalshi has no open market for this right now.';return}
- const all=rowsNow(),save=st.line,side=st.side;
- const L=q.map(z=>{st.line=z.line;const yes=blend(all,r=>{const sv=st.side;st.side='o';const h=hitR(r);st.side=sv;return h});st.line=save;const ip=[implied(z.o),implied(z.u)];const hp=[yes,yes==null?null:1-yes];return {...z,ip,hp}}).sort((a,b)=>a.line-b.line);
+ const x=X[S],save=st.line;if(!x.cal)buildCands();
+ const ch=c=>c?applyCal(c).prob:null;
+ const L=q.map(z=>{let hp;if(st.kind=='p'){const pl=x.byId[st.id];hp=[ch(scoreProp(pl,st.mkt,'o',z.line,z.o,z.d,z.u,true)),ch(scoreProp(pl,st.mkt,'u',z.line,z.u,z.d,z.o,true))]}
+  else hp=[ch(scoreGame(z.gm,z.mk,true,true)),ch(scoreGame(z.gm,z.mk,false,true))];return {...z,ip:[implied(z.o),implied(z.u)],hp}}).sort((a,b)=>a.line-b.line);
  const lab=st.kind=='p'?['Over','Under']:st.mkt=='ml'?['Win','Not win']:st.mkt=='sp'?['Cover','No cover']:['Over / yes','Under / no'];
- $('px').innerHTML=`<tr><th>Line</th><th>${lab[0]}</th><th>Hit rate</th><th>Edge</th><th>${lab[1]}</th><th>Hit rate</th><th>Edge</th></tr>`+L.map(z=>{const e=[0,1].map(i=>z.hp[i]!=null&&z.ip[i]!=null?Math.round((z.hp[i]-z.ip[i])*100):null);
+ $('px').innerHTML=`<tr><th>Line</th><th>${lab[0]}</th><th>Our chance</th><th>Edge</th><th>${lab[1]}</th><th>Our chance</th><th>Edge</th></tr>`+L.map(z=>{const e=[0,1].map(i=>z.hp[i]!=null&&z.ip[i]!=null?Math.round((z.hp[i]-z.ip[i])*100):null);
   return `<tr class="click${z.line==save?' best':''}" data-l="${z.line}"><td>${z.line}</td><td>${esc(amer(z.o))}</td><td>${z.hp[0]==null?'–':Math.round(z.hp[0]*100)+'%'}</td><td class="${e[0]>0?'g':'r'}">${e[0]==null?'–':(e[0]>0?'+':'')+e[0]}</td><td>${esc(amer(z.u))}</td><td>${z.hp[1]==null?'–':Math.round(z.hp[1]*100)+'%'}</td><td class="${e[1]>0?'g':'r'}">${e[1]==null?'–':(e[1]>0?'+':'')+e[1]}</td></tr>`}).join('');
- $('pxnote').textContent='Hit rate here blends the last 10, last 20 and this season. Click a row to load that line.';
+ $('pxnote').textContent='Our chance mixes the stats (hit rates, matchup, projected score) with the Kalshi price. Edge = our chance minus the price. Click a row to load that line.';
 }
 $('px').addEventListener('click',e=>{const tr=e.target.closest('tr.click');if(tr){st.line=+tr.dataset.l;$('line').value=st.line;renderResearch()}});
 function drawChart(){
