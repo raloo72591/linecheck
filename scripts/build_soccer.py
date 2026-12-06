@@ -64,7 +64,7 @@ for code, (lg, name) in LEAGUES.items():
                 if not any(x[0] == d and x[3] == h and x[4] == aw for x in games):
                     games.append([d, season(d), 0, h, aw, hs, as_, [h1, hs - h1], [a1, as_ - a1], code])
             elif st.get('state') == 'pre':
-                sched.append([d, h, aw, code])
+                sched.append([d, h, aw, code, ev.get('date', '')])
         a = b + dt.timedelta(days=1)
         time.sleep(.2)
     print(code, sum(1 for g in games if g[9] == code), 'results', sum(1 for s in sched if s[3] == code), 'fixtures', file=sys.stderr)

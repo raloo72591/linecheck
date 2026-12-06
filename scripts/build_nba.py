@@ -110,7 +110,7 @@ P.sort(key=lambda p: -sum(r[2] for r in p[4] if G[r[0]][1] == 2027))
 s = pd.read_parquet(f"{src}/nba_schedule_2027.parquet")
 s = s[(s.status_type_completed != True) & s.home_abbreviation.isin(teams) & s.away_abbreviation.isin(teams)]
 done = {(g[0], g[3], g[4]) for g in G}
-S = sorted([[str(r.game_date).replace('-', ''), r.home_abbreviation, r.away_abbreviation, 'nba'] for r in s.itertuples()])
+S = sorted([[str(r.game_date).replace('-', ''), r.home_abbreviation, r.away_abbreviation, 'nba', str(r.start_date or '')] for r in s.itertuples()])
 S = [x for x in S if (x[0], x[1], x[2]) not in done]
 json.dump({'sport': 'nba', 'updated': max(x[0] for x in G), 'cur': 2027, 'prev': 2026, 'stats': STATS, 'teams': teams, 'games': G, 'players': P, 'sched': S},
           open(out, 'w'), separators=(',', ':'))

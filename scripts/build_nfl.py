@@ -43,7 +43,12 @@ for pid, pr in st.groupby('player_id', sort=False):
     P.append([pid, last.player_display_name, last.team, last.position, rows])
 P.sort(key=lambda p: -len([r for r in p[4] if G[r[0]][1] == cur]))
 up = g[g.home_score.isna()].sort_values('gameday')
-S = [[r.gameday.replace('-', ''), r.home_team, r.away_team, 'nfl'] for r in up.itertuples()]
+from zoneinfo import ZoneInfo
+import datetime as _dt
+def kick(r):  # gameday + gametime are US Eastern
+    try: return _dt.datetime.strptime(f"{r.gameday} {r.gametime}", '%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('America/New_York')).astimezone(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
+    except Exception: return ''
+S = [[r.gameday.replace('-', ''), r.home_team, r.away_team, 'nfl', kick(r)] for r in up.itertuples()]
 
 # ---- fill the gap: nflverse posts stats the next day, so pull finished games straight from ESPN ----
 import urllib.request, datetime as dt

@@ -348,6 +348,9 @@ function buildCands(){
  const key=c.bk||c.key;if(!best[key]||c.edge>best[key].edge)best[key]=c}
  x.cands=Object.values(best).filter(c=>c.kind=='g'||c.edge>0);
 }
+// pregame only: hide a game's lines once it has started (start times from the schedule; checked on every render)
+function startOf(t,d){const r=X[S].d.sched.find(s=>(s[1]==t||s[2]==t)&&Math.abs(ds(s[0])-ds(d))<=864e5*1.1);return r?(r[4]||'none'):null}
+function isLive(c){const st=startOf(c.kind=='g'?c.gm.h:c.t,c.gd);if(st==null)return c.gd<=todayKey();if(st=='none')return false;return Date.parse(st)<=Date.now()}
 const compOf=c=>c.kind=='g'?c.gm.c:(X[S].d.sched.find(s=>s[0]==c.gd&&(s[1]==c.t||s[2]==c.t))?.[3]||'');
 const inLeague=c=>S!='soccer'||LG=='all'||compOf(c)==LG;
 const matchLbl=c=>c.kind=='g'?`${tShort(c.gm.a)} @ ${tShort(c.gm.h)}`:(c.home?`${tShort(c.opp)} @ ${tShort(c.t)}`:`${tShort(c.t)} @ ${tShort(c.opp)}`);
@@ -358,7 +361,7 @@ function renderBest(){
  const x=X[S],cf=SP[S];
  $('btitle').textContent=`Best ${cf.name} lines right now`;
  $('bnote').textContent=cf.props.length?'Every open Kalshi line, player props and game lines, scored on recent form, home or away, head to head, teammates out and the opponent\'s defense. Game lines always take the side our projected score backs. Click a card for the full breakdown.':'Kalshi game lines for today and the next two days, scored on a projected score from team ratings adjusted for who each side has played, always taking the side that score backs. Click a card for the full breakdown.';
- const pool=x.cands.filter(inLeague);
+ const pool=x.cands.filter(c=>inLeague(c)&&!isLive(c));
  const kinds=[...(cf.props.length?[['props','Player props']]:[]),...Object.entries(GK).filter(([k])=>pool.some(c=>c.kind=='g'&&c.k==k))];
  if(bf.k!='all'&&!kinds.some(q=>q[0]==bf.k))bf.k='all';
  $('bk').innerHTML=[['all','All'],...kinds].map(([k,l])=>`<button type="button" data-v="${k}" aria-pressed="${bf.k==k}">${esc(l)}</button>`).join('');
@@ -618,6 +621,7 @@ async function route(){
 }
 window.addEventListener('hashchange',()=>route().catch(err));
 const err=e=>{$('load').hidden=false;$('load').textContent='Could not load the data. Reload the page to try again.';console.error(e)};
+setInterval(()=>{if(V=='best'&&X[S]&&!document.hidden)renderBest()},60000);// drop lines at start time even with the page left open
 pcount();route().catch(err);
 }
 </script>
