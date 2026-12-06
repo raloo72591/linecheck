@@ -76,13 +76,9 @@ def american(p):
     if p <= 0 or p >= 1: return None
     return round(-100 * p / (1 - p)) if p >= .5 else round(100 * (1 - p) / p)
 try:
-    series = kget('/series', category='Sports').get('series', [])
-    for s in series:
-        t, title = s.get('ticker', ''), s.get('title', '').lower()
-        if not t.startswith('KXNBA') or 'player' not in title or 'protected' in title or 'series' in title or 'first' in title: continue
-        print('kalshi series', t, '|', s.get('title'), file=sys.stderr)
-        k = next((v for w, v in KMK if w in title), None)
-        if not k: continue
+    KSER = {'KXNBAPTS': 'pts', 'KXNBAREB': 'reb', 'KXNBAAST': 'ast', 'KXNBA3PT': '3pm', 'KXNBAPRA': 'pra', 'KXNBAPR': 'pr',
+            'KXNBAPA': 'pa', 'KXNBARA': 'ra', 'KXNBASTL': 'stl', 'KXNBABLK': 'blk', 'KXNBASTOCK': 'sb'}
+    for t, k in KSER.items():
         cur = ''
         while True:
             q = dict(series_ticker=t, status='open', limit=1000, mve_filter='exclude')
