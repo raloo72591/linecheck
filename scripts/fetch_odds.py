@@ -80,6 +80,7 @@ try:
     for s in series:
         t, title = s.get('ticker', ''), s.get('title', '').lower()
         if not t.startswith('KXNBA') or 'player' not in title or 'protected' in title or 'series' in title or 'first' in title: continue
+        print('kalshi series', t, '|', s.get('title'), file=sys.stderr)
         k = next((v for w, v in KMK if w in title), None)
         if not k: continue
         cur = ''
