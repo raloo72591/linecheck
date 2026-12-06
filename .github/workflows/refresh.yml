@@ -1,7 +1,7 @@
 name: Refresh stats and prices
 on:
   schedule:
-    - cron: '0 * * * *'      # prices hourly
+    - cron: '*/30 0-7,14-23 * * *'   # every 30 min, 7 AM to 1 AM Phoenix time (UTC-7)
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,10 +12,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install pandas pyarrow
-      - name: Box scores and schedule (once a day, or if missing)
+      - name: Box scores and schedule (every 4 hours)
         run: |
-          if [ ! -f docs/data.json ] || [ "$(date -u +%H)" = "12" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          H=$(date -u +%H); M=$(date -u +%M)
+          if [ ! -f docs/data.json ] || { [ $((10#$H % 4)) = 2 ] && [ "$M" -lt 30 ]; } || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            pip install -q pandas pyarrow
             mkdir -p dl
             R=https://github.com/sportsdataverse/sportsdataverse-data/releases/download
             curl -sfL -o dl/pb_2026.parquet $R/espn_nba_player_boxscores/player_box_2026.parquet
