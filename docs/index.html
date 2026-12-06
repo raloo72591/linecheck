@@ -193,7 +193,7 @@ function prep(s){
  cf.props.forEach(m=>m[3]=r=>m[2].reduce((a,n)=>a+(r[I[n]]||0),0));
  d.games.forEach((g,i)=>{for(const home of [1,0]){const t=home?g[3]:g[4];(x.teamRows[t]=x.teamRows[t]||[]).push({g:i,home,t,o:home?g[4]:g[3]})}});
  for(const p of d.players){x.byId[p[0]]=p;for(const r of p[4]){const g=d.games[r[0]],tm=r[1]?g[3]:g[4];(x.played[r[0]+tm]=x.played[r[0]+tm]||new Set()).add(p[0]);if(cf.start&&r[I.start]){(x.starters[r[0]+tm]=x.starters[r[0]+tm]||[]).push(p[0])}}}
- for(const [tid,rows] of Object.entries(O.inj?.[s]||{}))for(const r of rows){const v={team:tid,nm:r[1],st:r[2],note:r[3],type:r[4]};x.injN[norm(r[1])]=v;(x.inj[tid]=x.inj[tid]||[]).push(v)}
+ for(const [tid,rows] of Object.entries(O.inj?.[s]||{}))for(const r of rows){if(/^(active|probable)$/i.test(r[2]||''))continue;const v={team:tid,nm:r[1],st:r[2],note:r[3],type:r[4]};x.injN[norm(r[1])]=v;(x.inj[tid]=x.inj[tid]||[]).push(v)}
  for(const [k,v] of Object.entries(O.props?.[s]||{})){const [nm,m]=k.split('|');(x.op[norm(nm)+'|'+m]=x.op[norm(nm)+'|'+m]||[]).push(...v)}
  // defense ranks by position group
  const acc={},gp={};for(const t in x.teamRows)gp[t]=x.teamRows[t].filter(r=>d.games[r.g][1]==d.cur&&!d.games[r.g][2]).length;
@@ -278,7 +278,7 @@ function scoreProp(p,m,side,line,price,gd){
  const c={kind:'p',p,m,side,line,price,ip,prob,base,edge:prob-ip,R,F,gd:ng[0],home,opp,t,inj:injOf(p[1])};c.label=`${side=='o'?'Over':'Under'} ${line} ${cf.props.find(q=>q[0]==m)[1]}`;c.key=p[0]+m;return c}
 function buildCands(){
  const x=X[S],idx={},best={};for(const p of x.d.players)idx[norm(p[1])]=idx[norm(p[1])]||p;
- for(const [k,v] of Object.entries(x.op)){const [nm,m]=k.split('|'),p=idx[nm];if(!p||!SP[S].props.some(q=>q[0]==m)||injOf(p[1]))continue;
+ for(const [k,v] of Object.entries(x.op)){const [nm,m]=k.split('|'),p=idx[nm];if(!p||!SP[S].props.some(q=>q[0]==m)||outSt(injOf(p[1]))||/questionable|day-to-day/i.test(injOf(p[1])?.st||''))continue;
   for(const r of v)for(const [side,pr] of [['o',r[1]],['u',r[2]]]){const c=scoreProp(p,m,side,r[0],pr,r[3]);if(c&&(!best[c.key]||c.edge>best[c.key].edge))best[c.key]=c}}
  for(const gm of O.games?.[S]||[]){if(gm.d<todayKey())continue;for(const mk of gm.m)for(const yes of [true,false]){const c=scoreGame(gm,mk,yes);if(!c)continue;const key=c.key+(c.k=='sp'||c.k=='tt'||c.k=='ml'?c.side+yes:'');if(!best[key]||c.edge>best[key].edge)best[key]=c}}
  x.cands=Object.values(best).filter(c=>c.edge>0);
