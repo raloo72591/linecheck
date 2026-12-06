@@ -332,7 +332,8 @@ function buildCands(){
  const x=X[S],idx={},all=[];for(const p of x.d.players)idx[norm(p[1])]=idx[norm(p[1])]||p;
  for(const [k,v] of Object.entries(x.op)){const [nm,m]=k.split('|'),p=idx[nm];if(!p||!SP[S].props.some(q=>q[0]==m)||outSt(injOf(p[1]))||/questionable|day-to-day/i.test(injOf(p[1])?.st||''))continue;
   for(const r of v)for(const [side,pr] of [['o',r[1]],['u',r[2]]]){const c=scoreProp(p,m,side,r[0],pr,r[3],side=='o'?r[2]:r[1]);if(c)all.push(c)}}
- for(const gm of O.games?.[S]||[]){if(gm.d<todayKey()||(S=='soccer'&&gm.d>dayPlus(2)))continue;for(const mk of gm.m){if(!SP[S].per.includes(mk[0]))continue;for(const yes of [true,false]){const c=scoreGame(gm,mk,yes);if(!c)continue;c.bk=c.key+(c.k=='sp'||c.k=='tt'||c.k=='ml'?c.side+yes:'');all.push(c)}}}
+ for(const gm of O.games?.[S]||[]){if(gm.d<todayKey()||(S=='soccer'&&gm.d>dayPlus(2)))continue;for(const mk of gm.m){if(!SP[S].per.includes(mk[0]))continue;for(const yes of [true,false]){const c=scoreGame(gm,mk,yes);if(!c)continue;const flip=c.k=='ml'&&!yes&&c.per=='g'&&S!='soccer';// 'HOU no' is the same bet as 'PHX yes' when ties can't happen
+ c.bk=c.key+(c.k=='sp'||c.k=='tt'||c.k=='ml'?(flip?(c.side=='h'?'a':'h')+true:c.side+yes):'');all.push(c)}}}
  x.cal=fitCal(all);const best={};for(const c of all){applyCal(c);const key=c.bk||c.key;if(!best[key]||c.edge>best[key].edge)best[key]=c}
  x.cands=Object.values(best).filter(c=>c.edge>0);
 }
