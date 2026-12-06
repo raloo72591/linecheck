@@ -1,0 +1,36 @@
+name: Refresh stats and prices
+on:
+  schedule:
+    - cron: '0 * * * *'      # prices hourly
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pandas pyarrow
+      - name: Box scores and schedule (once a day, or if missing)
+        run: |
+          if [ ! -f docs/data.json ] || [ "$(date -u +%H)" = "12" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            mkdir -p dl
+            R=https://github.com/sportsdataverse/sportsdataverse-data/releases/download
+            curl -sfL -o dl/pb_2026.parquet $R/espn_nba_player_boxscores/player_box_2026.parquet
+            curl -sfL -o dl/pb_2027.parquet $R/espn_nba_player_boxscores/player_box_2027.parquet
+            curl -sfL -o dl/nba_schedule_2027.parquet $R/espn_nba_schedules/nba_schedule_2027.parquet
+            python scripts/build.py dl docs/data.json
+          fi
+      - name: Kalshi and Polymarket prices (Odds API too if ODDS_API_KEY secret is set)
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python scripts/fetch_odds.py docs/odds.json
+      - name: Commit
+        run: |
+          git config user.name "linecheck-bot"
+          git config user.email "linecheck-bot@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "Refresh data $(date -u +%FT%HZ)"
+          git push
