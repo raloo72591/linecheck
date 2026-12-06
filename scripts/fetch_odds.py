@@ -107,8 +107,12 @@ PPROP = re.compile(r"^(?P<name>[^:]+):\s*(?P<stat>points|rebounds|assists|threes
 PST = {'points': 'pts', 'rebounds': 'reb', 'assists': 'ast', 'threes': '3pm', '3-pointers': '3pm', 'pts + reb + ast': 'pra'}
 def pget(path, **q):
     req = urllib.request.Request(PAPI + path + '?' + urllib.parse.urlencode(q), headers={'User-Agent': 'Mozilla/5.0 (compatible; linecheck)', 'Accept': 'application/json'})
+    req.add_header('Accept-Encoding', 'gzip')
     with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+        b = r.read()
+        if r.headers.get('Content-Encoding') == 'gzip' or b[:2] == b'\x1f\x8b':
+            import gzip; b = gzip.decompress(b)
+        return json.loads(b)
 def pjson(v):
     return json.loads(v) if isinstance(v, str) else (v or [])
 try:
