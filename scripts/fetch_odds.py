@@ -159,13 +159,13 @@ try:
     for t in inj.get('injuries', []):
         rows = []
         for i in t.get('injuries', []):
-            a = i.get('athlete', {})
+            ath = i.get('athlete', {})
             aid = None
-            for l in a.get('links', []):
+            for l in ath.get('links', []):
                 mm = re.search(r'/id/(\d+)', l.get('href', ''))
                 if mm: aid = int(mm.group(1)); break
             det = i.get('details', {})
-            rows.append([aid, a.get('displayName'), i.get('status'), (i.get('shortComment') or '')[:220], det.get('type') or '', det.get('returnDate') or '', (i.get('date') or '')[:10]])
+            rows.append([aid, ath.get('displayName'), i.get('status'), (i.get('shortComment') or '')[:220], det.get('type') or '', det.get('returnDate') or '', (i.get('date') or '')[:10]])
         out['inj'][t.get('displayName')] = rows
 except Exception as e:
     print('injuries failed', e, file=sys.stderr)
