@@ -95,8 +95,18 @@ tr.best td{background:#13281c}tr.click{cursor:pointer}tr.click:hover td{backgrou
 .st{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--soft)}.st-Out,.st-InjuredReserve{background:var(--miss);color:#fff}.st-Doubtful{background:#d9822b;color:#fff}.st-Questionable,.st-DayToDay{background:#f2c14e;color:#222}
 .gday{font:700 24px 'Barlow Condensed',sans-serif;margin:18px 0 8px}.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px}
 .rec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 12px}
-#ptab td:nth-child(2),#ptab th:nth-child(2){text-align:left;white-space:normal}
+#ptab td:nth-child(3),#ptab th:nth-child(3){text-align:left;white-space:normal}
 button.x{height:32px;padding:0 10px;font-size:14px}
+.t10top{display:flex;justify-content:space-between;align-items:center;gap:8px}.t10top h3{margin:0}#t10s{height:32px}
+.recsub{color:var(--mute);font-size:14px;margin:0 0 10px}
+.slip{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.slip b{font:700 24px 'Barlow Condensed',sans-serif}.slip label{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.slip .go{background:var(--ln);color:#fff;border:0;border-radius:8px;height:36px;padding:0 14px;font-weight:700;cursor:pointer}
+.parl{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.pc{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}.pc header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pc header b{font:700 24px 'Barlow Condensed',sans-serif}.pc ul{list-style:none;margin:8px 0;padding:0}.pc li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--rule);font-size:14px}
+.pc .g{color:var(--hit)}.pc .r{color:var(--miss)}
+#ptab input[type=checkbox]{width:18px;height:18px;accent-color:var(--ln)}
 footer{color:var(--mute);font-size:13px;padding:18px 0 40px}
 @media(max-width:1100px){.bestwrap{grid-template-columns:minmax(0,1fr)}.top10{position:static;order:-1}.cols{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:820px){.ticket{grid-template-columns:repeat(2,minmax(0,1fr))}.ticket .search{grid-column:1/-1}.sports{margin-left:0}}
@@ -118,7 +128,7 @@ footer{color:var(--mute);font-size:13px;padding:18px 0 40px}
  <div class="chips"><span class="chips" id="bp"></span><span class="seg" id="bs"><button type="button" data-v="edge" aria-pressed="true">Best value</button><button type="button" data-v="prob" aria-pressed="false">Most likely</button></span><select id="bg" aria-label="Game" style="width:auto;height:36px;font-size:15px"></select></div>
  <div class="cards" id="cards"></div>
  <p class="note">A big gap between our chance and the price can mean news the stats don't show yet, like an injury or a lineup change. Check before betting.</p>
-</div><aside class="top10 card" aria-labelledby="t10h"><h3 id="t10h">Top 10 plays today</h3><p class="note" id="t10n"></p><ol id="t10"></ol></aside></div></section>
+</div><aside class="top10 card" aria-labelledby="t10h"><div class="t10top"><h3 id="t10h">Top 10 plays today</h3><select id="t10s" aria-label="How many plays to show"><option value="10">Top 10</option><option value="15">Top 15</option><option value="20">Top 20</option><option value="25">Top 25</option></select></div><p class="note" id="t10n"></p><ol id="t10"></ol></aside></div></section>
 
 <section id="v-research" hidden>
 <form class="ticket" id="tk" autocomplete="off">
@@ -140,7 +150,7 @@ footer{color:var(--mute);font-size:13px;padding:18px 0 40px}
 
 <section id="v-games" hidden><div class="hero"><h2 id="gtitle">Injuries and projected lineups</h2></div><p class="note" id="gnote"></p><div id="glist"></div></section>
 
-<section id="v-picks" hidden><div class="hero"><h2>My picks</h2></div><div class="rec" id="rec"></div><div class="scroll"><table id="ptab"></table></div>
+<section id="v-picks" hidden><div class="hero"><h2>My picks</h2></div><div class="rec" id="rec"></div><p class="recsub" id="recsub"></p><div class="slip" id="slip" hidden></div><p class="recsub">Tick two or more pending picks to build a parlay.</p><div class="scroll"><table id="ptab"></table></div><h3 class="gday" id="parh" hidden>Parlays</h3><div class="parl" id="parl"></div>
 <p class="note">Picks are saved in this browser and cover every sport. They grade themselves once the result is in, usually within a few hours of the game for soccer and the next morning for NBA and NFL. Profit assumes 1 unit per pick at the price when you added it (−110 if there was no Kalshi price).</p></section>
 </main>
 <footer>Prices from Kalshi public market data, including its trading fee, refreshed every 30 minutes. Stats: NBA box scores from ESPN via sportsdataverse, NFL from nflverse, soccer results from ESPN. Hit rates count a push as a miss. Past results do not guarantee future outcomes.</footer>
@@ -165,10 +175,10 @@ const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 // ---------- sport config ----------
 const PER={g:'Full game','1h':'1st half','2h':'2nd half','1q':'1st quarter','2q':'2nd quarter','3q':'3rd quarter','4q':'4th quarter'};
 const SP={
- nba:{name:'NBA',file:'nba.json',per:['g','1h','2h','1q','2q','3q','4q'],unit:'pts',min:'min',start:'start',
+ nba:{name:'NBA',file:'nba.json',per:['g','1h','1q'],unit:'pts',min:'min',start:'start',
   grp:p=>/C/.test(p)?'C':/F/.test(p)?'F':'G',gn:{G:'guards',F:'forwards',C:'centers'},
   props:[['pts','Points',['pts']],['reb','Rebounds',['reb']],['ast','Assists',['ast']],['3pm','3-pointers made',['3pm']],['pra','Pts + Reb + Ast',['pts','reb','ast']],['pr','Pts + Reb',['pts','reb']],['pa','Pts + Ast',['pts','ast']],['ra','Reb + Ast',['reb','ast']],['stl','Steals',['stl']],['blk','Blocks',['blk']],['sb','Steals + Blocks',['stl','blk']],['tov','Turnovers',['tov']]]},
- nfl:{name:'NFL',file:'nfl.json',per:['g','1h','2h','1q','2q','3q','4q'],unit:'pts',
+ nfl:{name:'NFL',file:'nfl.json',per:['g','1h','1q'],unit:'pts',
   grp:p=>['QB','RB','WR','TE'].includes(p)?p:'WR',gn:{QB:'QBs',RB:'RBs',WR:'WRs',TE:'TEs'},
   props:[['pass_yds','Passing yards',['pass_yds']],['pass_att','Pass attempts',['pass_att']],['pass_cmp','Completions',['pass_cmp']],['pass_td','Passing TDs',['pass_td']],['int','Interceptions',['int']],['rush_yds','Rushing yards',['rush_yds']],['rush_att','Rush attempts',['rush_att']],['rec','Receptions',['rec']],['rec_yds','Receiving yards',['rec_yds']],['rr_yds','Rush + rec yards',['rush_yds','rec_yds']],['td','Touchdowns',['rush_td','rec_td']]]},
  soccer:{name:'Soccer',file:'soccer.json',per:['g','1h','2h'],unit:'goals',props:[],grp:()=>'',gn:{}}
@@ -322,7 +332,7 @@ function buildCands(){
  const x=X[S],idx={},all=[];for(const p of x.d.players)idx[norm(p[1])]=idx[norm(p[1])]||p;
  for(const [k,v] of Object.entries(x.op)){const [nm,m]=k.split('|'),p=idx[nm];if(!p||!SP[S].props.some(q=>q[0]==m)||outSt(injOf(p[1]))||/questionable|day-to-day/i.test(injOf(p[1])?.st||''))continue;
   for(const r of v)for(const [side,pr] of [['o',r[1]],['u',r[2]]]){const c=scoreProp(p,m,side,r[0],pr,r[3],side=='o'?r[2]:r[1]);if(c)all.push(c)}}
- for(const gm of O.games?.[S]||[]){if(gm.d<todayKey()||(S=='soccer'&&gm.d>dayPlus(2)))continue;for(const mk of gm.m)for(const yes of [true,false]){const c=scoreGame(gm,mk,yes);if(!c)continue;c.bk=c.key+(c.k=='sp'||c.k=='tt'||c.k=='ml'?c.side+yes:'');all.push(c)}}
+ for(const gm of O.games?.[S]||[]){if(gm.d<todayKey()||(S=='soccer'&&gm.d>dayPlus(2)))continue;for(const mk of gm.m){if(!SP[S].per.includes(mk[0]))continue;for(const yes of [true,false]){const c=scoreGame(gm,mk,yes);if(!c)continue;c.bk=c.key+(c.k=='sp'||c.k=='tt'||c.k=='ml'?c.side+yes:'');all.push(c)}}}
  x.cal=fitCal(all);const best={};for(const c of all){applyCal(c);const key=c.bk||c.key;if(!best[key]||c.edge>best[key].edge)best[key]=c}
  x.cands=Object.values(best).filter(c=>c.edge>0);
 }
@@ -358,10 +368,11 @@ function renderBest(){
  el.onkeydown=e=>{if(e.key=='Enter'){const a=e.target.closest('.pick');if(a)openCand(L[+a.dataset.i])}};
  renderTop10(pool);
 }
+let TOPN=+LS.get('lc-topn',10)||10;
 function renderTop10(pool){
  const days=[...new Set(pool.map(c=>c.gd))].sort(),d=days.includes(todayKey())?todayKey():days[0];
- const seen=new Set(),L=pool.filter(c=>c.gd==d&&c.prob>=.55&&c.edge<=.25).sort((a,b)=>(b.edge*.7+b.prob*.3)-(a.edge*.7+a.prob*.3)).filter(c=>{const k=c.kind=='p'?c.p[0]:c.gm.h+c.gm.a+c.k+c.per;if(seen.has(k))return false;seen.add(k);return true}).slice(0,10);
- $('t10h').textContent=`Top 10 ${SP[S].name} plays`;
+ const seen=new Set(),L=pool.filter(c=>c.gd==d&&c.prob>=.55&&c.edge<=.25).sort((a,b)=>(b.edge*.7+b.prob*.3)-(a.edge*.7+a.prob*.3)).filter(c=>{const k=c.kind=='p'?c.p[0]:c.gm.h+c.gm.a+c.k+c.per;if(seen.has(k))return false;seen.add(k);return true}).slice(0,TOPN);
+ $('t10h').textContent=`Top ${TOPN} ${SP[S].name} plays`;$('t10s').value=TOPN;$('t10s').onchange=e=>{TOPN=+e.target.value;LS.set('lc-topn',TOPN);renderTop10(pool)};
  $('t10n').textContent=d?`${dayLbl(d)}. Ranked by edge over the Kalshi price, weighted toward likely hits (our chance 55% or better). One per player or market. Injured players and suspiciously big gaps (over 25 points, usually news the stats miss) are left out.`:'';
  $('t10').innerHTML=L.map((c,i)=>`<li data-i="${i}" tabindex="0"><span class="tn">${esc(c.kind=='p'?c.p[1]:matchLbl(c))}</span><span class="tp">${esc(c.label)}</span><span class="tr"><b>${esc(amer(c.price))}</b><span>${Math.round(c.prob*100)}% · <span class="g">+${Math.round(c.edge*100)}</span></span></span><button type="button" class="add sm" data-add="${i}" aria-label="Add to my picks">+</button></li>`).join('')||'<li class="note" style="display:block">No strong plays yet.</li>';
  $('t10').onclick=e=>{const ad=e.target.closest('[data-add]');if(ad){addPick(L[+ad.dataset.add],ad);return}const li=e.target.closest('li[data-i]');if(li)openCand(L[+li.dataset.i])};
@@ -527,17 +538,47 @@ function grade(pk){const x=X[pk.sport];if(!x)return {s:'pending'};const near=d=>
  const sv=S;S=pk.sport;const v=pv(tr,pk.per);S=sv;if(!v)return {s:'pending'};const y=yesEv(pk.mkt,v[0],v[1],pk.line);const val=gval(pk.mkt,v[0],v[1]);
  if((pk.mkt=='sp'||pk.mkt=='tot'||pk.mkt=='tt')&&val==pk.line)return {s:'push',v:val};return {s:(pk.side=='o'?y:!y)?'hit':'miss',v:val}}
 const payout=o=>o>0?o/100:100/-o;
+const PR2={get:()=>LS.get('lc-parlays',[]),set:v=>LS.set('lc-parlays',v)};
+const toAm=dec=>{const b=dec-1;return b>=1?Math.round(b*100):Math.round(-100/b)};
+const legDec=pk=>1+payout(pk.price??-110);
+function gradeParlay(pl){const gs=pl.legs.map(grade);let dec=1,live=0;
+ if(gs.some(g=>g.s=='miss'))return {s:'miss',gs,dec:pl.legs.reduce((a,pk)=>a*legDec(pk),1)};
+ pl.legs.forEach((pk,i)=>{if(gs[i].s=='hit'||gs[i].s=='pending'){dec*=legDec(pk);live++}});
+ if(gs.some(g=>g.s=='pending'))return {s:'pending',gs,dec};if(!live)return {s:'push',gs,dec:1};return {s:'hit',gs,dec}}
+let sel=new Set();
+const gameTxt=(pk,ab)=>`${SP[pk.sport].name} · ${md(pk.gd)} ${pk.home?'vs':'@'} ${esc(ab(pk.sport,pk.opp))}`;
 async function renderPicks(){
- const L=PK.get();for(const s of new Set(L.map(p=>p.sport)))if(!DATA[s]){try{DATA[s]=await getJSON(SP[s].file,SP[s].name);prep(s)}catch(e){}}
+ if(!O){try{O=await getJSON('odds.json','prices')}catch(e){O={props:{},games:{},inj:{}}}}
+ const L=PK.get(),PL=PR2.get();for(const s of new Set([...L.map(p=>p.sport),...PL.flatMap(p=>p.legs.map(l=>l.sport))])){try{if(!DATA[s])DATA[s]=await getJSON(SP[s].file,SP[s].name);if(!X[s])prep(s)}catch(e){console.error(e)}}
  $('load').hidden=true;$('app').hidden=false;
- const G2=L.map(pk=>({pk,g:grade(pk)}));let w=0,l=0,pu=0,u=0,pe=0;
- for(const {pk,g} of G2){const o=pk.price??-110;if(g.s=='hit'){w++;u+=payout(o)}else if(g.s=='miss'){l++;u-=1}else if(g.s=='push'||g.s=='void')pu++;else pe++}
- $('rec').innerHTML=[['Record',`${w}-${l}${pu?'-'+pu:''}`],['Hit rate',w+l?Math.round(100*w/(w+l))+'%':'–'],['Profit',(u>=0?'+':'')+u.toFixed(2)+'u'],['Pending',pe]].map(([k,v],i)=>`<div class="tile"><div class="k">${k}</div><div class="v ${i==2?(u>0?'g':u<0?'r':''):''}">${esc(v)}</div></div>`).join('');
- if(!L.length){$('ptab').innerHTML='<tr><td class="empty">No picks yet. Tap "+ My picks" on any card or in the Top 10.</td></tr>';return}
+ const G2=L.map(pk=>({pk,g:grade(pk)})),P2=PL.map(pl=>({pl,g:gradeParlay(pl)}));
+ const T=()=>({w:0,l:0,pu:0,pe:0,u:0,risk:0});const sg=T(),pa=T();
+ for(const {pk,g} of G2){const o=pk.price??-110;if(g.s=='hit'){sg.w++;sg.u+=payout(o);sg.risk++}else if(g.s=='miss'){sg.l++;sg.u-=1;sg.risk++}else if(g.s=='pending')sg.pe++;else sg.pu++}
+ for(const {g} of P2){if(g.s=='hit'){pa.w++;pa.u+=g.dec-1;pa.risk++}else if(g.s=='miss'){pa.l++;pa.u-=1;pa.risk++}else if(g.s=='pending')pa.pe++;else pa.pu++}
+ const all={w:sg.w+pa.w,l:sg.l+pa.l,pu:sg.pu+pa.pu,pe:sg.pe+pa.pe,u:sg.u+pa.u,risk:sg.risk+pa.risk};
+ const rec=t=>`${t.w}-${t.l}${t.pu?'-'+t.pu:''}`,hr=t=>t.w+t.l?Math.round(100*t.w/(t.w+t.l))+'%':'–',uu=t=>(t.u>=0?'+':'')+t.u.toFixed(2)+'u',roi=t=>t.risk?(t.u>=0?'+':'')+Math.round(100*t.u/t.risk)+'%':'–';
+ $('rec').innerHTML=[['Record',rec(all)],['Hit rate',hr(all)],['Profit',uu(all)],['Return per unit',roi(all)],['Pending',all.pe]].map(([k,v],i)=>`<div class="tile"><div class="k">${k}</div><div class="v ${i==2||i==3?(all.u>0?'g':all.u<0?'r':''):''}">${esc(v)}</div></div>`).join('');
+ $('rec').style.gridTemplateColumns='repeat(5,minmax(0,1fr))';
+ $('recsub').textContent=`Singles ${rec(sg)}, ${hr(sg)}, ${uu(sg)}  ·  Parlays ${rec(pa)}, ${hr(pa)}, ${uu(pa)}  ·  1 unit per bet, picks without a price count as −110.`;
  const SL={hit:['Hit','g'],miss:['Miss','r'],push:['Push',''],void:['Void, did not play',''],pending:['Pending','']};
  const ab=(s,t)=>{const d=DATA[s]?.teams[t];return d?(s=='soccer'?d[3]||d[0]:d[2]):t};
- $('ptab').innerHTML='<tr><th>Game</th><th>Pick</th><th>Price</th><th>Result</th><th>Status</th><th></th></tr>'+G2.map(({pk,g},i)=>`<tr><td>${SP[pk.sport].name} · ${md(pk.gd)} ${pk.home?'vs':'@'} ${esc(ab(pk.sport,pk.opp))}</td><td><b>${esc(pk.nm)}</b> ${esc(pk.label||'')}</td><td>${esc(amer(pk.price))}</td><td>${g.v??'–'}</td><td class="${SL[g.s][1]}"><b>${SL[g.s][0]}</b></td><td><button type="button" class="x" data-del="${i}" aria-label="Remove pick">Remove</button></td></tr>`).join('');
- $('ptab').onclick=e=>{const d=e.target.closest('[data-del]');if(d){const L2=PK.get();L2.splice(+d.dataset.del,1);PK.set(L2);pcount();renderPicks()}};
+ sel=new Set([...sel].filter(i=>i<L.length&&G2[i].g.s=='pending'));
+ if(!L.length)$('ptab').innerHTML='<tr><td class="empty">No picks yet. Tap "+ My picks" on any card or in the Top 10.</td></tr>';
+ else $('ptab').innerHTML='<tr><th>Parlay</th><th>Game</th><th>Pick</th><th>Price</th><th>Result</th><th>Status</th><th></th></tr>'+G2.map(({pk,g},i)=>`<tr><td>${g.s=='pending'?`<input type="checkbox" data-sel="${i}" aria-label="Add to parlay"${sel.has(i)?' checked':''}>`:''}</td><td>${gameTxt(pk,ab)}</td><td><b>${esc(pk.nm)}</b> ${esc(pk.label||'')}</td><td>${esc(amer(pk.price))}</td><td>${g.v??'–'}</td><td class="${SL[g.s][1]}"><b>${SL[g.s][0]}</b></td><td><button type="button" class="x" data-del="${i}" aria-label="Remove pick">Remove</button></td></tr>`).join('');
+ const slip=$('slip');
+ if(sel.size>=2){const legs=[...sel].map(i=>L[i]);const dec=legs.reduce((a,pk)=>a*legDec(pk),1);
+  slip.hidden=false;slip.innerHTML=`<span>${legs.length}-leg parlay</span><b>${amer(toAm(dec))}</b><span>Pays ${(dec-1).toFixed(2)}u on 1u</span><label><input type="checkbox" id="keep"> Also keep legs as single picks</label><button type="button" class="go" id="savep">Save parlay</button><button type="button" class="x" id="clrp">Clear</button>`;
+  $('savep').onclick=()=>{const keep=$('keep').checked,idx=[...sel].sort((a,b)=>b-a);const PL2=PR2.get();PL2.unshift({at:Date.now(),legs:idx.map(i=>L[i]).reverse(),price:toAm(dec)});PR2.set(PL2);
+   if(!keep){const L2=PK.get();for(const i of idx)L2.splice(i,1);PK.set(L2)}sel.clear();pcount();renderPicks()};
+  $('clrp').onclick=()=>{sel.clear();renderPicks()}}
+ else{slip.hidden=sel.size==0;slip.innerHTML=sel.size?'<span>Pick one more leg to make a parlay.</span>':''}
+ $('ptab').onclick=e=>{const d=e.target.closest('[data-del]');if(d){const L2=PK.get();L2.splice(+d.dataset.del,1);PK.set(L2);sel.clear();pcount();renderPicks();return}
+  const c=e.target.closest('[data-sel]');if(c){const i=+c.dataset.sel;c.checked?sel.add(i):sel.delete(i);renderPicks()}};
+ $('parh').hidden=!PL.length;
+ $('parl').innerHTML=P2.map(({pl,g},i)=>`<article class="pc"><header><span>${pl.legs.length}-leg parlay · <span class="${SL[g.s][1]}"><b style="font:inherit">${SL[g.s][0]}</b></span></span><b>${amer(g.s=='pending'||g.s=='hit'?toAm(g.dec):pl.price)}</b></header>
+  <ul>${pl.legs.map((pk,j)=>`<li><span><b>${esc(pk.nm)}</b> ${esc(pk.label||'')}<br><span style="color:var(--mute)">${gameTxt(pk,ab)} · ${esc(amer(pk.price))}</span></span><span class="${SL[g.gs[j].s][1]}">${SL[g.gs[j].s][0]}${g.gs[j].v!=null?' ('+g.gs[j].v+')':''}</span></li>`).join('')}</ul>
+  <footer style="display:flex;justify-content:space-between;align-items:center;padding:0"><span style="color:var(--mute);font-size:14px">${g.s=='hit'?'Won +'+(g.dec-1).toFixed(2)+'u':g.s=='miss'?'Lost 1u':g.s=='push'?'All legs pushed':'Pays '+(g.dec-1).toFixed(2)+'u on 1u'}</span><button type="button" class="x" data-pdel="${i}">Remove</button></footer></article>`).join('');
+ $('parl').onclick=e=>{const d=e.target.closest('[data-pdel]');if(d){const P=PR2.get();P.splice(+d.dataset.pdel,1);PR2.set(P);renderPicks()}};
 }
 // ---------- routing ----------
 function go(v){location.hash=S+'-'+v}
