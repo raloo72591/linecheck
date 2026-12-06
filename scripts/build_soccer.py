@@ -11,14 +11,24 @@ def get(url):
     for i in range(4):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-            with urllib.request.urlopen(req, timeout=40) as r: return json.load(r)
+            with urllib.request.urlopen(req, timeout=25) as r: return json.load(r)
         except Exception as e:
-            if i == 3: print('fail', url, e, file=sys.stderr); return {}
+            if i == 2 or (hasattr(e, 'code') and 400 <= e.code < 500): print('fail', url, e, file=sys.stderr); return {}
             time.sleep(2 * (i + 1))
 today = dt.date.today()
 start = dt.date(today.year - 1 if today.month >= 7 else today.year - 2, 7, 1)
 end = today + dt.timedelta(days=21)
 teams, games, sched = {}, [], []
+import os
+if os.path.exists(out):  # incremental: keep older results, refetch the last 10 days and upcoming fixtures
+    try:
+        old = json.load(open(out))
+        cut = (today - dt.timedelta(days=10)).strftime('%Y%m%d')
+        if old.get('games') and old['games'][0][0] <= (start + dt.timedelta(days=60)).strftime('%Y%m%d'):
+            teams = old['teams']; games = [g for g in old['games'] if g[0] < cut]
+            start = today - dt.timedelta(days=10)
+    except Exception as e:
+        print('full rebuild', e, file=sys.stderr)
 def season(d):  # 2026-27 season -> 2027
     y, m = int(d[:4]), int(d[4:6])
     return y + 1 if m >= 7 else y
@@ -26,10 +36,10 @@ def minute(dv):
     m = re.match(r"(\d+)'?(?:\+(\d+))?", dv or '')
     return int(m.group(1)) if m else 999
 for code, (lg, name) in LEAGUES.items():
-    a = start
+    a = start.replace(day=1)
     while a <= end:
-        b = min(end, (a.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1))
-        js = get(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard?dates={a:%Y%m%d}-{b:%Y%m%d}&limit=1000')
+        b = (a.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
+        js = get(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard?dates={a:%Y%m}&limit=300')
         for ev in js.get('events', []):
             c = ev['competitions'][0]
             cs = {x['homeAway']: x for x in c.get('competitors', [])}
@@ -51,7 +61,8 @@ for code, (lg, name) in LEAGUES.items():
                         if 's' + str(de.get('team', {}).get('id')) == h: h1 += 1
                         else: a1 += 1
                 h1, a1 = min(h1, hs), min(a1, as_)
-                games.append([d, season(d), 0, h, aw, hs, as_, [h1, hs - h1], [a1, as_ - a1], code])
+                if not any(x[0] == d and x[3] == h and x[4] == aw for x in games):
+                    games.append([d, season(d), 0, h, aw, hs, as_, [h1, hs - h1], [a1, as_ - a1], code])
             elif st.get('state') == 'pre':
                 sched.append([d, h, aw, code])
         a = b + dt.timedelta(days=1)
