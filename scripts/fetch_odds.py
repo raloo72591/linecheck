@@ -116,7 +116,7 @@ def pget(path, **q):
 def pjson(v):
     return json.loads(v) if isinstance(v, str) else (v or [])
 try:
-    off = 0
+    off = 0 if os.environ.get('POLYMARKET') == '1' else 1000  # Polymarket off by default (Kalshi only)
     while off < 1000:
         evs = pget('/events', tag_slug='nba', closed='false', active='true', limit=100, offset=off)
         if not evs: break

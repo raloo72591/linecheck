@@ -106,7 +106,7 @@ footer{color:var(--mute);font-size:13px;padding:18px 0 40px}
 <section class="card" style="margin-top:12px"><div class="chead"><h3>Best prices today</h3><span class="note">Biggest gaps between hit rate and market price</span></div><div class="scroll"><table id="bp"></table></div></section>
 <section class="card trk" style="margin-top:12px"><h3>Tracked lines</h3><div class="scroll" id="trk"></div><p class="note">Saved in this browser only.</p></section>
 </main>
-<footer>Prices from Kalshi and Polymarket public market data (Kalshi prices include its trading fee). Box scores from ESPN via the open sportsdataverse dataset, 2025-26 and 2026-27 regular season and playoffs. Hit rates count a push (exact line) as a miss. Past results do not guarantee future outcomes.</footer>
+<footer>Prices from Kalshi public market data, including its trading fee, refreshed hourly. Box scores from ESPN via the open sportsdataverse dataset, 2025-26 and 2026-27 regular season and playoffs. Hit rates count a push (exact line) as a miss. Past results do not guarantee future outcomes.</footer>
 </div>
 <script>
 {
@@ -147,10 +147,10 @@ function quotes(){ // [{src,line,o,u,side labels}]
  return q}
 function prices(){
  const card=$('pxcard');
- if(!O){$('px').innerHTML='';$('pxupd').textContent='';$('pxnote').textContent='Live prices are not connected yet. Once the refresh job runs, Kalshi and Polymarket prices for this line show here.';return}
+ if(!O){$('px').innerHTML='';$('pxupd').textContent='';$('pxnote').textContent='Live prices are not connected yet. Once the refresh job runs, Kalshi prices for this line show here.';return}
  $('pxupd').textContent='Prices as of '+new Date(O.updated).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
  const q=quotes(),rows=rowsFor(st.kind,st.id,st.mkt);
- if(!q.length){$('px').innerHTML='';$('pxnote').textContent='No Kalshi or Polymarket line is listed for this right now.';return}
+ if(!q.length){$('px').innerHTML='';$('pxnote').textContent='Kalshi has no market for this line right now. It mostly lists player points, rebounds, assists and 3s.';return}
  const lab=st.mkt=='sp'?['Cover','Fail']:st.mkt=='ml'?['Win','Lose']:['Over','Under'];
  const L=q.map(x=>{const pr=st.side=='o'?x.o:x.u,ip=implied(pr),hp=probAt(rows,st.side,x.line??0,st.mkt);return {...x,pr,ip,hp,edge:ip!=null&&hp!=null?hp-ip:null}}).sort((a,b)=>(b.edge??-9)-(a.edge??-9));
  const best=L[0];
