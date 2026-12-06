@@ -119,8 +119,7 @@ footer{color:var(--mute);font-size:13px;padding:18px 0 40px}
  <p class="note" style="margin:0 0 10px">Every open Kalshi player line, scored on recent form, home or away, head to head, starting role, teammates out and the opponent's defense against that position. Click a card for the full breakdown.</p>
  <div class="filters"><span class="seg wrapseg" id="bfm"></span>
   <span class="seg" id="bfs"><button type="button" data-v="edge" aria-pressed="true">Best value</button><button type="button" data-v="prob" aria-pressed="false">Most likely</button></span>
-  <select id="bfg" aria-label="Game"></select>
-  <label class="tog"><input type="checkbox" id="bfq" checked> Hide injured players</label></div>
+  <select id="bfg" aria-label="Game"></select></div>
  <div class="cards" id="cards"></div>
  <p class="note">A big gap between our chance and the price can mean news the stats don't show yet. Check before betting.</p>
 </div></div></section>
@@ -505,7 +504,6 @@ window.addEventListener('hashchange',route);
 $('bfm').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bf.m=b.dataset.v;bf.n=24;renderBest()}});
 $('bfs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bf.sort=b.dataset.v;[...$('bfs').children].forEach(x=>x.setAttribute('aria-pressed',x==b));renderBest()}});
 $('bfg').addEventListener('change',e=>{bf.game=e.target.value;renderBest()});
-$('bfq').addEventListener('change',e=>{bf.q=e.target.checked?1:0;renderBest()});
 load().catch(e=>{$('load').textContent='Could not load the game data. Reload the page to try again.'});
 }
 </script>
